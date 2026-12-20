@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&family=Space+Grotesk:wght@600;700&display=swap">
 <style>
-/* Layout: DigiPeace sales page (light, single look) framing a working phone; owner panel left, phone right, stacked on phones. */
+/* Layout: DigiPeace sales page (light, single look) framing a working phone; manager app left, phone right, stacked on phones. */
 :root{
   color-scheme: light;
   --dp-ink:#131A2E; --dp-blue:#2F5BC4; --dp-blue-d:#1F3F8F; --dp-bg:#F3F5FA; --dp-card:#FFFFFF;
@@ -247,11 +247,11 @@ h1{margin:0;font-family:var(--f-dp);font-size:clamp(30px,5vw,46px);line-height:1
   <div class="wrap intro">
     <div class="eyebrow">Live demo</div>
     <h1>Try the Sankofa Shield app</h1>
-    <p>This is the real app we built for Sankofa Shield, a family-owned natural products brand, running in your browser. Tap around the phone. Then use the owner panel to send an offer and watch it land on the customer's screen.</p>
+    <p>This is the real app we built for Sankofa Shield, a family-owned natural products brand, running in your browser. Tap around the phone. Then use the manager app to send an offer and watch it land on the customer's screen.</p>
   </div>
 
   <div class="wrap stage">
-    <section class="panel" aria-label="Owner panel">
+    <section class="panel" aria-label="Manager app">
       <div class="box">
         <h2>Things to try</h2>
         <ul class="tries" id="tries"></ul>
@@ -366,7 +366,7 @@ const MOMMA = [
 ];
 const TRIES = [
   ['spin','Spin the daily wheel'],['vote','Vote for a scent'],
-  ['send','Send an offer from the owner panel'],['story','Read the family story'],
+  ['send','Send an offer from the manager app'],['story','Read the family story'],
   ['product','Open a product'],['booth','Show a prize at the booth']
 ];
 const ICONS = {
@@ -644,7 +644,7 @@ function notify(o){
   $('screen').appendChild(n); clearTimeout(notifT); notifT = setTimeout(() => n.remove(), 5000);
 }
 
-/* ---------- Owner panel ---------- */
+/* ---------- Manager app ---------- */
 function renderTries(){
   $('tries').innerHTML = TRIES.map(([k,l]) => `<li class="${S.done[k]?'done':''}"><span class="dot" aria-hidden="true"></span><span>${l}${S.done[k]?' <span class="note" style="display:inline">(done)</span>':''}</span></li>`).join('');
 }
