@@ -43,6 +43,13 @@ button,input,select,textarea{font:inherit;color:inherit}
 .eyebrow{font-weight:700;font-size:12.5px;letter-spacing:1.6px;color:var(--dp-blue);text-transform:uppercase}
 h1{margin:0;font-family:var(--f-dp);font-size:clamp(30px,5vw,46px);line-height:1.05;letter-spacing:-1px;text-wrap:balance}
 .intro p{margin:0;color:var(--dp-soft);font-size:17px;max-width:62ch}
+.stores{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:4px}
+.store{display:inline-flex;align-items:center;gap:10px;background:var(--dp-ink);color:#fff;text-decoration:none;border-radius:10px;padding:9px 16px;font-weight:700;font-size:15px;line-height:1.15}
+.store small{display:block;font-weight:500;font-size:11.5px;color:#C9D3E8;letter-spacing:.3px}
+.store:hover{background:#25304A}
+.store.pending{background:transparent;color:var(--dp-ink);border:1.5px dashed #B9C3D6;font-weight:600}
+.store.pending small{color:var(--dp-soft)}
+.store svg{flex-shrink:0}
 
 .stage{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:start;padding-block:24px 40px}
 .panel{display:flex;flex-direction:column;gap:18px;min-width:0}
@@ -248,6 +255,10 @@ h1{margin:0;font-family:var(--f-dp);font-size:clamp(30px,5vw,46px);line-height:1
     <div class="eyebrow">Live demo</div>
     <h1>Try the Sankofa Shield app</h1>
     <p>This is the real app we built for Sankofa Shield, a family-owned natural products brand, running in your browser. Tap around the phone. Then use the manager app to send an offer and watch it land on the customer's screen.</p>
+    <div class="stores" aria-label="Get the real app">
+      <a class="store" href="https://play.google.com/store/apps/details?id=com.digipeace.sankofashield" target="_blank" rel="noopener"><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M1 1.2 11.3 11 1 20.8a1.6 1.6 0 0 1-.5-1.2V2.4c0-.5.2-.9.5-1.2z" fill="#34A853"/><path d="M14.7 7.6 11.3 11 1 1.2c.4-.4 1-.4 1.6-.1z" fill="#4285F4"/><path d="M14.7 14.4 2.6 21c-.6.3-1.2.3-1.6-.1L11.3 11z" fill="#EA4335"/><path d="m14.7 7.6 3.6 2c1 .6 1 1.9 0 2.6l-3.6 2.2-3.4-3.4z" fill="#FBBC04"/></svg><span><small>LIVE NOW ON</small>Google Play</span></a>
+      <span class="store pending" title="Submitted to Apple on December 20, 2026"><svg width="18" height="22" viewBox="0 0 18 22" aria-hidden="true"><path d="M14.9 11.7c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9C4.4 5.9 2.7 7 1.8 8.6c-1.9 3.3-.5 8.2 1.4 10.8.9 1.3 2 2.8 3.4 2.7 1.4-.1 1.9-.9 3.5-.9s2.1.9 3.5.9c1.5 0 2.4-1.3 3.3-2.6 1-1.5 1.5-3 1.5-3.1-.1 0-2.5-1-2.5-4.7zM12.3 4c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.3-.6 3-1.5z" fill="currentColor"/></svg><span><small>COMING SOON</small>App Store (in review)</span></span>
+    </div>
   </div>
 
   <div class="wrap stage">
@@ -311,7 +322,7 @@ h1{margin:0;font-family:var(--f-dp);font-size:clamp(30px,5vw,46px);line-height:1
       <div class="reach">
         <span>(617) 855-8220</span>
         <span>info@digipeace.com</span>
-        <small>Call, text or email for a 15-minute demo on your own phone.</small>
+        <small>Call, text or email for a 15-minute demo on your own phone. Or install the real Sankofa Shield app from <a href="https://play.google.com/store/apps/details?id=com.digipeace.sankofashield" target="_blank" rel="noopener" style="color:#F5B83D">Google Play</a>.</small>
       </div>
     </div>
   </section>
