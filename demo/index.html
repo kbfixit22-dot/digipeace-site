@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Try the Sankofa Shield app, built by DigiPeace, live in your browser.">
+<title>Sankofa Shield App Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+/* Layout: DigiPeace sales page (light, single look) framing a working phone; owner panel left, phone right, stacked on phones. */
+:root{
+  color-scheme: light;
+  --dp-ink:#131A2E; --dp-blue:#2F5BC4; --dp-blue-d:#1F3F8F; --dp-bg:#F3F5FA; --dp-card:#FFFFFF;
+  --dp-line:#D5DCEA; --dp-muted:#5A6478; --dp-soft:#3A4458; --dp-gold:#F5B83D; --dp-tint:#EEF3FC;
+  --green:#1FA84F; --green-d:#137A38; --gold:#F2C230; --brown:#2A1E14; --brown-s:#3B2C1F;
+  --cream:#FBF3E0; --muted:#6B5C4B; --sand:#E9DCC4; --track:#EFE6D3; --red:#C0392B;
+  --f-dp:'Space Grotesk', Inter, system-ui, sans-serif;
+  --f-body:Inter, system-ui, -apple-system, sans-serif;
+  --f-app:Poppins, Inter, system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0}[hidden]{display:none!important}img{max-width:100%}
+body{background:var(--dp-bg);color:var(--dp-ink);font-family:var(--f-body);font-size:15px;line-height:1.45}
+a{color:var(--dp-blue)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--dp-blue);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+
+/* Top bar */
+.top{background:var(--dp-ink);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:12px;padding-block:12px;flex-wrap:wrap}
+.brand{font-family:var(--f-dp);font-weight:700;letter-spacing:2px;font-size:13px}
+.top .spacer{flex:1}
+.top .contact{font-size:13.5px;color:#DCE3F2;display:flex;gap:16px;flex-wrap:wrap}
+.top .contact b{color:#fff;font-weight:600}
+
+.intro{padding-block:32px 8px;display:flex;flex-direction:column;gap:10px;max-width:760px}
+.eyebrow{font-weight:700;font-size:12.5px;letter-spacing:1.6px;color:var(--dp-blue);text-transform:uppercase}
+h1{margin:0;font-family:var(--f-dp);font-size:clamp(30px,5vw,46px);line-height:1.05;letter-spacing:-1px;text-wrap:balance}
+.intro p{margin:0;color:var(--dp-soft);font-size:17px;max-width:62ch}
+
+.stage{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:start;padding-block:24px 40px}
+.panel{display:flex;flex-direction:column;gap:18px;min-width:0}
+.box{background:var(--dp-card);border:1px solid var(--dp-line);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.box h2{margin:0;font-family:var(--f-dp);font-size:19px;letter-spacing:-.2px}
+.box .sub{margin:0;color:var(--dp-muted);font-size:13.5px}
+.tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:1.2px;padding:3px 8px;border-radius:5px;background:var(--dp-tint);color:var(--dp-blue)}
+
+/* Try list */
+.tries{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tries li{display:flex;gap:9px;align-items:flex-start;font-size:14px;color:var(--dp-soft)}
+.tries .dot{flex-shrink:0;width:20px;height:20px;border-radius:50%;border:2px solid var(--dp-line);display:grid;place-items:center;margin-top:1px}
+.tries li.done{color:var(--dp-ink)}
+.tries li.done .dot{background:var(--green);border-color:var(--green)}
+.tries li.done .dot::after{content:"";width:8px;height:4px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+
+/* Manager form */
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label{font-size:12.5px;font-weight:600;color:var(--dp-soft)}
+.field input,.field select,.field textarea{border:1px solid var(--dp-line);border-radius:10px;padding:9px 11px;background:#fff;width:100%}
+.field textarea{resize:vertical;min-height:58px}
+.btn{border:0;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;background:var(--dp-blue);color:#fff}
+.btn:hover{background:var(--dp-blue-d)}
+.btn.ghost{background:transparent;color:var(--dp-blue);border:1.5px solid var(--dp-line)}
+.btn.small{padding:6px 12px;font-size:13px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.live{display:flex;flex-direction:column;gap:8px}
+.live-item{display:flex;gap:12px;align-items:center;border:1px solid var(--dp-line);border-radius:12px;padding:10px 12px}
+.live-item .t{flex:1;min-width:0}
+.live-item .t b{display:block;font-size:14.5px;overflow-wrap:anywhere}
+.live-item .t span{font-size:12.5px;color:var(--dp-muted)}
+.live-item.ended{opacity:.6}
+.pill-state{font-size:11px;font-weight:700;letter-spacing:.8px;padding:3px 8px;border-radius:99px;background:#E3F5EA;color:var(--green-d)}
+.live-item.ended .pill-state{background:#ECEEF3;color:var(--dp-muted)}
+.note{font-size:13px;color:var(--dp-muted);margin:0}
+.warn{font-size:13px;color:#8A5A00;background:#FFF4D6;border-radius:10px;padding:8px 10px;margin:0}
+.switch{display:flex;align-items:center;gap:12px;cursor:pointer}
+.switch input{appearance:none;width:44px;height:26px;border-radius:99px;background:var(--dp-line);position:relative;cursor:pointer;flex-shrink:0;margin:0}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}
+.switch input:checked{background:var(--green)}
+.switch input:checked::after{left:21px}
+
+/* Phone */
+.phone-col{display:flex;flex-direction:column;align-items:center;gap:10px;position:sticky;top:16px}
+.phone{width:375px;max-width:100%;height:780px;background:var(--dp-ink);border-radius:52px;padding:12px;box-shadow:0 30px 60px -30px rgba(19,26,46,.55)}
+.screen{width:100%;height:100%;border-radius:40px;overflow:hidden;background:var(--cream);display:flex;flex-direction:column;position:relative;color:var(--brown)}
+.status{height:44px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-weight:600;font-size:14px;position:relative;z-index:4}
+.status .notch{position:absolute;left:50%;top:9px;transform:translateX(-50%);width:104px;height:28px;border-radius:20px;background:#000}
+.status .bars{display:flex;gap:3px;align-items:flex-end}
+.status .bars i{width:3px;background:var(--brown);border-radius:1px}
+.viewport{flex:1;position:relative;overflow:hidden;min-height:0}
+.scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.page{padding:8px 16px 20px;display:flex;flex-direction:column;gap:14px}
+.ad{flex-shrink:0;background:#fff;border-top:1px solid #EFE6D3;display:flex;justify-content:center;padding:4px 0}
+.ad-unit{width:320px;max-width:100%;height:50px;border:1px solid #E4E6EB;display:flex;align-items:center;gap:8px;padding:0 6px 0 4px;background:#F7FAFF;position:relative;text-decoration:none;color:#1C2B4A}
+.ad-unit .adtag{position:absolute;top:0;left:0;font-size:9px;font-weight:700;background:#F2C230;color:#2A1E14;padding:0 4px;border-bottom-right-radius:3px}
+.ad-unit img{width:38px;height:38px;border-radius:7px;margin-left:12px}
+.ad-unit .adtext{flex:1;min-width:0;font-size:11.5px;line-height:1.25}
+.ad-unit .adtext b{display:block;font-size:12.5px}
+.ad-unit .adcta{font-size:11.5px;font-weight:700;background:#1A73E8;color:#fff;padding:6px 10px;border-radius:4px}
+.tabbar{flex-shrink:0;background:#fff;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px 22px;border-top:1px solid #F1EADB}
+.tabbar button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--muted);cursor:pointer;padding:2px 0;position:relative}
+.tabbar .ico{width:52px;height:28px;border-radius:99px;display:grid;place-items:center}
+.tabbar button[aria-current="page"]{color:var(--green-d)}
+.tabbar button[aria-current="page"] .ico{background:rgba(31,168,79,.14)}
+.tabbar svg{width:22px;height:22px}
+.badge{position:absolute;top:2px;left:calc(50% + 6px);width:8px;height:8px;border-radius:50%;background:var(--red)}
+
+/* Pushed screens */
+.push{position:absolute;inset:0;background:var(--cream);z-index:3;display:flex;flex-direction:column;animation:slidein .22s ease-out}
+@keyframes slidein{from{transform:translateX(30%);opacity:.4}to{transform:none;opacity:1}}
+.appbar{height:48px;flex-shrink:0;display:flex;align-items:center;gap:6px;padding:0 8px;font-family:var(--f-app);font-weight:700;font-size:17px}
+.appbar button{background:none;border:0;width:40px;height:40px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.push .scroll{position:relative;inset:auto;flex:1}
+
+/* Notification */
+.notif{position:absolute;left:10px;right:10px;top:48px;z-index:6;background:rgba(255,255,255,.96);border-radius:18px;padding:10px 12px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px -10px rgba(0,0,0,.35);cursor:pointer;border:0;text-align:left;animation:drop .35s ease-out}
+@keyframes drop{from{transform:translateY(-120%)}to{transform:none}}
+.notif img{width:36px;height:36px;border-radius:9px;background:var(--cream);object-fit:contain}
+.notif b{display:block;font-size:13px}
+.notif span{font-size:12.5px;color:#444}
+.toast{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:#323232;color:#fff;font-size:13px;padding:9px 14px;border-radius:8px;z-index:7;white-space:nowrap}
+
+/* App components */
+.h{font-family:var(--f-app);font-weight:800;line-height:1.15;margin:0;color:var(--brown)}
+.body{margin:0;font-size:14px;line-height:1.45;color:var(--muted)}
+.label{font-size:12px;font-weight:700;letter-spacing:1.2px;color:var(--green-d);text-transform:uppercase;margin-top:4px}
+.card{background:#fff;border-radius:20px;padding:16px}
+.card.dark{background:var(--brown)}
+.card.dark .h{color:var(--cream)}
+.card.dark .body{color:var(--sand)}
+.pill{align-self:flex-start;border:0;border-radius:99px;padding:9px 16px;font-weight:700;font-size:13.5px;cursor:pointer;background:var(--green);color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.pill.gold{background:var(--gold);color:var(--brown)}
+.pill.outline{background:transparent;border:1.5px solid var(--green);color:var(--green-d)}
+.pill.full{align-self:stretch;justify-content:center;padding:13px 16px;font-size:15px}
+.apphead{display:flex;align-items:center;gap:12px}
+.apphead img{width:44px}
+.hero{background:var(--green);border-radius:22px;overflow:hidden;color:#fff}
+.hero .in{padding:20px 18px 18px;display:flex;flex-direction:column;gap:8px}
+.hero .h{color:#fff;font-size:24px}
+.hero .body{color:#fff}
+.kente{height:6px;background:repeating-linear-gradient(90deg,var(--gold) 0 14px,var(--brown) 14px 20px)}
+.kicker{font-size:11.5px;font-weight:700;letter-spacing:1.1px;color:var(--gold);text-transform:uppercase}
+.codebox{display:flex;align-items:center;gap:8px;border:1.5px solid var(--gold);background:var(--brown-s);border-radius:12px;padding:4px 4px 4px 12px}
+.codebox code{flex:1;color:var(--gold);font-weight:700;letter-spacing:1.5px;font-size:14px}
+.codebox button{background:none;border:0;color:var(--cream);font-weight:600;cursor:pointer;padding:8px 10px;border-radius:8px;font-size:13px}
+.spincard{display:flex;align-items:center;gap:14px;background:var(--gold);border-radius:20px;padding:14px 16px;border:0;cursor:pointer;text-align:left;width:100%}
+.spincard .disc{width:52px;height:52px;border-radius:50%;background:var(--brown);display:grid;place-items:center;flex-shrink:0}
+.spincard .h{font-size:17px}
+.spincard .body{color:var(--brown);font-size:13px}
+.hrow{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
+.hrow::-webkit-scrollbar{display:none}
+.mini{flex:0 0 138px;scroll-snap-align:start;background:#fff;border-radius:16px;overflow:hidden;border:0;padding:0 0 10px;cursor:pointer;text-align:left}
+.mini img{width:138px;height:112px;object-fit:cover;display:block}
+.mini b{display:block;font-size:12.5px;padding:8px 10px 0;line-height:1.25;color:var(--brown);height:40px;overflow:hidden}
+.mini span{display:block;padding:2px 10px 0;font-family:var(--f-app);font-weight:800;color:var(--green);font-size:13.5px}
+.prod{display:flex;gap:12px;background:#fff;border-radius:18px;padding:10px;border:0;cursor:pointer;text-align:left;width:100%;align-items:center}
+.prod img,.prod .ph{width:84px;height:96px;border-radius:12px;object-fit:cover;flex-shrink:0}
+.prod .ph{background:var(--sand);display:grid;place-items:center}
+.prod b{display:block;font-family:var(--f-app);font-size:15px;line-height:1.2;color:var(--brown)}
+.prod .price{font-family:var(--f-app);font-weight:800;color:var(--green);font-size:15px}
+.scent{background:#fff;border-radius:20px;overflow:hidden;border:2.5px solid transparent}
+.scent.chosen{border-color:var(--green)}
+.scent .img{position:relative}
+.scent img{width:100%;height:130px;object-fit:cover;display:block}
+.scent .new{position:absolute;top:10px;left:10px;background:var(--gold);font-size:11px;font-weight:700;letter-spacing:.8px;padding:4px 9px;border-radius:99px}
+.scent .in{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px}
+.bar{display:grid;grid-template-columns:86px 1fr 40px;align-items:center;gap:8px;font-size:13.5px}
+.bar .tr{height:9px;border-radius:99px;background:var(--track);overflow:hidden}
+.bar .tr i{display:block;height:100%;border-radius:99px;background:var(--gold)}
+.bar.me{font-weight:700}
+.bar.me .tr i{background:var(--green)}
+.bar .pc{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.tile{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:12px;text-decoration:none;color:inherit;border:0;width:100%;text-align:left;cursor:pointer}
+.tile .bd{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;color:#fff;font-family:var(--f-app);font-weight:800;flex-shrink:0;overflow:hidden}
+.tile .bd img{width:100%;height:100%;object-fit:contain;background:#fff}
+.tile b{display:block;font-family:var(--f-app);font-size:14.5px;color:var(--brown)}
+.tile span{font-size:12.5px;color:var(--muted)}
+.tile .t{flex:1;min-width:0}
+
+/* Spin */
+.wheelwrap{position:relative;width:280px;height:280px;margin:4px auto 0}
+.wheelwrap canvas{width:280px;height:280px;display:block}
+.pointer{position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:26px solid var(--brown);filter:drop-shadow(0 2px 0 var(--gold))}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:99px;padding:4px;gap:4px}
+.seg button{border:0;border-radius:99px;padding:8px;font-weight:600;cursor:pointer;background:transparent;color:var(--brown)}
+.seg button[aria-pressed="true"]{background:var(--green);color:#fff}
+.booth{border-radius:20px;padding:18px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center;background:var(--green);color:#fff}
+.booth.used{background:#E9E2D6;color:var(--muted)}
+.booth .big{font-family:var(--f-app);font-weight:800;font-size:26px;color:var(--gold)}
+.booth.used .big{color:var(--muted)}
+.booth .clock{font-variant-numeric:tabular-nums;font-weight:700;font-size:15px}
+.confirm{background:#fff;color:var(--brown);border-radius:14px;padding:12px;text-align:left;font-size:13px;display:flex;flex-direction:column;gap:8px;width:100%}
+.story-img{width:100%;height:190px;object-fit:cover;display:block}
+.story p{margin:0;font-size:14.5px;line-height:1.55;color:var(--brown)}
+.checks{display:flex;flex-direction:column;gap:8px}
+.checks div{display:flex;gap:10px;align-items:center;color:#fff;font-size:14.5px}
+
+/* CTA */
+.cta{background:var(--dp-ink);color:#fff}
+.cta .wrap{padding-block:36px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+.cta h2{margin:0 0 8px;font-family:var(--f-dp);font-size:30px;letter-spacing:-.5px}
+.cta p{margin:0;color:#DCE3F2}
+.cta .special{background:var(--dp-gold);color:var(--dp-ink);border-radius:6px;font-weight:700;font-size:12px;letter-spacing:1.4px;padding:4px 10px;display:inline-block;margin-bottom:10px}
+.cta .reach{display:flex;flex-direction:column;gap:8px;font-size:18px;font-weight:700}
+.cta .reach span{user-select:all}
+.cta .reach small{font-size:13px;font-weight:400;color:#AEB8CF}
+.foot{padding-block:16px 28px;font-size:12.5px;color:var(--dp-muted)}
+
+@media (max-width: 880px){
+  .stage{grid-template-columns:minmax(0,1fr);gap:24px}
+  .phone-col{position:static;order:-1}
+  .cta .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width: 420px){
+  .phone{border-radius:40px;padding:8px;height:720px}
+  .screen{border-radius:32px}
+  .form{grid-template-columns:minmax(0,1fr)}
+  .tries{grid-template-columns:minmax(0,1fr)}
+  .wheelwrap,.wheelwrap canvas{width:250px;height:250px}
+}
+@media (prefers-reduced-motion: reduce){
+  .push,.notif{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">DIGIPEACE BUSINESS APPS</div>
+    <div class="spacer"></div>
+    <div class="contact"><span>Call <b>(617) 855-8220</b></span><span>Email <b>info@digipeace.com</b></span></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap intro">
+    <div class="eyebrow">Live demo</div>
+    <h1>Try the Sankofa Shield app</h1>
+    <p>This is the real app we built for Sankofa Shield, a family-owned natural products brand, running in your browser. Tap around the phone. Then use the owner panel to send an offer and watch it land on the customer's screen.</p>
+  </div>
+
+  <div class="wrap stage">
+    <section class="panel" aria-label="Owner panel">
+      <div class="box">
+        <h2>Things to try</h2>
+        <ul class="tries" id="tries"></ul>
+      </div>
+
+      <div class="box">
+        <span class="tag">MANAGER APP</span>
+        <h2>Send an offer to customers</h2>
+        <p class="sub">The owner sends this from their phone. Customers see it in seconds, with no app update.</p>
+        <form class="form" id="offerForm" autocomplete="off">
+          <div class="field full"><label for="oTitle">Title</label><input id="oTitle" maxlength="48" required value="Holiday market: 15% off"></div>
+          <div class="field full"><label for="oMsg">Message</label><textarea id="oMsg" maxlength="160" required>Show this at our Harvard Square booth, or use the code online through Sunday.</textarea></div>
+          <div class="field"><label for="oCode">Code (optional)</label><input id="oCode" maxlength="16" value="HOLIDAY15"></div>
+          <div class="field"><label for="oEnds">Ends</label><select id="oEnds"><option value="1">End of today</option><option value="3" selected>In 3 days</option><option value="7">In a week</option></select></div>
+          <div class="field full"><label for="oAud">Who gets it</label><select id="oAud"></select></div>
+          <div class="field full row" style="flex-direction:row"><button class="btn" type="submit">Send to customers</button><span class="note" id="sendNote" aria-live="polite"></span></div>
+        </form>
+      </div>
+
+      <div class="box">
+        <h2 id="liveHead">Live offers</h2>
+        <div class="live" id="liveList"></div>
+      </div>
+
+      <div class="box">
+        <span class="tag">OPTIONAL</span>
+        <h2>Banner ads</h2>
+        <label class="switch" for="adToggle"><input type="checkbox" id="adToggle" checked><span>Show a banner ad above the tab bar</span></label>
+        <p class="note">Yes, your app can show banner ads. The Sankofa Shield app already has one. Google AdMob fills that space, and the money goes to your own AdMob account. Turn ads off and the space disappears. The ad in this demo is a sample.</p>
+      </div>
+
+      <div class="row"><button class="btn ghost small" type="button" id="resetAll">Reset the demo</button><span class="note">Nothing here is sent anywhere. Vote counts are example numbers.</span></div>
+    </section>
+
+    <div class="phone-col">
+      <div class="phone" aria-label="Sankofa Shield app on a phone">
+        <div class="screen" id="screen">
+          <div class="status"><span id="clock">9:41</span><span class="notch" aria-hidden="true"></span><span class="bars" aria-hidden="true"><i style="height:5px"></i><i style="height:7px"></i><i style="height:9px"></i><i style="height:11px"></i></span></div>
+          <div class="viewport" id="viewport">
+            <div class="scroll" id="tabScroll"><div class="page" id="tabPage"></div></div>
+          </div>
+          <div class="ad" id="adRow"></div>
+          <nav class="tabbar" id="tabbar" aria-label="App tabs"></nav>
+        </div>
+      </div>
+      <p class="note">Sankofa Shield app · iPhone and Android</p>
+    </div>
+  </div>
+
+  <section class="cta">
+    <div class="wrap">
+      <div>
+        <span class="special">SHOW SPECIAL: $1,250 OFF SETUP</span>
+        <h2>Want an app like this for your business?</h2>
+        <p>We build it in your brand, publish it to the App Store and Google Play in your name, and keep it running. Starter apps from $1,500 setup ($250 when you sign at a show) plus $54 a month.</p>
+      </div>
+      <div class="reach">
+        <span>(617) 855-8220</span>
+        <span>info@digipeace.com</span>
+        <small>Call, text or email for a 15-minute demo on your own phone.</small>
+      </div>
+    </div>
+  </section>
+  <div class="wrap foot">Demo of the Sankofa Shield app, built by DigiPeace. Product links open sankofashield.com.</div>
+</main>
+
+<script>
+(() => {
+const STORE = 'https://sankofashield.com/shop/ols/products/';
+const LINKS = {
+  shop: 'https://sankofashield.com/shop', ig: 'https://www.instagram.com/sankofashield',
+  fb: 'https://www.facebook.com/608999595638425', gull: 'https://sankofashield.com/gullaway', dp: 'https://www.digipeace.com'
+};
+const PRODUCTS = [
+  {id:'scent-pack',name:'Odor Ops Scent Packs',price:10,blurb:'All-natural scent packs for closets, drawers, bags and shoes. Two 1-ounce satchels.',img:'img/scent_pack.jpg',slug:'ordor-ops-scent-packs-2-x-1-ounce-satchels',inside:true},
+  {id:'room-spray',name:'Odor Ops Room Deodorizer',price:14,blurb:'Freshens any room naturally. One 33 oz bottle.',img:'img/room_spray.jpg',slug:'odor-ops-room-deodorizer-1-x-33-oz-bottle'},
+  {id:'repellent',name:'Insect Repellent Value Pack',price:20,blurb:'Plant-based protection for the outdoors. Two bottles.',img:'img/repellent.jpg',slug:'sankofa-shield-repellent-value-pack-2-x-33-0z-938-ml-bottles'},
+  {id:'car',name:'Car Air Freshener',price:10,blurb:'Natural freshness on the road.',img:null,slug:'sankofa-shield-car-air-freshener'},
+  {id:'refills',name:'Scent Refills',price:12,blurb:'Keep your favorites going.',img:'img/refills.jpg',slug:'odorops-scent-refills'}
+];
+const SCENTS = [
+  {id:'1luv',name:'1Luv',tag:'Comes in soft but lands with presence. Smooth, floral, and deeply comforting. A little romance. A little serenity. A whole lot of vibe.',img:'img/scent_1luv.jpg'},
+  {id:'island-tings',name:'Island Tings',tag:"Big citrus energy and warm island swagger. One spritz and you're on vacation. A little sunshine. A little breeze. A whole lot of island energy.",img:'img/scent_island.jpg'},
+  {id:'ochi',name:'Ochi',tag:"Cool ocean air and clean island calm. One spritz and you're seaside. A little mist. A little cool. A whole lot of shoreline.",img:'img/scent_ochi.jpg'},
+  {id:'mobay',name:'MoBay',tag:'Struts in full of island charm. A little spice. A little sweet. A whole lot of getaway.',img:'img/scent_mobay.jpg',isNew:true}
+];
+const PRIZES = [
+  {label:'5%',long:'5% off your order',code:'SPIN5',w:24},
+  {label:'$1',long:'$1 off your order',code:'SPIN1',w:22},
+  {label:'10%',long:'10% off your order',code:'SPIN10',w:16},
+  {label:'$2',long:'$2 off your order',code:'SPIN2',w:16},
+  {label:'15%',long:'15% off your order',code:'SPIN15',w:8},
+  {label:'$3',long:'$3 off your order',code:'SPIN3',w:10},
+  {label:'20%',long:'20% off your order',code:'SPIN20',w:4}
+];
+const SEG_COLORS = ['#1FA84F','#F2C230','#2A1E14','#137A38','#F2C230','#3B2C1F','#C0392B'];
+const STANDING = {kind:'Welcome',title:'Follow us for 10% off',message:'Follow @sankofashield on Instagram and get 10% off your first purchase.',action:'Follow on Instagram',url:LINKS.ig};
+const LETTER = [
+ "Sankofa Shield is not about chasing wealth or filling our own pockets. It's about building a revenue stream that uplifts the village around us. Too many go without, and we refuse to let that continue. Our goal isn't measured by financial success but by the lives we touch, the opportunities we create, and the future we shape.",
+ "Some might say this makes us bad business people, but if it makes us good people, then we are exactly where we need to be. We want to help every child we know attend camp, explore their passions, and access higher education. We want to invest in micro-businesses, strengthen our village, and empower people.",
+ "For us, money has never been the goal. It has always been a tool. We are committed to building a business that shares our values, that thinks beyond profit and focuses on impact. Some may see that as unconventional, but to us, it's the only way forward.",
+ "This journey is one of faith, born from nothing but a deep desire to serve. What started as something we did for friends and family has now grown into a mission we embrace wholeheartedly. We were challenged to think bigger, and now we walk this road with purpose, ready to see how far we can go and how many lives we can change. Pray for us. This is scary, but scary has never stopped us before :-)"
+];
+const MOMMA = [
+ "If there's one truth I've learned in life, it's that you can never fault that logic.",
+ "For as long as I can remember, I've been surrounded by young people: coaching, camp counselor, teaching, or mentoring. And I've seen firsthand that there is no wrong too great, no moment too dire, that won't find forgiveness in the utterance of that phrase. A mother's honor is to be protected to death and beyond. \"What you say about Momma?\" has always been a call to arms, to hands, to action.",
+ "So when you ask why we started Sankofa Shield, my answer is simple. I did it for my Momma.",
+ "Norma Elanor Brown believed in the wisdom of nature. She taught us the value of healing beyond prescriptions, beyond trends, rooted in the earth itself. Milk thistle for the liver, charcoal when the stomach was off, bissee tea for strength. She lived by the power of natural remedies, passing that knowledge down like an heirloom.",
+ "Sankofa Shield is an extension of her legacy. It's a promise to honor what she knew in the cures and traditions that nourished generations before us. It's our way of protecting, preserving, and providing, just as she did.",
+ "But it's more than just the past. It's about the future. We believe in reclaiming the wisdom that was lost in the rush for convenience. We believe in standing firm against the tide of artificial solutions and quick fixes. We believe in reminding our communities that nature still holds the answers, just as it always has.",
+ "Sankofa Shield is a tribute. A shield. A calling. Because I did it for my Momma. And that is reason enough."
+];
+const TRIES = [
+  ['spin','Spin the daily wheel'],['vote','Vote for a scent'],
+  ['send','Send an offer from the owner panel'],['story','Read the family story'],
+  ['product','Open a product'],['booth','Show a prize at the booth']
+];
+const ICONS = {
+  home:'<path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/>',
+  shop:'<path d="M6 7h12l1 14H5z"/><path d="M9 7a3 3 0 0 1 6 0"/>',
+  scents:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',
+  offers:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
+  more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
+  back:'<path d="M15 5 8 12l7 7"/>',
+  chev:'<path d="m9 6 6 6-6 6"/>',
+  check:'<circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5" stroke="#fff"/>'
+};
+const svg = (n, color='currentColor', size=22, fill='none') => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="${fill}" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const fresh = () => ({
+  tab:'home', push:null, voted:null,
+  counts:{'1luv':42,'island-tings':57,'ochi':31,'mobay':38},
+  offers:[], hasNew:false, spin:null, ads:true, done:{}
+});
+let S = fresh();
+try { const saved = JSON.parse(localStorage.getItem('ss-demo') || 'null'); if (saved && saved.counts) S = Object.assign(fresh(), saved, {push:null}); } catch (e) {}
+const save = () => { try { localStorage.setItem('ss-demo', JSON.stringify(S)); } catch (e) {} };
+
+const $ = id => document.getElementById(id);
+const tabPage = $('tabPage'), viewport = $('viewport');
+
+function mark(k){ if (!S.done[k]) { S.done[k] = true; renderTries(); } }
+function audienceLabel(a){ if (a === 'everyone') return 'Everyone'; const s = SCENTS.find(x => 'voted-'+x.id === a); return 'People who voted ' + (s ? s.name : ''); }
+function liveOffers(){ const now = Date.now(); return S.offers.filter(o => o.active && o.ends > now); }
+function visibleOffers(){
+  const mine = liveOffers().filter(o => o.audience === 'everyone' || o.audience === 'voted-' + S.voted).sort((a,b) => b.at - a.at)
+    .map(o => ({kind: o.audience === 'everyone' ? 'New offer' : 'For ' + SCENTS.find(x => 'voted-'+x.id === o.audience).name + ' fans', title:o.title, message:o.message, code:o.code, action:'Shop on SankofaShield.com', url:LINKS.shop}));
+  return mine.concat([STANDING]);
+}
+
+/* ---------- App views ---------- */
+function offerCard(o){
+  return `<div class="card dark" style="display:flex;flex-direction:column;gap:6px">
+    <div class="kicker">${esc(o.kind)}</div>
+    <h3 class="h" style="font-size:19px">${esc(o.title)}</h3>
+    <p class="body" style="font-size:13.5px">${esc(o.message)}</p>
+    ${o.code ? `<div class="codebox" style="margin-top:4px"><code>${esc(o.code)}</code><button type="button" data-copy="${esc(o.code)}">Copy code</button></div>` : ''}
+    <a class="pill gold" style="margin-top:6px" href="${o.url}" target="_blank" rel="noopener">${esc(o.action)}</a>
+  </div>`;
+}
+function spinCard(){
+  const p = S.spin;
+  return `<button type="button" class="spincard" data-push="spin">
+    <span class="disc"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#F2C230" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg></span>
+    <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><span class="h">${p ? "Today's prize: " + PRIZES[p.i].long : 'Daily spin'}</span>
+    <span class="body">${p ? 'Tap to use it. Come back tomorrow for another spin.' : 'Spin once a day for up to 20% off, online or in person.'}</span></span>
+    ${svg('chev','#2A1E14')}
+  </button>`;
+}
+const views = {
+  home(){
+    const pop = PRODUCTS.filter(p => p.img);
+    return `<div class="apphead"><img src="img/logo.png" alt="Sankofa Shield logo"><div><h2 class="h" style="font-size:19px">Sankofa Shield</h2><p class="body" style="font-size:12.5px">Rooted in wisdom. Made for today.</p></div></div>
+    <div class="hero"><div class="in"><h2 class="h">Protect yourself from Nature with Nature</h2>
+      <p class="body">Plant-based protection and fresh scents, made without harmful chemicals.</p>
+      <p class="body">We're family-owned. Kevin and JoAnn started Sankofa Shield in honor of Kevin's mother, Norma Brown.</p>
+      <button type="button" class="pill gold" data-push="story" style="margin-top:6px">Read our story</button></div><div class="kente"></div></div>
+    <div class="label">For you</div>
+    ${offerCard(visibleOffers()[0])}
+    ${spinCard()}
+    <div class="label">Popular</div>
+    <div class="hrow">${pop.map(p => `<button type="button" class="mini" data-product="${p.id}"><img src="${p.img}" alt=""><b>${esc(p.name)}</b><span>$${p.price}</span></button>`).join('')}</div>
+    ${S.voted ? '' : `<div class="card dark" style="display:flex;flex-direction:column;gap:6px"><h3 class="h" style="font-size:18px;color:var(--gold)">Pick your favorite</h3><p class="body" style="font-size:13.5px">Vote for your scent this month: 1Luv, Island Tings, Ochi or the new MoBay.</p><button type="button" class="pill gold" data-tab="scents" style="margin-top:6px">Vote now</button></div>`}`;
+  },
+  shop(){
+    return `<div class="label">Shop</div><h2 class="h" style="font-size:22px">Natural products, stronger communities</h2>
+    ${PRODUCTS.map(p => `<button type="button" class="prod" data-product="${p.id}">${p.img ? `<img src="${p.img}" alt="">` : `<span class="ph">${svg('shop','#6B5C4B',28)}</span>`}<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px"><b>${esc(p.name)}</b><span class="body" style="font-size:12.5px">${esc(p.blurb)}</span><span class="price">$${p.price}</span></span></button>`).join('')}
+    <div class="card"><h3 class="h" style="font-size:16px">Coming soon</h3><p class="body">Sneak peeks of new products land here first.</p></div>
+    <a class="pill full" href="${LINKS.shop}" target="_blank" rel="noopener">See everything on SankofaShield.com</a>`;
+  },
+  scents(){
+    const mine = SCENTS.find(s => s.id === S.voted);
+    const total = Object.values(S.counts).reduce((a,b) => a+b, 0);
+    const top = Math.max(...Object.values(S.counts));
+    return `<div class="label">Scent vote</div>
+    <h2 class="h" style="font-size:22px">${mine ? 'Thanks for voting!' : 'Which scent should we make more of?'}</h2>
+    <p class="body">${mine ? `You picked ${mine.name} this month. Changed your mind? Reset your vote in More, under Settings.` : 'One vote a month. Your pick helps us decide what to make next.'}</p>
+    ${mine ? `<div class="card" style="display:flex;flex-direction:column;gap:10px"><div><h3 class="h" style="font-size:16px">How everyone voted</h3><p class="body" style="font-size:12.5px">${total} votes in the app and at our booths (example numbers)</p></div>
+      ${SCENTS.map(s => `<div class="bar ${s.id===S.voted?'me':''}"><span>${s.name}</span><span class="tr"><i style="width:${(S.counts[s.id]/top*100).toFixed(1)}%"></i></span><span class="pc">${Math.round(S.counts[s.id]*100/total)}%</span></div>`).join('')}</div>` : ''}
+    ${SCENTS.map(s => `<div class="scent ${s.id===S.voted?'chosen':''}"><div class="img"><img src="${s.img}" alt="${s.name} scent card">${s.isNew?'<span class="new">NEW</span>':''}</div>
+      <div class="in"><div style="display:flex;align-items:center"><h3 class="h" style="font-size:18px;flex:1">${s.name}</h3>${s.id===S.voted?svg('check','#1FA84F',24,'#1FA84F'):''}</div>
+      <p class="body" style="font-size:13px">${esc(s.tag)}</p>${mine?'':`<button type="button" class="pill" data-vote="${s.id}" style="margin-top:4px">Vote ${s.name}</button>`}</div></div>`).join('')}
+    ${mine ? `<button type="button" class="pill full" data-product="scent-pack">Get ${mine.name} in a scent pack</button>` : ''}`;
+  },
+  offers(){
+    return `<div class="label">Offers</div><h2 class="h" style="font-size:22px">Just for app folks</h2>
+    ${spinCard()}
+    ${visibleOffers().map(offerCard).join('')}
+    <p class="body" style="font-size:12.5px">New offers from Sankofa Shield show up here. Use the code at checkout on SankofaShield.com.</p>`;
+  },
+  more(){
+    const mine = SCENTS.find(s => s.id === S.voted);
+    const tile = (bd, t, sub, href, attr='') => `<a class="tile" ${href?`href="${href}" target="_blank" rel="noopener"`:''} ${attr}>${bd}<span class="t"><b>${t}</b><span>${sub}</span></span>${svg('chev','#B2A28C')}</a>`;
+    return `<div class="label">Connect</div>
+    ${tile('<span class="bd" style="background:linear-gradient(45deg,#F2C230,#D6336C,#7B3FE4)">IG</span>','Follow on Instagram','@sankofashield · 10% off your first purchase',LINKS.ig)}
+    ${tile('<span class="bd" style="background:#1877F2">f</span>','Facebook','Sankofa Shield',LINKS.fb)}
+    ${tile('<span class="bd" style="background:var(--green)">☎</span>','617-855-8220','P.O. Box 232, Randolph, MA 02368','')}
+    <div class="label">Family of brands</div>
+    ${tile('<span class="bd"><img src="img/gullaway.png" alt=""></span>','GullAway','Sankofa Shield repellent tech. A humane, ultrasonic seagull deterrent for beaches, boats and patios.',LINKS.gull)}
+    ${tile('<span class="bd" style="border:1px solid #EADFCA"><img src="img/digipeace.png" alt="" style="padding:4px"></span>','DigiPeace','Our app studio: ElfAnt, Game Night, Jo Breezy, 2Fish4Life and more.',LINKS.dp)}
+    <div class="label">Where we'll be</div>
+    <div class="card"><h3 class="h" style="font-size:15px">Black Business Holiday Marketplace</h3><p class="body" style="font-size:13px">Dec 19–20 · Sat 11–7, Sun 12–6<br>One Brattle Square, Harvard Square, Cambridge</p></div>
+    <div class="label">Settings</div>
+    <div class="card" style="display:flex;flex-direction:column;gap:8px"><h3 class="h" style="font-size:15px">Scent vote</h3>
+      <p class="body">${mine ? `You picked ${mine.name} this month. Reset it to vote again and bring back the “Pick your favorite” card on Home.` : "You haven't voted this month. The “Pick your favorite” card is showing on Home."}</p>
+      ${mine ? '<button type="button" class="pill outline" data-act="resetvote">Reset my vote</button>' : ''}</div>
+    <p class="body" style="text-align:center;font-size:11.5px">Sankofa Shield · Protect yourself from Nature with Nature</p>`;
+  }
+};
+
+const pushes = {
+  story(){
+    return {title:'Our story', html:`<img class="story-img" src="img/story_kev_jo.jpg" alt="Kevin and JoAnn of Sankofa Shield">
+    <div class="page story"><div class="label">Letter from Kevin and JoAnn</div>${LETTER.map(p => `<p>${esc(p)}</p>`).join('')}
+    <div class="hero" style="border-radius:24px"><div class="in" style="padding:20px"><h3 class="h" style="color:#fff;font-size:22px">This is us</h3>
+      <p class="body" style="color:#fff;font-size:15px">Sankofa Shield is a family‑owned brand built on protection, culture, and intentional design, without harmful chemicals. From our all‑natural Odor Ops scent packs to our room deodorizers and plant‑based insect repellents, we create products that bring peace to your space, joy to your heart, while keeping your eye on the ancient practices that honored home, spirit, and community.</p>
+      <h4 class="h" style="color:var(--gold);font-size:17px;margin-top:8px">What makes us unique?</h4>
+      <div class="checks">${['Eco-friendly & chemical-free','Inspired by generations of wisdom',"Crafted from nature's finest ingredients"].map(t => `<div>${svg('check','#F2C230',20,'#F2C230')}${t}</div>`).join('')}</div>
+      <button type="button" class="pill gold" data-tab="shop" style="margin-top:8px">Check out our store</button></div></div>
+    <img src="img/story_momma.jpg" alt="Norma Elanor Brown" style="width:100%;border-radius:18px;display:block">
+    <h3 class="h" style="font-size:20px">Who motivated us to start Sankofa Shield?</h3>
+    <p class="body" style="font-style:italic">"Sankofa" is an Akan word: go back and get it. The bird on our shield looks back while moving forward.</p>
+    ${MOMMA.map(p => `<p>${esc(p)}</p>`).join('')}</div>`};
+  },
+  product(id){
+    const p = PRODUCTS.find(x => x.id === id);
+    return {title:p.name, html:`${p.img ? `<img class="story-img" src="${p.img}" alt="${esc(p.name)}" style="height:260px;object-fit:contain;background:#fff">` : ''}
+    <div class="page"><h2 class="h" style="font-size:22px">${esc(p.name)}</h2><div class="h" style="color:var(--green);font-size:20px">$${p.price}</div>
+    <p class="body">${esc(p.blurb)} Eco-friendly and chemical-free, inspired by generations of wisdom.</p>
+    ${p.inside ? `<div class="label">What's inside · fighting the funk</div><div class="card" style="display:flex;flex-direction:column;gap:8px">
+      ${[['Activated charcoal','Traps airborne impurities, moisture and odor.'],['Coffee grounds','A carbon-rich, natural odor neutralizer.'],['Cedar shavings','Naturally moisture-absorbing and aromatic.'],['Essential oils','Signature blends that awaken the senses while neutralizing odor on contact.']].map(([a,b]) => `<div><b style="font-size:14px">${a}</b><p class="body" style="font-size:13px">${b}</p></div>`).join('')}</div>
+      <p class="body" style="font-size:13px">Scents: ${SCENTS.map(s=>s.name).join(' · ')}. Also available as a room deodorizer spray.</p>` : ''}
+    <a class="pill full" href="${STORE}${p.slug}" target="_blank" rel="noopener">Buy on SankofaShield.com</a></div>`};
+  },
+  spin(){
+    return {title:'Daily spin', html:`<div class="page" id="spinPage"></div>`, after: renderSpin};
+  }
+};
+
+/* ---------- Spin ---------- */
+let rot = 0, spinning = false, clockTimer = null, confirmOpen = false;
+function drawWheel(){
+  const c = $('wheel'); if (!c) return;
+  const size = c.clientWidth || 280, dpr = window.devicePixelRatio || 1;
+  c.width = size*dpr; c.height = size*dpr;
+  const g = c.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0);
+  const r = size/2, seg = Math.PI*2/PRIZES.length;
+  g.clearRect(0,0,size,size);
+  g.beginPath(); g.arc(r,r,r-1,0,Math.PI*2); g.fillStyle='#2A1E14'; g.fill();
+  PRIZES.forEach((p,k) => {
+    const a0 = -Math.PI/2 + rot + k*seg;
+    g.beginPath(); g.moveTo(r,r); g.arc(r,r,r-8,a0,a0+seg); g.closePath();
+    g.fillStyle = SEG_COLORS[k]; g.fill(); g.strokeStyle='#FBF3E0'; g.lineWidth=2; g.stroke();
+    g.save(); g.translate(r,r); g.rotate(a0+seg/2); g.textAlign='right'; g.textBaseline='middle';
+    g.fillStyle = SEG_COLORS[k] === '#F2C230' ? '#2A1E14' : '#FFFFFF';
+    g.font = `800 ${Math.round(size/12)}px Poppins, Inter, sans-serif`; g.fillText(p.label, r-22, 1); g.restore();
+  });
+  g.beginPath(); g.arc(r,r,r*0.16,0,Math.PI*2); g.fillStyle='#2A1E14'; g.fill();
+  g.beginPath(); g.arc(r,r,r*0.16-4,0,Math.PI*2); g.fillStyle='#F2C230'; g.fill();
+}
+function restAngle(i){ const seg = Math.PI*2/PRIZES.length; const jitter = (Math.random()-.5)*seg*0.6; return ((Math.PI*2 - (i+0.5)*seg + jitter) % (Math.PI*2) + Math.PI*2) % (Math.PI*2); }
+function pickPrize(){ const tot = PRIZES.reduce((a,p)=>a+p.w,0); let r = Math.random()*tot, i = 0; while (r >= PRIZES[i].w) { r -= PRIZES[i].w; i++; } return i; }
+function doSpin(){
+  if (spinning || S.spin) return;
+  spinning = true; renderSpin();
+  const i = pickPrize(), target = restAngle(i);
+  const start = rot, cur = ((rot % (Math.PI*2)) + Math.PI*2) % (Math.PI*2);
+  const end = start + (target - cur + Math.PI*2) % (Math.PI*2) + Math.PI*2*5;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, dur = reduce ? 300 : 4200, t0 = performance.now();
+  const step = now => {
+    const t = Math.min(1,(now-t0)/dur), e = 1 - Math.pow(1-t,4);
+    rot = start + (end-start)*e; drawWheel();
+    if (t < 1) requestAnimationFrame(step);
+    else { spinning = false; S.spin = {i, mode:'online', used:false}; mark('spin'); save(); renderSpin(); renderTab(); }
+  };
+  requestAnimationFrame(step);
+}
+function renderSpin(){
+  const el = $('spinPage'); if (!el) return;
+  clearInterval(clockTimer);
+  const p = S.spin, prize = p && PRIZES[p.i];
+  el.innerHTML = `<h2 class="h" style="font-size:24px">${p ? 'You won!' : 'Spin for a discount'}</h2>
+  <p class="body">${p ? 'Use it online or in person today.' : 'One spin a day. Use your prize online or in person at our booth.'}</p>
+  <div class="wheelwrap"><canvas id="wheel" role="img" aria-label="Prize wheel: 5%, $1, 10%, $2, 15%, $3 and 20% off"></canvas><span class="pointer" aria-hidden="true"></span></div>
+  ${p ? `<div class="card dark" style="display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center">
+      <div class="kicker">Today's prize</div><div class="h" style="font-size:24px;color:var(--gold)">${prize.long}</div>
+      <div class="seg" style="align-self:stretch" role="group" aria-label="Where you'll use it"><button type="button" data-mode="online" aria-pressed="${p.mode==='online'}">Online</button><button type="button" data-mode="person" aria-pressed="${p.mode==='person'}">In person</button></div></div>
+    ${p.mode==='online' ? `<div class="card dark" style="display:flex;flex-direction:column;gap:10px"><p class="body">Enter this code at checkout on SankofaShield.com.</p>
+        <div class="codebox"><code>${prize.code}</code><button type="button" data-copy="${prize.code}">Copy</button></div>
+        <a class="pill gold" href="${LINKS.shop}" target="_blank" rel="noopener">Shop on SankofaShield.com</a></div>`
+      : `<div class="booth ${p.used?'used':''}"><b>${p.used ? 'Used at the booth' : 'Show this screen at our booth'}</b><div class="big">${prize.long}</div><div class="clock" id="boothClock"></div>
+        ${p.used ? '' : confirmOpen ? `<div class="confirm"><b>For Sankofa Shield staff</b>Apply ${prize.long.toLowerCase()} to this sale, then tap Mark as used. It can't be used in person again today.<div class="row"><button type="button" class="pill" data-act="markused">Mark as used</button><button type="button" class="pill outline" data-act="cancelused">Cancel</button></div></div>` : '<button type="button" class="pill gold" data-act="staff" style="align-self:center">Staff: mark as used</button>'}</div>`}
+    <button type="button" class="pill outline" data-act="spinagain" style="align-self:center">Spin again (demo only)</button>`
+  : `<button type="button" class="pill full" data-act="spin" ${spinning?'disabled':''}>${spinning ? 'Spinning…' : 'Spin the wheel'}</button>`}`;
+  drawWheel();
+  const ck = $('boothClock');
+  if (ck) { const tick = () => { const d = new Date(); ck.textContent = d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}) + ' · ' + d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit'}); }; tick(); clockTimer = setInterval(tick, 1000); }
+}
+
+/* ---------- Shell rendering ---------- */
+function renderTab(){
+  const sc = $('tabScroll'), top = sc.scrollTop;
+  tabPage.innerHTML = views[S.tab]();
+  sc.scrollTop = top;
+}
+function renderTabbar(){
+  const tabs = [['home','Home'],['shop','Shop'],['scents','Scents'],['offers','Offers'],['more','More']];
+  $('tabbar').innerHTML = tabs.map(([k,l]) => `<button type="button" data-tab="${k}" ${S.tab===k?'aria-current="page"':''}><span class="ico">${svg(k, 'currentColor', 22, S.tab===k && k!=='more' ? 'currentColor' : 'none')}</span>${l}${k==='offers'&&S.hasNew?'<span class="badge" aria-label="new offer"></span>':''}</button>`).join('');
+  $('tabbar').hidden = !!S.push;
+}
+function renderAd(){
+  const row = $('adRow');
+  row.hidden = !S.ads || !!S.push;
+  row.innerHTML = `<a class="ad-unit" href="${LINKS.gull}" target="_blank" rel="noopener" aria-label="Sample banner ad"><span class="adtag">Ad</span><img src="img/gullaway.png" alt=""><span class="adtext"><b>GullAway</b>Keep seagulls off your boat and patio, humanely.</span><span class="adcta">Learn more</span></a>`;
+}
+function openPush(kind, arg){
+  closePush(true);
+  const v = pushes[kind](arg);
+  const el = document.createElement('div'); el.className = 'push'; el.id = 'push';
+  el.innerHTML = `<div class="appbar"><button type="button" data-act="back" aria-label="Back">${svg('back','#2A1E14')}</button><span style="overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${esc(v.title)}</span></div><div class="scroll">${v.html}</div>`;
+  viewport.appendChild(el);
+  S.push = kind;
+  if (kind === 'story') mark('story');
+  if (kind === 'product') mark('product');
+  if (v.after) v.after();
+  renderTabbar(); renderAd();
+}
+function closePush(quiet){
+  const el = $('push'); if (el) el.remove();
+  clearInterval(clockTimer); confirmOpen = false;
+  S.push = null;
+  if (!quiet) { renderTabbar(); renderAd(); renderTab(); }
+}
+function setTab(t){
+  closePush(true);
+  S.tab = t;
+  if (t === 'offers') S.hasNew = false;
+  $('tabScroll').scrollTop = 0;
+  renderTab(); renderTabbar(); renderAd(); save();
+}
+let toastT;
+function toast(msg){
+  const old = document.querySelector('.toast'); if (old) old.remove();
+  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; t.setAttribute('role','status');
+  $('screen').appendChild(t); clearTimeout(toastT); toastT = setTimeout(() => t.remove(), 1800);
+}
+let notifT;
+function notify(o){
+  const old = document.querySelector('.notif'); if (old) old.remove();
+  const n = document.createElement('button'); n.type = 'button'; n.className = 'notif'; n.dataset.tab = 'offers';
+  n.innerHTML = `<img src="img/logo.png" alt=""><span style="flex:1;min-width:0"><b>Sankofa Shield · now</b><span>${esc(o.title)}</span></span>`;
+  $('screen').appendChild(n); clearTimeout(notifT); notifT = setTimeout(() => n.remove(), 5000);
+}
+
+/* ---------- Owner panel ---------- */
+function renderTries(){
+  $('tries').innerHTML = TRIES.map(([k,l]) => `<li class="${S.done[k]?'done':''}"><span class="dot" aria-hidden="true"></span><span>${l}${S.done[k]?' <span class="note" style="display:inline">(done)</span>':''}</span></li>`).join('');
+}
+function renderAudience(){
+  const sel = $('oAud'), v = sel.value || 'everyone';
+  sel.innerHTML = `<option value="everyone">Everyone with the app</option>` + SCENTS.map(s => `<option value="voted-${s.id}">People who voted ${s.name}</option>`).join('');
+  sel.value = v;
+}
+function fmtEnds(t){ const d = Math.round((t - Date.now())/86400000); return d <= 0 ? 'ends today' : d === 1 ? 'ends tomorrow' : `ends in ${d} days`; }
+function renderLive(){
+  const live = liveOffers().sort((a,b)=>b.at-a.at), ended = S.offers.filter(o => !o.active).sort((a,b)=>b.at-a.at);
+  $('liveHead').textContent = `Live offers (${live.length})`;
+  let h = live.length ? '' : '<p class="note">No offers out right now. Send one above.</p>';
+  h += live.map(o => {
+    const reaches = o.audience === 'everyone' || o.audience === 'voted-' + S.voted;
+    return `<div class="live-item"><div class="t"><b>${esc(o.title)}</b><span>${audienceLabel(o.audience)} · ${fmtEnds(o.ends)}${o.code ? ' · code ' + esc(o.code) : ''}</span>${reaches ? '' : `<span style="display:block;color:#8A5A00">Not on this phone: you haven't voted ${esc(SCENTS.find(s=>'voted-'+s.id===o.audience).name)}.</span>`}</div><span class="pill-state">LIVE</span><button class="btn ghost small" type="button" data-end="${o.id}">End</button></div>`;
+  }).join('');
+  if (ended.length) h += '<p class="note" style="margin-top:4px">Ended</p>' + ended.slice(0,3).map(o => `<div class="live-item ended"><div class="t"><b>${esc(o.title)}</b><span>${audienceLabel(o.audience)}</span></div><span class="pill-state">ENDED</span></div>`).join('');
+  $('liveList').innerHTML = h;
+}
+
+$('offerForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const o = {id: 'o' + Date.now(), title: $('oTitle').value.trim(), message: $('oMsg').value.trim(), code: $('oCode').value.trim().toUpperCase() || null,
+    audience: $('oAud').value, ends: Date.now() + (+$('oEnds').value)*86400000 - 60000, at: Date.now(), active: true};
+  if (!o.title || !o.message) return;
+  S.offers.push(o); mark('send');
+  const reaches = o.audience === 'everyone' || o.audience === 'voted-' + S.voted;
+  if (reaches) { if (S.tab !== 'offers' || S.push) S.hasNew = true; notify(o); }
+  $('sendNote').textContent = reaches ? 'Sent. Look at the phone.' : `Sent to people who voted ${SCENTS.find(s=>'voted-'+s.id===o.audience).name}. Vote that scent on the phone to see it.`;
+  save(); renderLive(); renderTabbar(); if (!S.push) renderTab();
+});
+$('liveList').addEventListener('click', e => {
+  const b = e.target.closest('[data-end]'); if (!b) return;
+  const o = S.offers.find(x => x.id === b.dataset.end); if (o) o.active = false;
+  save(); renderLive(); if (!S.push) renderTab();
+  $('sendNote').textContent = 'Ended. It left the phone right away.';
+});
+$('adToggle').addEventListener('change', e => { S.ads = e.target.checked; save(); renderAd(); });
+$('resetAll').addEventListener('click', () => {
+  S = fresh(); rot = 0; save(); closePush(true); $('adToggle').checked = true; $('sendNote').textContent = '';
+  renderAll();
+});
+
+/* ---------- Phone clicks ---------- */
+async function copy(text){
+  try { await navigator.clipboard.writeText(text); toast(`Copied ${text}`); }
+  catch (e) { toast(`Code: ${text}`); }
+}
+$('screen').addEventListener('click', e => {
+  const t = e.target.closest('button,a'); if (!t) return;
+  const d = t.dataset;
+  if (d.tab) { const n = document.querySelector('.notif'); if (n && t === n) n.remove(); setTab(d.tab); return; }
+  if (d.push) { openPush(d.push); return; }
+  if (d.product) { openPush('product', d.product); return; }
+  if (d.copy) { copy(d.copy); return; }
+  if (d.vote) { S.voted = d.vote; S.counts[d.vote]++; mark('vote'); save(); renderTab(); renderLive(); toast('Thanks for voting!'); return; }
+  if (d.mode) { S.spin.mode = d.mode; confirmOpen = false; save(); renderSpin(); return; }
+  switch (d.act) {
+    case 'back': closePush(); break;
+    case 'spin': doSpin(); break;
+    case 'staff': confirmOpen = true; renderSpin(); break;
+    case 'cancelused': confirmOpen = false; renderSpin(); break;
+    case 'markused': S.spin.used = true; confirmOpen = false; mark('booth'); save(); renderSpin(); break;
+    case 'spinagain': S.spin = null; save(); renderSpin(); renderTab(); break;
+    case 'resetvote': if (S.voted) S.counts[S.voted]--; S.voted = null; save(); renderTab(); renderLive(); break;
+  }
+});
+
+function tickClock(){ $('clock').textContent = new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).replace(/\s?[AP]M/,''); }
+function renderAll(){ renderTries(); renderAudience(); renderLive(); renderTab(); renderTabbar(); renderAd(); }
+$('adToggle').checked = S.ads;
+tickClock(); setInterval(tickClock, 15000);
+setInterval(() => { renderLive(); }, 60000);
+renderAll();
+if (document.fonts) document.fonts.ready.then(drawWheel);
+})();
+</script>
+</body>
+</html>
