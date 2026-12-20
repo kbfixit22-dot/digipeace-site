@@ -275,7 +275,7 @@ h1{margin:0;font-family:var(--f-dp);font-size:clamp(30px,5vw,46px);line-height:1
         <span class="tag">OPTIONAL</span>
         <h2>Banner ads</h2>
         <label class="switch" for="adToggle"><input type="checkbox" id="adToggle" checked><span>Show a banner ad above the tab bar</span></label>
-        <p class="note">Yes, your app can show banner ads. The Sankofa Shield app already has one. Google AdMob fills that space, and the money goes to your own AdMob account. Turn ads off and the space disappears. The ad in this demo is a sample.</p>
+        <p class="note">Yes, your app can show banner ads. The Sankofa Shield app already has one. Google AdMob fills that space, and the money goes to your own AdMob account. Turn ads off and the space disappears. On this page, Google fills the space with a real ad when it has one. Please don't click ads on your own pages or app.</p>
       </div>
 
       <div class="row"><button class="btn ghost small" type="button" id="resetAll">Reset the demo</button><span class="note">Nothing here is sent anywhere. Vote counts are example numbers.</span></div>
@@ -578,10 +578,27 @@ function renderTabbar(){
   $('tabbar').innerHTML = tabs.map(([k,l]) => `<button type="button" data-tab="${k}" ${S.tab===k?'aria-current="page"':''}><span class="ico">${svg(k, 'currentColor', 22, S.tab===k && k!=='more' ? 'currentColor' : 'none')}</span>${l}${k==='offers'&&S.hasNew?'<span class="badge" aria-label="new offer"></span>':''}</button>`).join('');
   $('tabbar').hidden = !!S.push;
 }
+/* Banner ad. With an AdSense ad unit id in ADSENSE.slot, a real Google ad fills the space; until then,
+   or when Google has no ad to show, a sample ad does. Turning ads off removes the unit entirely. */
+const ADSENSE = {client: 'ca-pub-3592077876305340', slot: ''};
+let adOn = null, adScript = false;
+const sampleAd = () => `<a class="ad-unit" href="${LINKS.gull}" target="_blank" rel="noopener" aria-label="Sample banner ad"><span class="adtag">Ad</span><img src="img/gullaway.png" alt=""><span class="adtext"><b>GullAway</b>Keep seagulls off your boat and patio, humanely.</span><span class="adcta">Learn more</span></a>`;
 function renderAd(){
   const row = $('adRow');
-  row.hidden = !S.ads || !!S.push;
-  row.innerHTML = `<a class="ad-unit" href="${LINKS.gull}" target="_blank" rel="noopener" aria-label="Sample banner ad"><span class="adtag">Ad</span><img src="img/gullaway.png" alt=""><span class="adtext"><b>GullAway</b>Keep seagulls off your boat and patio, humanely.</span><span class="adcta">Learn more</span></a>`;
+  if (adOn === S.ads) return;
+  adOn = S.ads; row.hidden = !S.ads;
+  if (!S.ads) { row.innerHTML = ''; return; }
+  if (!ADSENSE.slot) { row.innerHTML = sampleAd(); return; }
+  row.innerHTML = `<ins class="adsbygoogle" style="display:inline-block;width:320px;height:50px" data-ad-client="${ADSENSE.client}" data-ad-slot="${ADSENSE.slot}"></ins>`;
+  if (!adScript) {
+    adScript = true;
+    const s = document.createElement('script'); s.async = true; s.crossOrigin = 'anonymous';
+    s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ADSENSE.client;
+    document.head.appendChild(s);
+  }
+  try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+  const ins = row.querySelector('ins');
+  setTimeout(() => { if (ins.isConnected && ins.getAttribute('data-ad-status') !== 'filled') row.innerHTML = sampleAd(); }, 6000);
 }
 function openPush(kind, arg){
   closePush(true);
