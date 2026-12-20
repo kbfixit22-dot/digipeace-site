@@ -30,7 +30,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* Top bar */
 .top{background:var(--dp-ink);color:#fff}
 .top .wrap{display:flex;align-items:center;gap:12px;padding-block:12px;flex-wrap:wrap}
-.brand{font-family:var(--f-dp);font-weight:700;letter-spacing:2px;font-size:13px}
+.brand{font-family:var(--f-dp);font-weight:700;letter-spacing:2px;font-size:13px;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand img{background:#fff;border-radius:7px;padding:3px;width:30px;height:27px;box-sizing:content-box}
+.sitenav{display:flex;gap:4px;flex-wrap:wrap}
+.sitenav a{color:#DCE3F2;text-decoration:none;font-weight:600;font-size:14px;padding:6px 10px;border-radius:6px}
+.sitenav a:hover{color:#fff;background:rgba(255,255,255,.1)}
 .top .spacer{flex:1}
 .top .contact{font-size:13.5px;color:#DCE3F2;display:flex;gap:16px;flex-wrap:wrap}
 .top .contact b{color:#fff;font-weight:600}
@@ -232,7 +236,8 @@ h1{margin:0;font-family:var(--f-dp);font-size:clamp(30px,5vw,46px);line-height:1
 
 <header class="top">
   <div class="wrap">
-    <div class="brand">DIGIPEACE BUSINESS APPS</div>
+    <a class="brand" href="/"><img src="/assets/digipeace-mark.png" alt="" width="30" height="27">DIGIPEACE</a>
+    <nav class="sitenav" aria-label="DigiPeace website"><a href="/">Home</a><a href="/apps.html">Apps</a><a href="/services.html">Services</a><a href="/contact.html">Contact</a></nav>
     <div class="spacer"></div>
     <div class="contact"><span>Call <b>(617) 855-8220</b></span><span>Email <b>info@digipeace.com</b></span></div>
   </div>
@@ -310,7 +315,7 @@ h1{margin:0;font-family:var(--f-dp);font-size:clamp(30px,5vw,46px);line-height:1
       </div>
     </div>
   </section>
-  <div class="wrap foot">Demo of the Sankofa Shield app, built by DigiPeace. Product links open sankofashield.com.</div>
+  <div class="wrap foot">Demo of the Sankofa Shield app, built by DigiPeace. Product links open sankofashield.com. <a href="/">Back to digipeace.com</a></div>
 </main>
 
 <script>
