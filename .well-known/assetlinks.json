@@ -1,10 +1,13 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "com.digipeace.never_forget",
       "sha256_cert_fingerprints": [
+        "EB:82:7C:EE:C5:AB:5D:7D:18:52:22:E7:60:3F:9C:EA:F6:1A:D7:F1:1A:A2:0D:4D:37:90:F0:4C:3C:A2:93:22",
         "69:13:B2:3E:37:0D:3A:8C:D3:E7:4B:BE:34:FA:96:DA:7B:61:BD:8C:02:F5:4F:E0:78:7B:7D:2A:3F:27:55:56"
       ]
     }
