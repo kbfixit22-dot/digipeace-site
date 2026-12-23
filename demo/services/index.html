@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Try a booking and rewards app for service businesses, built by DigiPeace, live in your browser.">
+<title>Service Business App Demo | DigiPeace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+/* Layout matches /demo/ (Sankofa Shield): manager app left, working phone right, stacked on phones. */
+:root{
+  color-scheme: light;
+  --dp-ink:#131A2E; --dp-blue:#2F5BC4; --dp-blue-d:#1F3F8F; --dp-bg:#F3F5FA; --dp-line:#D5DCEA;
+  --dp-muted:#5A6478; --dp-soft:#3A4458; --dp-gold:#F5B83D; --dp-tint:#EEF3FC;
+  --accent:#A4471F; --accent-d:#7A3416; --tint:#F7E6DC; --app-bg:#F5F1EB;
+  --f-dp:'Space Grotesk', Inter, system-ui, sans-serif; --f-body:Inter, system-ui, -apple-system, sans-serif; --f-app:Poppins, Inter, system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--dp-bg);color:var(--dp-ink);font-family:var(--f-body);font-size:15px;line-height:1.45}
+[hidden]{display:none!important}
+a{color:var(--dp-blue)}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--dp-blue);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+
+.top{background:var(--dp-ink);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:12px;padding-block:12px;flex-wrap:wrap}
+.brand{font-family:var(--f-dp);font-weight:700;letter-spacing:2px;font-size:13px;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand img{background:#fff;border-radius:7px;padding:3px;width:30px;height:27px;box-sizing:content-box}
+.sitenav{display:flex;gap:4px;flex-wrap:wrap}
+.sitenav a{color:#DCE3F2;text-decoration:none;font-weight:600;font-size:14px;padding:6px 10px;border-radius:6px}
+.sitenav a:hover{color:#fff;background:rgba(255,255,255,.1)}
+.sitenav a[aria-current]{color:#fff;background:rgba(255,255,255,.12)}
+.top .spacer{flex:1}
+.top .contact{font-size:13.5px;color:#DCE3F2;display:flex;gap:16px;flex-wrap:wrap}
+.top .contact b{color:#fff;font-weight:600}
+
+.intro{padding-block:32px 8px;display:flex;flex-direction:column;gap:10px;max-width:780px}
+.eyebrow{font-weight:700;font-size:12.5px;letter-spacing:1.6px;color:var(--dp-blue);text-transform:uppercase}
+h1{margin:0;font-family:var(--f-dp);font-size:clamp(30px,5vw,46px);line-height:1.05;letter-spacing:-1px;text-wrap:balance}
+.intro p{margin:0;color:var(--dp-soft);font-size:17px;max-width:64ch}
+.biz{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.biz button{border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;min-height:42px;background:#fff;color:var(--dp-ink);border:1.5px solid var(--dp-line)}
+.biz button[aria-pressed="true"]{background:var(--dp-ink);color:#fff;border-color:var(--dp-ink)}
+.also{font-size:14px;color:var(--dp-soft)}
+
+.stage{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:start;padding-block:24px 40px}
+.panel{display:flex;flex-direction:column;gap:18px;min-width:0}
+.box{background:#fff;border:1px solid var(--dp-line);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.box h2{margin:0;font-family:var(--f-dp);font-size:19px;letter-spacing:-.2px}
+.box .sub{margin:0;color:var(--dp-muted);font-size:13.5px}
+.tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:1.2px;padding:3px 8px;border-radius:5px;background:var(--dp-tint);color:var(--dp-blue)}
+.tries{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tries li{display:flex;gap:9px;align-items:flex-start;font-size:14px;color:var(--dp-soft)}
+.tries .dot{flex-shrink:0;width:20px;height:20px;border-radius:50%;border:2px solid var(--dp-line);display:grid;place-items:center;margin-top:1px}
+.tries li.done{color:var(--dp-ink)}
+.tries li.done .dot{background:#1FA84F;border-color:#1FA84F}
+.tries li.done .dot::after{content:"";width:8px;height:4px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:12.5px;font-weight:600;color:var(--dp-soft)}
+.field input,.field textarea{border:1px solid var(--dp-line);border-radius:10px;padding:9px 11px;background:#fff;width:100%}
+.field textarea{resize:vertical;min-height:58px}
+.btn{border:0;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;background:var(--dp-blue);color:#fff;min-height:40px}
+.btn:hover{background:var(--dp-blue-d)}
+.btn.ghost{background:#fff;color:var(--dp-blue);border:1.5px solid var(--dp-line)}
+.btn.small{padding:6px 12px;font-size:13px;min-height:34px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.note{font-size:13px;color:var(--dp-muted)}
+.ok{font-size:13px;color:#137A38}
+.bk{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid var(--dp-line);border-radius:12px;padding:10px 12px}
+.bk.new{border-color:var(--dp-gold);background:#FFFBF0}
+.bk .t{flex:1;min-width:160px}
+.bk .t b{display:block;font-size:14.5px}
+.bk .t span{font-size:12.5px;color:var(--dp-muted)}
+.pill{font-size:11px;font-weight:700;letter-spacing:.5px;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.pill.requested{background:#FFF1D6;color:#7A4E00}.pill.confirmed{background:#DFF3E6;color:#137A38}.pill.done{background:#E8ECF4;color:var(--dp-soft)}
+.stamps{display:flex;gap:8px}
+.stamp{width:34px;height:34px;border-radius:50%;border:2px dashed #C9C2B8}
+.stamp.on{border:2px solid var(--accent);background:var(--accent)}
+
+/* Phone */
+.phone-col{display:flex;flex-direction:column;align-items:center;gap:10px}
+.phone{width:380px;height:780px;border-radius:48px;background:#111;padding:12px;box-shadow:0 24px 60px rgba(19,26,46,.25);font-family:var(--f-app)}
+.screen{width:100%;height:100%;border-radius:38px;overflow:hidden;display:flex;flex-direction:column;background:var(--app-bg)}
+.apphead{background:var(--accent);color:#fff;padding:34px 18px 14px;display:flex;align-items:center;gap:10px}
+.apphead .ini{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-weight:700;font-size:15px}
+.apphead .n{font-weight:700;font-size:16px;line-height:1.2}
+.apphead .g{font-size:12px;opacity:.9}
+.toast{margin:10px 12px 0;background:var(--dp-ink);color:#fff;border-radius:12px;padding:10px 12px;font-size:13px;display:flex;gap:8px;align-items:center}
+.toast::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--dp-gold);flex-shrink:0}
+.page{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:12px}
+.card{background:#fff;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 3px rgba(20,20,40,.08)}
+.card .k{font-size:11px;font-weight:700;letter-spacing:1px;color:var(--accent)}
+.card .m{font-size:13px;color:#5E5A55}
+.card.offer{background:#FFF6DE;border:1.5px solid var(--dp-gold)}
+.card.offer .k{color:#8A5A00}
+.card.tinted{background:var(--tint)}
+.h{font-size:17px;font-weight:700}
+.go{align-self:flex-start;border:0;border-radius:999px;padding:9px 16px;font-weight:600;cursor:pointer;color:#fff;background:var(--accent);min-height:40px}
+.svc{display:flex;align-items:center;gap:10px;width:100%;border-radius:14px;padding:11px 13px;cursor:pointer;background:#fff;border:1.5px solid #E3DED5;text-align:left;min-height:52px}
+.svc[aria-pressed="true"],.chip[aria-pressed="true"]{border-color:var(--accent);background:var(--tint);color:var(--accent-d)}
+.svc b{display:block;font-size:14px}.svc span{font-size:12px;color:#5E5A55}
+.grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.chip{border:1.5px solid #DDD8CF;background:#fff;border-radius:12px;padding:8px 6px;cursor:pointer;font-size:13px;font-weight:600;min-height:42px}
+.chip:disabled{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+.request{border:0;border-radius:14px;padding:14px;font-weight:700;font-size:15px;cursor:pointer;color:#fff;background:var(--accent)}
+.request:disabled{opacity:.45;cursor:not-allowed}
+.share{font-size:12px;font-weight:700;padding:6px 10px;border-radius:8px;background:var(--tint);color:var(--accent-d)}
+.tabbar{display:flex;background:#fff;border-top:1px solid #E8E3DA;padding:4px 6px 14px}
+.tabbar button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;cursor:pointer;padding:6px 0;min-height:48px;color:#6E685F}
+.tabbar button[aria-current="page"]{color:var(--accent)}
+
+.cta{background:var(--dp-ink);color:#fff}
+.cta .wrap{padding-block:36px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+.cta h2{margin:0 0 8px;font-family:var(--f-dp);font-size:30px;letter-spacing:-.5px}
+.cta p{margin:0;color:#DCE3F2}
+.cta .special{background:var(--dp-gold);color:var(--dp-ink);border-radius:6px;font-weight:700;font-size:12px;letter-spacing:1.4px;padding:4px 10px;display:inline-block;margin-bottom:10px}
+.cta .reach{display:flex;flex-direction:column;gap:8px;font-size:18px;font-weight:700}
+.cta .reach span{user-select:all}
+.cta .reach small{font-size:13px;font-weight:400;color:#AEB8CF}
+.foot{padding-block:16px 28px;font-size:12.5px;color:var(--dp-muted)}
+
+@media (max-width: 900px){
+  .stage{grid-template-columns:minmax(0,1fr)}
+  .phone-col{order:-1}
+  .cta .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width: 420px){
+  .phone{width:100%;max-width:380px;height:740px;border-radius:40px;padding:10px}
+  .tries{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/digipeace-mark.png" alt="" width="30" height="27">DIGIPEACE</a>
+    <nav class="sitenav" aria-label="DigiPeace website"><a href="/">Home</a><a href="/apps.html">Apps</a><a href="/services.html">Services</a><a href="/demo/">Retail demo</a><a href="/demo/services/" aria-current="page">Booking demo</a><a href="/contact.html">Contact</a></nav>
+    <div class="spacer"></div>
+    <div class="contact"><span>Call <b>(617) 855-8220</b></span><span>Email <b>info@digipeace.com</b></span></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap intro">
+    <div class="eyebrow">Live demo · Service businesses</div>
+    <h1>An app that fills your calendar</h1>
+    <p>Like the app we built for Sankofa Shield, but made for businesses that sell time: barbers, cleaners and detailers. Customers book from their phone and earn rewards. You confirm jobs and send offers from the manager app.</p>
+    <div class="biz" role="group" aria-label="Pick a business type" id="bizPick"></div>
+    <div class="also">Sell products instead? <a href="/demo/">Try the Sankofa Shield retail demo</a>.</div>
+  </div>
+
+  <div class="wrap stage">
+    <section class="panel" aria-label="Manager app">
+      <div class="box">
+        <h2>Things to try</h2>
+        <ul class="tries" id="tries"></ul>
+      </div>
+
+      <div class="box">
+        <span class="tag">MANAGER APP</span>
+        <h2>Bookings</h2>
+        <p class="sub">New requests from the app land here. Confirm one and the customer gets a notice right away.</p>
+        <div id="bookings" style="display:flex;flex-direction:column;gap:8px"></div>
+      </div>
+
+      <div class="box">
+        <span class="tag">MANAGER APP</span>
+        <h2>Send an offer</h2>
+        <p class="sub">Fill a slow afternoon. Customers see it in the app within seconds, with no update needed.</p>
+        <form id="offerForm" autocomplete="off" style="display:flex;flex-direction:column;gap:10px">
+          <div class="field"><label for="oTitle">Title</label><input id="oTitle" maxlength="48" required></div>
+          <div class="field"><label for="oMsg">Message</label><textarea id="oMsg" maxlength="160" rows="2"></textarea></div>
+          <div class="row"><button class="btn" type="submit">Send to customers</button><span class="ok" id="sendNote" aria-live="polite"></span></div>
+        </form>
+      </div>
+
+      <div class="box">
+        <h2>Customer rewards</h2>
+        <p class="sub">Every finished job adds a stamp. Five stamps earns a free <span class="freeItem"></span>. You set the reward.</p>
+        <div class="stamps" id="mgrStamps" role="img"></div>
+      </div>
+
+      <div class="row"><button class="btn ghost small" type="button" id="resetAll">Reset the demo</button><span class="note">Sample businesses and prices. Nothing here is sent anywhere.</span></div>
+    </section>
+
+    <div class="phone-col">
+      <div class="phone" id="phone">
+        <div class="screen">
+          <div class="apphead"><span class="ini" id="ini"></span><div><div class="n" id="bizName"></div><div class="g" id="tagline"></div></div></div>
+          <div class="toast" id="toast" role="status" hidden></div>
+          <div class="page" id="page"></div>
+          <nav class="tabbar" id="tabbar" aria-label="App tabs"></nav>
+        </div>
+      </div>
+      <p class="note"><span class="bizNameTxt"></span> app · iPhone and Android · sample business</p>
+    </div>
+  </div>
+
+  <section class="cta">
+    <div class="wrap">
+      <div>
+        <span class="special">SHOW SPECIAL: $1,250 OFF SETUP</span>
+        <h2>Want booking and rewards for your business?</h2>
+        <p>We build it in your brand, publish it to the App Store and Google Play in your name, and keep it running. Booking apps start on the Engage plan: $2,500 setup ($1,250 when you sign at a show) plus $124 a month.</p>
+      </div>
+      <div class="reach">
+        <span>(617) 855-8220</span>
+        <span>info@digipeace.com</span>
+        <small>Call, text or email for a 15-minute demo on your own phone.</small>
+      </div>
+    </div>
+  </section>
+  <div class="wrap foot">Demo of a DigiPeace booking app. The businesses shown are samples. <a href="/">Back to digipeace.com</a></div>
+</main>
+
+<script>
+const BIZ = {
+  barber: { label: 'Barbershop', name: 'Fresh Fade Barbers', ini: 'FF', tagline: 'Cuts, fades and shaves', accent: '#A4471F', dark: '#7A3416', tint: '#F7E6DC', bg: '#F5F1EB', owner: 'Andre', handle: '@freshfadebarbers', free: 'cut',
+    story: 'Andre has been cutting hair in the neighborhood for 15 years. Two chairs, no rush, and a seat for your kids too.',
+    services: [['Classic cut', 30, 30], ['Fade + beard', 45, 40], ['Kids cut', 25, 22], ['Hot towel shave', 30, 28]] },
+  clean: { label: 'Home cleaning', name: 'Bright Nest Cleaning', ini: 'BN', tagline: 'Homes and apartments', accent: '#0E7169', dark: '#0A524C', tint: '#DDF1EE', bg: '#F0F5F4', owner: 'Rosa', handle: '@brightnestclean', free: 'standard clean',
+    story: 'Rosa and her team of four clean with plant-based products. Same crew every visit, so they know your home.',
+    services: [['Standard clean', 120, 120], ['Deep clean', 240, 220], ['Move-out clean', 300, 280], ['Inside fridge + oven', 30, 35]] },
+  detail: { label: 'Mobile detailing', name: 'Shine Route Detailing', ini: 'SR', tagline: 'We come to your driveway', accent: '#5B3A9A', dark: '#432B73', tint: '#ECE5F7', bg: '#F3F1F7', owner: 'Dev', handle: '@shineroute', free: 'express wash',
+    story: 'Dev runs a fully equipped van with its own water and power. Book a slot and your car is done while you work.',
+    services: [['Express wash', 45, 45], ['Interior detail', 120, 120], ['Full detail', 180, 190], ['Ceramic coating', 300, 450]] }
+};
+const DAYS = ['Today', 'Tue', 'Wed', 'Thu', 'Fri'];
+const TIMES = ['9:00', '10:30', '12:00', '1:30', '3:00', '4:30'];
+const TAKEN = [[0, 1, 3], [2], [0, 4], [1, 5], [3]];
+const ICONS = { home: 'M3 11l9-7 9 7M5 10v10h14V10', book: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
+  visits: 'M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', offers: 'M20 12l-8 8-8-8V4h8zM8 8h.01' };
+const TRIES = [['booked', 'Book a visit on the phone'], ['confirmed', 'Confirm it in Bookings'], ['done', 'Mark it done and earn a stamp'], ['offer', 'Send an offer to customers']];
+const DEFAULT_OFFER = { title: 'Slow Thursday: 20% off', msg: 'Book any afternoon slot this Thursday and save 20%. Shows at checkout.' };
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const mins = (m) => m >= 60 ? (m / 60) + (m === 60 ? ' hour' : ' hours') : m + ' min';
+const fresh = () => ({ tab: 'home', svc: 0, day: 1, time: null, stamps: 3, offers: [], toast: '', did: {}, nextId: 10,
+  bookings: [
+    { id: 1, who: 'Marcus T.', svc: 0, day: 0, time: 1, status: 'confirmed' },
+    { id: 2, who: 'Keisha B.', svc: 1, day: 0, time: 3, status: 'confirmed' },
+    { id: 3, who: 'Lena P.', svc: 2, day: 1, time: 2, status: 'requested' }
+  ] });
+let biz = 'barber';
+let S = fresh();
+const B = () => BIZ[biz];
+const when = (b) => DAYS[b.day] + ' at ' + TIMES[b.time];
+const price = (i) => '$' + B().services[i][2];
+const label = { requested: 'Requested', confirmed: 'Confirmed', done: 'Done' };
+
+function setBiz(k) {
+  biz = k; S = fresh();
+  const b = B(), r = document.documentElement.style;
+  r.setProperty('--accent', b.accent); r.setProperty('--accent-d', b.dark); r.setProperty('--tint', b.tint); r.setProperty('--app-bg', b.bg);
+  $('oTitle').value = DEFAULT_OFFER.title; $('oMsg').value = DEFAULT_OFFER.msg; $('sendNote').textContent = '';
+  render();
+}
+
+function stampsHtml() { return [0, 1, 2, 3, 4].map((i) => `<span class="stamp${i < S.stamps ? ' on' : ''}"></span>`).join(''); }
+
+function renderManager() {
+  const b = B();
+  $('bizPick').innerHTML = Object.keys(BIZ).map((k) => `<button type="button" data-biz="${k}" aria-pressed="${k === biz}">${BIZ[k].label}</button>`).join('');
+  $('tries').innerHTML = TRIES.map(([k, t]) => `<li class="${S.did[k] ? 'done' : ''}"><span class="dot" aria-hidden="true"></span><span>${t}${S.did[k] ? '<span class="sr" style="position:absolute;left:-9999px"> (done)</span>' : ''}</span></li>`).join('');
+  $('bookings').innerHTML = S.bookings.slice().reverse().map((x) => `
+    <div class="bk${x.mine && x.status === 'requested' ? ' new' : ''}">
+      <div class="t"><b>${x.mine ? 'You (demo customer)' : esc(x.who)} · ${b.services[x.svc][0]}</b><span>${when(x)} · ${price(x.svc)}</span></div>
+      <span class="pill ${x.status}">${label[x.status]}</span>
+      ${x.status === 'requested' ? `<button type="button" class="btn small" data-confirm="${x.id}">Confirm</button>` : ''}
+      ${x.status === 'confirmed' ? `<button type="button" class="btn small ghost" data-done="${x.id}">Mark done</button>` : ''}
+    </div>`).join('');
+  $('mgrStamps').innerHTML = stampsHtml();
+  $('mgrStamps').setAttribute('aria-label', S.stamps + ' of 5 stamps');
+  document.querySelectorAll('.freeItem').forEach((e) => e.textContent = b.free);
+}
+
+function renderPhone() {
+  const b = B();
+  $('ini').textContent = b.ini; $('bizName').textContent = b.name; $('tagline').textContent = b.tagline;
+  document.querySelectorAll('.bizNameTxt').forEach((e) => e.textContent = b.name);
+  $('phone').setAttribute('aria-label', b.name + ' app on a phone');
+  $('toast').hidden = !S.toast; $('toast').textContent = S.toast;
+  const mine = S.bookings.filter((x) => x.mine);
+  const up = mine.filter((x) => x.status !== 'done');
+  let h = '';
+  if (S.tab === 'home') {
+    if (S.offers[0]) h += `<div class="card offer"><div class="k">NEW OFFER</div><b>${esc(S.offers[0].title)}</b><span class="m">${esc(S.offers[0].msg)}</span></div>`;
+    h += `<div class="card"><div class="k">NEXT VISIT</div><b style="font-size:16px">${up.length ? b.services[up[0].svc][0] + ', ' + when(up[0]) : 'Nothing booked yet'}</b>
+      <span class="m">${up.length ? (up[0].status === 'requested' ? 'Waiting for ' + b.owner + ' to confirm.' : 'Confirmed. See you then.') : 'Pick a service and a time in about 20 seconds.'}</span>
+      <button type="button" class="go" data-tab="book">Book now</button></div>
+      <div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><b>Your rewards</b><span class="m" style="font-size:12px">${S.stamps} of 5</span></div>
+      <div class="stamps" role="img" aria-label="${S.stamps} of 5 stamps">${stampsHtml()}</div><span class="m" style="font-size:12.5px">Five visits earns a free ${b.free}.</span></div>
+      <div class="card"><b>Meet ${b.owner}</b><span class="m">${b.story}</span></div>
+      <div class="card" style="flex-direction:row;align-items:center;gap:10px"><div style="flex:1"><b style="display:block;font-size:14px">Refer a friend</b><span class="m" style="font-size:12.5px">You both get $10 off.</span></div><span class="share">Share</span></div>`;
+  } else if (S.tab === 'book') {
+    const taken = (TAKEN[S.day] || []).concat(S.bookings.filter((x) => x.day === S.day).map((x) => x.time));
+    h += `<div class="h">1. Pick a service</div><div style="display:flex;flex-direction:column;gap:8px">` +
+      b.services.map((s, i) => `<button type="button" class="svc" data-svc="${i}" aria-pressed="${S.svc === i}"><span style="flex:1"><b>${s[0]}</b><span>${mins(s[1])}</span></span><b>$${s[2]}</b></button>`).join('') +
+      `</div><div class="h">2. Pick a day</div><div class="grid5">` +
+      DAYS.map((d, i) => `<button type="button" class="chip" data-day="${i}" aria-pressed="${S.day === i}">${d}</button>`).join('') +
+      `</div><div class="h">3. Pick a time</div><div class="grid3">` +
+      TIMES.map((t, i) => { const off = taken.includes(i); return `<button type="button" class="chip" data-time="${i}" aria-pressed="${S.time === i && !off}"${off ? ' disabled aria-label="' + t + ', taken"' : ''}>${t}</button>`; }).join('') +
+      `</div><button type="button" class="request" id="requestBtn"${S.time === null ? ' disabled' : ''}>${S.time === null ? 'Pick a time' : 'Request ' + DAYS[S.day] + ' at ' + TIMES[S.time] + ' · ' + price(S.svc)}</button>`;
+  } else if (S.tab === 'visits') {
+    h += `<div class="h">Your visits</div>`;
+    if (!mine.length) h += `<div class="card"><span class="m">No visits yet. Book one and it shows up here.</span></div>`;
+    h += mine.slice().reverse().map((x) => `<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:14.5px">${b.services[x.svc][0]}</b><span class="pill ${x.status}">${label[x.status]}</span></div>
+      <span class="m">${when(x)} · ${price(x.svc)}</span><span class="m" style="font-size:12.5px">${x.status === 'requested' ? 'Waiting for confirmation. Try confirming it in the manager app.' : x.status === 'confirmed' ? 'You get a reminder the day before.' : 'Stamp added to your rewards.'}</span></div>`).join('');
+  } else {
+    const list = S.offers.length ? S.offers : [{ title: 'First visit: $10 off', msg: 'New customers save $10 on any service booked in the app.', ends: 'Always on' }];
+    h += `<div class="h">Offers</div>` + list.map((o) => `<div class="card"><b>${esc(o.title)}</b><span class="m">${esc(o.msg)}</span><span style="font-size:11.5px;font-weight:600;color:var(--accent-d)">${esc(o.ends)}</span></div>`).join('') +
+      `<div class="card tinted"><b style="font-size:14px">Follow us for 10% off</b><span class="m" style="font-size:12.5px;color:#3E3A35">Follow ${b.handle} and show this screen at your next visit.</span></div>`;
+  }
+  $('page').innerHTML = h;
+  $('tabbar').innerHTML = [['home', 'Home'], ['book', 'Book'], ['visits', 'Visits'], ['offers', 'Offers']].map(([k, t]) =>
+    `<button type="button" data-tab="${k}"${S.tab === k ? ' aria-current="page"' : ''}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICONS[k]}"/></svg>${t}</button>`).join('');
+}
+
+function render() { renderManager(); renderPhone(); }
+
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('button'); if (!t || t.disabled) return;
+  const b = B(), d = t.dataset;
+  if (d.biz) return setBiz(d.biz);
+  if (d.tab) { S.tab = d.tab; S.toast = ''; if (d.tab === 'book') $('page').scrollTop = 0; }
+  else if (d.svc) S.svc = +d.svc;
+  else if (d.day) { S.day = +d.day; S.time = null; }
+  else if (d.time) S.time = +d.time;
+  else if (t.id === 'requestBtn' && S.time !== null) {
+    S.bookings.push({ id: S.nextId++, who: 'You', svc: S.svc, day: S.day, time: S.time, status: 'requested', mine: true });
+    S.time = null; S.tab = 'visits'; S.toast = 'Request sent. ' + b.owner + ' will confirm shortly.'; S.did.booked = true;
+  } else if (d.confirm) {
+    const x = S.bookings.find((y) => y.id === +d.confirm); x.status = 'confirmed';
+    if (x.mine) { S.toast = b.owner + ' confirmed your ' + b.services[x.svc][0].toLowerCase() + ', ' + when(x) + '.'; S.did.confirmed = true; }
+  } else if (d.done) {
+    const x = S.bookings.find((y) => y.id === +d.done); x.status = 'done';
+    if (x.mine) { S.stamps = Math.min(5, S.stamps + 1); S.toast = S.stamps >= 5 ? 'Thanks for coming in! Your next ' + b.free + ' is free.' : 'Thanks for coming in! You earned a stamp.'; S.did.done = true; }
+  } else if (t.id === 'resetAll') return setBiz(biz);
+  else return;
+  render();
+});
+
+$('offerForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const title = $('oTitle').value.trim(); if (!title) return;
+  S.offers.unshift({ title, msg: $('oMsg').value.trim(), ends: 'Ends Thursday' });
+  S.toast = 'New offer: ' + title; S.did.offer = true;
+  $('sendNote').textContent = 'Sent. Look at the phone.';
+  render();
+});
+
+setBiz('barber');
+</script>
+</body>
+</html>
