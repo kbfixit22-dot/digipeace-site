@@ -49,6 +49,11 @@ td{padding:14px;border-bottom:1px solid #DDE1E8;vertical-align:top}
 .step i{font-style:normal;width:34px;height:34px;border-radius:50%;background:#3862B3;color:#fff;font-weight:700;display:grid;place-items:center;flex-shrink:0}
 .step b{display:block;font-size:17px}
 .step span{font-size:15px;color:#4A4F59;line-height:1.45}
+.store{display:inline-flex;align-items:center;gap:10px;background:#131A2E;color:#fff;text-decoration:none;border-radius:10px;padding:9px 16px;font-weight:700;font-size:15px;line-height:1.15;min-height:48px}
+.store small{display:block;font-weight:500;font-size:11px;color:#C9D3E8;letter-spacing:.3px}
+.store:hover{background:#25304A;color:#fff}
+.store.pending{background:#fff;color:#2B2E35;border:1.5px dashed #B9C3D6;font-weight:600}
+.store.pending small{color:#5B6170}
 @media (max-width:640px){.h2{font-size:30px}.demo{padding:20px}.demo img{width:150px;margin:0 auto}}
 </style>
 </head>
@@ -105,9 +110,12 @@ td{padding:14px;border-bottom:1px solid #DDE1E8;vertical-align:top}
 <h3>Sankofa Shield</h3>
 <p>For businesses that sell products online, in a shop or at markets and shows.</p>
 <ul><li>Offers and codes just for app users</li><li>A daily discount spin, online or in person</li><li>Product votes from the app and your booth</li><li>One tap to your online store</li></ul>
-<div aria-label="Where to get the Sankofa Shield app" style="display: flex; flex-wrap: wrap; gap: 8px">
-<a href="https://play.google.com/store/apps/details?id=com.digipeace.sankofashield" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 8px; background: #E6F4EA; color: #14532D; font-size: 14px; font-weight: 600; text-decoration: none"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #1FA84F"></span>Google Play: live now</a>
-<span style="display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 8px; background: #FFF4DB; color: #7A4E00; font-size: 14px; font-weight: 600; border: 1px dashed #E0B04A"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #E8A923"></span>Apple App Store: in review</span>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<b style="font-size: 14px; color: #2B2E35">Install the real app</b>
+<div role="group" aria-label="Install the Sankofa Shield app" style="display: flex; flex-wrap: wrap; gap: 8px">
+<a class="store" href="https://play.google.com/store/apps/details?id=com.digipeace.sankofashield" target="_blank" rel="noopener"><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M1 1.2 11.3 11 1 20.8a1.6 1.6 0 0 1-.5-1.2V2.4c0-.5.2-.9.5-1.2z" fill="#34A853"/><path d="M14.7 7.6 11.3 11 1 1.2c.4-.4 1-.4 1.6-.1z" fill="#4285F4"/><path d="M14.7 14.4 2.6 21c-.6.3-1.2.3-1.6-.1L11.3 11z" fill="#EA4335"/><path d="m14.7 7.6 3.6 2c1 .6 1 1.9 0 2.6l-3.6 2.2-3.4-3.4z" fill="#FBBC04"/></svg><span><small>GET IT ON</small>Google Play</span></a>
+<span class="store pending" title="Submitted to Apple on December 20, 2026"><svg width="18" height="22" viewBox="0 0 18 22" aria-hidden="true"><path d="M14.9 11.7c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9C4.4 5.9 2.7 7 1.8 8.6c-1.9 3.3-.5 8.2 1.4 10.8.9 1.3 2 2.8 3.4 2.7 1.4-.1 1.9-.9 3.5-.9s2.1.9 3.5.9c1.5 0 2.4-1.3 3.3-2.6 1-1.5 1.5-3 1.5-3.1-.1 0-2.5-1-2.5-4.7zM12.3 4c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.3-.6 3-1.5z" fill="currentColor"/></svg><span><small>COMING SOON</small>App Store (in review)</span></span>
+</div>
 </div>
 <a class="btn blue" href="/demo/" style="align-self: flex-start">Open the retail demo</a>
 </div>
