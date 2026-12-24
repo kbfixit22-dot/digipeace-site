@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://www.digipeace.com/demo/pizza/">
+<link rel="icon" type="image/png" href="/assets/digipeace-mark.png">
+<title>Mookie’s House of Pizza Rewards — DigiPeace demo</title>
+<meta name="description" content="Sample pizza-shop rewards app by DigiPeace: a pizza slice punch card, menu and member offers beside an owner panel. A demo for Mookie’s House of Pizza.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root{
+  --dp-ink:#131A2E;--dp-blue:#2F5BC4;--dp-bg:#F3F5FA;--dp-line:#D5DCEA;--dp-muted:#5A6478;--dp-gold:#F5B83D;
+  --red:#C8281E;--red-d:#8F1A13;--crust:#E9A23B;--cheese:#F7D774;--basil:#3E7D3A;--cream:#FFF8EE;--flour:#F5EBDD;--char:#2A1E1A;--line:#EADCC8;--brown:#7A5A48;
+  --f-dp:'Space Grotesk',Inter,system-ui,sans-serif;--f-body:Inter,system-ui,-apple-system,sans-serif;--f-shop:Oswald,Impact,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--dp-bg);color:var(--dp-ink);font-family:var(--f-body);font-size:15px;line-height:1.45}
+header.top{background:var(--dp-ink);color:#fff;padding:12px 24px;display:flex;align-items:center;gap:12px}
+header.top{flex-wrap:wrap}
+header.top img{width:34px;height:31px;border-radius:7px;background:#fff;padding:3px}
+header.top .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:var(--f-dp);font-weight:700;letter-spacing:2px;font-size:13px}
+.sitenav{display:flex;gap:4px;flex-wrap:wrap}
+.sitenav a{color:#DCE3F2;text-decoration:none;font-weight:600;font-size:14px;padding:6px 10px;border-radius:6px}
+.sitenav a:hover{color:#fff;background:rgba(255,255,255,.1)}
+.demo-switch{display:inline-flex;background:#fff;border:1.5px solid var(--dp-line);border-radius:26px;padding:4px;gap:4px;margin-bottom:14px;flex-wrap:wrap}
+.demo-switch a{display:flex;flex-direction:column;justify-content:center;text-decoration:none;color:var(--dp-ink);font-weight:700;font-size:14.5px;line-height:1.2;padding:8px 18px;border-radius:999px;min-height:44px}
+.demo-switch a small{font-weight:500;font-size:11.5px;color:var(--dp-muted)}
+.demo-switch a[aria-current]{background:var(--dp-ink);color:#fff}
+.demo-switch a[aria-current] small{color:#C9D3E8}
+.notice{background:#FFF6E0;border-bottom:1px solid #F1DFAF;color:#6B5216;font-size:13px;padding:8px 24px;text-align:center}
+main{max-width:1180px;margin:0 auto;padding:28px 24px 48px}
+.intro h1{margin:0;font-family:var(--f-dp);font-size:clamp(28px,4.4vw,42px);line-height:1.05;letter-spacing:-1px}
+.intro p{color:var(--dp-muted);max-width:760px;margin:10px 0 0}
+.stage{display:grid;grid-template-columns:1fr 390px;gap:28px;margin-top:26px;align-items:start}
+@media (max-width:960px){.stage{grid-template-columns:minmax(0,1fr)}.phone-wrap{order:-1}}
+
+.panel{background:#fff;border:1px solid var(--dp-line);border-radius:18px;padding:20px}
+.panel h2{font-family:var(--f-dp);font-size:14px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dp-muted);margin:0 0 12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.stat{background:var(--dp-bg);border-radius:12px;padding:12px}
+.stat b{display:block;font-family:var(--f-dp);font-size:24px}
+.stat span{font-size:12px;color:var(--dp-muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 14px;font-weight:600}
+.b-pri{background:var(--dp-blue);color:#fff}
+.b-sec{background:var(--dp-bg);color:var(--dp-ink);border:1px solid var(--dp-line)}
+button:active{transform:translateY(1px)}
+.cust{display:flex;align-items:center;gap:12px;border:1px solid var(--dp-line);border-radius:12px;padding:12px;margin-bottom:14px}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--flour);color:var(--red-d);display:grid;place-items:center;font-weight:700}
+.cust small{color:var(--dp-muted)}
+.offer-box{border:1px solid var(--dp-line);border-radius:12px;padding:12px;margin-bottom:14px}
+.offer-box select{font:inherit;width:100%;padding:9px 10px;border:1px solid var(--dp-line);border-radius:8px;margin:6px 0 10px;background:#fff}
+.lbl{font-size:13px;color:var(--dp-muted)}
+.log{font-size:13px;color:var(--dp-muted);max-height:160px;overflow:auto;border-top:1px solid var(--dp-line);padding-top:10px}
+.log div{padding:3px 0}
+.log b{color:var(--dp-ink)}
+
+.phone-wrap{position:sticky;top:16px}
+.phone{width:min(370px,100%);height:760px;margin:0 auto;background:#111;border-radius:52px;padding:12px;box-shadow:0 30px 60px rgba(19,26,46,.25)}
+.screen{position:relative;width:100%;height:100%;background:var(--cream);border-radius:42px;overflow:hidden;display:flex;flex-direction:column}
+.island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:110px;height:30px;background:#111;border-radius:20px;z-index:7}
+.status{height:46px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 28px 4px;font-size:13px;font-weight:600;color:var(--char);flex-shrink:0}
+.view{flex:1;overflow-y:auto;padding:4px 18px 18px}
+.view::-webkit-scrollbar{display:none}
+.tabs{display:flex;border-top:1px solid var(--line);background:#fff;padding:8px 6px 22px;flex-shrink:0}
+.tabs button{flex:1;background:none;padding:6px 0;color:#A8907F;font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:0}
+.tabs button.on{color:var(--red)}
+.tabs svg{width:22px;height:22px}
+.shop{display:flex;align-items:center;justify-content:space-between;margin:2px 0 2px}
+.shop-name{font-family:var(--f-shop);font-weight:700;font-size:22px;letter-spacing:.5px;color:var(--red);text-transform:uppercase;line-height:1}
+.shop-sub{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--brown);font-weight:600}
+.hello{color:var(--brown);font-size:13px;margin:6px 0 12px}
+.card{background:linear-gradient(150deg,var(--red) 0%,var(--red-d) 100%);color:#fff;border-radius:22px;padding:18px;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 2px,transparent 2px);background-size:16px 16px}
+.card>*{position:relative}
+.card small{opacity:.8;letter-spacing:1.5px;font-size:11px;text-transform:uppercase}
+.card h3{font-family:var(--f-shop);margin:4px 0 10px;font-size:22px;font-weight:600;letter-spacing:.3px}
+.pie-row{display:flex;gap:16px;align-items:center}
+.pie{width:132px;height:132px;flex-shrink:0}
+.pie .sl{transition:opacity .3s}
+.pie .sl.pop{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+.pie-meta{font-size:13px;line-height:1.5}
+.pie-meta b{font-family:var(--f-shop);font-size:34px;font-weight:600;display:block;line-height:1}
+.free{background:var(--basil);color:#fff;border-radius:14px;padding:12px 14px;margin-top:12px;display:none;font-weight:600;font-size:14px}
+.free.show{display:block;animation:pop .45s ease}
+.order-cta{margin-top:12px;display:flex;gap:8px}
+.order-cta a{flex:1;text-align:center;text-decoration:none;border-radius:14px;padding:12px 8px;font-weight:700;font-size:14px}
+.oc-1{background:var(--char);color:#fff}
+.oc-2{background:#fff;color:var(--char);border:1px solid var(--line)}
+.scan{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 14px;display:flex;gap:14px;align-items:center}
+.qr{width:76px;height:76px;flex-shrink:0}
+.scan p{margin:0;font-size:13px;color:var(--brown)}
+.scan b{color:var(--char);font-size:15px;display:block;margin-bottom:2px}
+.sec-t{font-family:var(--f-shop);font-weight:600;color:var(--char);font-size:18px;letter-spacing:.3px;margin:18px 0 8px;text-transform:uppercase}
+.offer{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px;display:flex;gap:12px;align-items:center}
+.offer .ic{width:40px;height:40px;border-radius:12px;background:var(--flour);display:grid;place-items:center;flex-shrink:0;font-size:19px}
+.offer b{display:block;color:var(--char);font-size:14px}
+.offer span{font-size:12px;color:var(--brown)}
+.offer.new{border-color:var(--red);box-shadow:0 0 0 3px rgba(200,40,30,.14)}
+.menu-item{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.menu-item b{color:var(--char);font-size:14px;display:block}
+.menu-item span{font-size:12px;color:var(--brown)}
+.menu-item .fav{background:var(--flour);color:var(--red-d);padding:7px 11px;font-size:12px}
+.pill{display:inline-block;background:var(--flour);color:var(--red-d);font-size:11px;font-weight:700;border-radius:20px;padding:3px 9px}
+.reward{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.reward b{color:var(--char);font-size:14px}
+.reward span{font-size:12px;color:var(--brown)}
+.reward button{background:var(--red);color:#fff;padding:7px 12px;font-size:12px}
+.reward button[disabled]{background:var(--flour);color:var(--brown);cursor:default}
+.toast{position:absolute;left:14px;right:14px;top:52px;opacity:0;visibility:hidden;background:rgba(42,30,26,.96);color:#fff;border-radius:18px;padding:12px 14px;font-size:13px;z-index:6;transform:translateY(-30px);transition:transform .35s ease,opacity .35s ease,visibility .35s}
+.toast.show{transform:translateY(0);opacity:1;visibility:visible}
+.toast b{display:block;font-size:11px;opacity:.7;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:2px}
+.note{font-size:12px;color:var(--brown);background:var(--flour);border-radius:12px;padding:10px 12px;margin-top:10px}
+.info{background:#fff;border:1px solid var(--line);border-radius:16px;padding:4px 14px;margin-top:4px}
+.info div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.info div:last-child{border-bottom:0}
+.info span{color:var(--brown)}
+
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+@media (max-width:760px){.features{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+.feat{background:#fff;border:1px solid var(--dp-line);border-radius:14px;padding:14px}
+.feat b{display:block;margin-bottom:4px}
+.feat span{font-size:13px;color:var(--dp-muted)}
+.cta{margin-top:18px;background:var(--dp-ink);color:#fff;border-radius:18px;padding:22px 24px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.cta h3{margin:0;font-family:var(--f-dp);font-size:22px}
+.cta p{margin:4px 0 0;color:#B9C3DD;font-size:14px}
+.cta .price{margin-left:auto;text-align:right}
+.cta .price b{font-family:var(--f-dp);font-size:28px;color:var(--dp-gold)}
+.cta .price span{display:block;font-size:12px;color:#B9C3DD}
+footer{text-align:center;color:var(--dp-muted);font-size:12px;padding:0 24px 30px}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/assets/digipeace-mark.png" alt="">DIGIPEACE</a>
+  <nav class="sitenav" aria-label="DigiPeace website"><a href="/">Home</a><a href="/apps.html">Apps</a><a href="/business-apps.html">Business Apps</a><a href="/services.html">Services</a><a href="/contact.html">Contact</a></nav>
+</header>
+<div class="notice">Sample demo by DigiPeace. The menu, prices, offers, customers and numbers are made up, and no real orders are placed.</div>
+
+<main>
+  <section class="intro">
+    <nav class="demo-switch" aria-label="Choose a demo"><a href="/demo/">Retail shop<small>Sankofa Shield</small></a><a href="/demo/pizza/" aria-current="page">Pizza shop<small>Mookie’s · sample</small></a><a href="/demo/services/">Service business<small>Booking + rewards</small></a></nav>
+    <h1>Mookie’s House of Pizza Rewards: every order earns a slice</h1>
+    <p>Regulars earn a slice for every pickup, delivery or dine-in order. Eight slices fill the pie, and the next large pizza is on the house. Ordering stays wherever the shop takes it today. The app adds the rewards card, offers that reach customers' phones, and one-tap reorder. Try it: scan a customer and send an offer from the owner panel, then watch the phone.</p>
+  </section>
+
+  <div class="stage">
+    <section class="panel" aria-label="Owner panel">
+      <h2>Owner panel · tonight</h2>
+      <div class="stats">
+        <div class="stat"><b id="sOrders">57</b><span>Rewards orders</span></div>
+        <div class="stat"><b id="sMembers">412</b><span>Members</span></div>
+        <div class="stat"><b id="sFree">9</b><span>Free pies earned</span></div>
+        <div class="stat"><b>61%</b><span>Ordered again in 30 days</span></div>
+      </div>
+
+      <h2>At the counter or on delivery</h2>
+      <div class="cust">
+        <div class="avatar">DT</div>
+        <div><b>Dana T.</b><br><small id="custLine">6 of 8 slices · usually orders Fridays</small></div>
+      </div>
+      <div class="row">
+        <button class="b-pri" id="btnStamp">Scan code · add a slice</button>
+        <button class="b-sec" id="btnBig">Big order ($50+) · 2 slices</button>
+        <button class="b-sec" id="btnRedeem">Redeem free pizza</button>
+      </div>
+      <p class="lbl" style="margin:0 0 16px">Customers show their code at the counter or to the driver; staff scan it with the owner app on any phone.</p>
+
+      <h2>Send an offer</h2>
+      <div class="offer-box">
+        <label class="lbl" for="offerPick">Offer</label>
+        <select id="offerPick">
+          <option value="Game day: free garlic knots with 2 large pizzas|🏈">Game day: free garlic knots with 2 large pizzas</option>
+          <option value="Slow Tuesday: double slices on every order|🍕">Slow Tuesday: double slices on every order</option>
+          <option value="Sub of the week: any sub $2 off|🥖">Sub of the week: any sub $2 off</option>
+          <option value="We miss you: free calzone upgrade this week|💌">We miss you: free calzone upgrade this week</option>
+          <option value="Planning a party? 10% off catering trays|🎉">Planning a party? 10% off catering trays</option>
+        </select>
+        <label class="lbl" for="offerWho">Send to</label>
+        <select id="offerWho">
+          <option>All members (412)</option>
+          <option>No order in 3 weeks (58)</option>
+          <option>Friday regulars (96)</option>
+          <option>Within 3 miles (301)</option>
+        </select>
+        <button class="b-pri" id="btnOffer">Send to phones</button>
+      </div>
+
+      <h2>Activity</h2>
+      <div class="log" id="log">
+        <div><b>Earlier</b> Dinner rush: 12 orders in the last hour</div>
+        <div><b>Earlier</b> Dana T. earned a slice (6/8)</div>
+      </div>
+    </section>
+
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="screen">
+          <div class="island"></div>
+          <div class="status"><span>9:41</span><span>●●● ⌁ ▮</span></div>
+          <div class="toast" id="toast"><b>Mookie’s House of Pizza</b><span id="toastText"></span></div>
+          <div class="view" id="view"></div>
+          <nav class="tabs" id="tabs">
+            <button data-t="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21 3 6a15 15 0 0 1 18 0z"/><circle cx="10" cy="10" r="1.2" fill="currentColor"/><circle cx="14" cy="9" r="1.2" fill="currentColor"/><circle cx="12" cy="14" r="1.2" fill="currentColor"/></svg>Rewards</button>
+            <button data-t="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 12h16M4 19h10"/></svg>Menu</button>
+            <button data-t="offers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7S10 2 7.5 3.5 9 7 12 7zm0 0s2-5 4.5-3.5S15 7 12 7z"/></svg>Offers</button>
+            <button data-t="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Me</button>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="features">
+    <div class="feat"><b>A slice for every order</b><span>Pickup, delivery or dine-in. Eight slices make a free large pizza, and nobody loses a paper punch card.</span></div>
+    <div class="feat"><b>Keeps your online ordering</b><span>"Order now" opens the ordering you already use, so nothing about the kitchen or payments changes.</span></div>
+    <div class="feat"><b>Offers on slow nights</b><span>Send double slices on a quiet Tuesday, game-day deals before kickoff, or a nudge to regulars you haven't seen lately.</span></div>
+  </section>
+
+  <section class="cta">
+    <div>
+      <h3>Your shop’s own app, in both app stores</h3>
+      <p>Built and published by DigiPeace with your name and colors. Updates and support included.</p>
+    </div>
+    <div class="price"><b>$624 setup</b><span>$500 build + $99 Apple first year + $25 Google, then $30/month</span></div>
+  </section>
+</main>
+<footer><a href="/business-apps.html">See what’s included</a> · Call <a href="tel:+16178558220">(617) 855-8220</a> or email <a href="mailto:info@digipeace.com">info@digipeace.com</a> · © 2026 DigiPeace LLC</footer>
+
+<script>
+const S={slices:6,free:0,tab:'home',offers:[
+  {t:'Sub of the week: any sub $2 off',i:'🥖',d:'Ends Sunday'},
+  {t:'Planning a party? Ask about catering trays',i:'🎉',d:'Offices, birthdays, game day'}],newOffer:false,justAdded:-1,orders:57,freeEarned:9,favs:{}};
+const MENU=[
+  ['Pizza',[['Cheese pizza','Dough made from scratch · large',17.99],['Pepperoni pizza','Large',19.99],['Buffalo chicken pizza','Large',22.99]]],
+  ['Subs',[['Italian sub','Deli cold cuts · fresh-baked roll',11.99],['Steak & cheese','Large',13.49],['Chicken parm','Large',12.99]]],
+  ['Calzones',[['Steak & cheese calzone','',14.99],['Buffalo chicken calzone','',14.99]]],
+  ['Salads',[['Garden salad','Fresh produce daily',9.49],['Chicken Caesar','',11.99]]]];
+const REWARDS=[['Free large pizza',8],['Free calzone',6],['Garlic knots',3]];
+const $=id=>document.getElementById(id);
+function pie(){
+  const cx=66,cy=66,r=58,n=8;let s=`<svg class="pie" viewBox="0 0 132 132"><circle cx="${cx}" cy="${cy}" r="${r+4}" fill="rgba(255,255,255,.12)"/>`;
+  for(let i=0;i<n;i++){
+    const a0=(i/n)*2*Math.PI-Math.PI/2,a1=((i+1)/n)*2*Math.PI-Math.PI/2;
+    const x0=cx+r*Math.cos(a0),y0=cy+r*Math.sin(a0),x1=cx+r*Math.cos(a1),y1=cy+r*Math.sin(a1);
+    const on=i<S.slices,am=(a0+a1)/2;
+    const d=`M${cx},${cy} L${x0.toFixed(2)},${y0.toFixed(2)} A${r},${r} 0 0 1 ${x1.toFixed(2)},${y1.toFixed(2)} Z`;
+    if(on){
+      s+=`<g class="sl ${i===S.justAdded?'pop':''}" style="transform-origin:${cx}px ${cy}px"><path d="${d}" fill="#F7D774" stroke="#E9A23B" stroke-width="5" stroke-linejoin="round"/>`;
+      const px=cx+r*.55*Math.cos(am),py=cy+r*.55*Math.sin(am);
+      s+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5" fill="#C8281E"/><circle cx="${(cx+r*.3*Math.cos(am+.25)).toFixed(1)}" cy="${(cy+r*.3*Math.sin(am+.25)).toFixed(1)}" r="2.6" fill="#3E7D3A"/></g>`;
+    }else s+=`<path d="${d}" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+  }
+  return s+'</svg>';
+}
+function qr(){let s='<svg class="qr" viewBox="0 0 21 21" shape-rendering="crispEdges"><rect width="21" height="21" fill="#fff"/>';
+  const f=(x,y)=>{s+=`<rect x="${x}" y="${y}" width="7" height="7" fill="#2A1E1A"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#2A1E1A"/>`};
+  f(0,0);f(14,0);f(0,14);let r=11;for(let y=0;y<21;y++)for(let x=0;x<21;x++){if((x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12))continue;r=(r*1103515245+12345)&0x7fffffff;if(r%3===0)s+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#2A1E1A"/>`}
+  return s+'</svg>'}
+const head=sub=>`<div class="shop"><div><div class="shop-name">Mookie’s House of Pizza</div><div class="shop-sub">${sub}</div></div></div>`;
+function render(){
+  const v=$('view');let h='';
+  if(S.tab==='home'){
+    h+=head('Pizza · Subs · Calzones')+`<p class="hello">Hi Dana, hungry?</p>
+    <div class="card"><small>Rewards card</small><h3>${S.free?'Your free pizza is ready':(8-S.slices)+' more slice'+(8-S.slices===1?'':'s')+' to a free pie'}</h3>
+      <div class="pie-row">${pie()}<div class="pie-meta"><b>${S.slices}/8</b>slices<br>${S.free} free pizza${S.free===1?'':'s'} ready</div></div></div>
+    <div class="free ${S.free>0?'show':''}">🍕 Free large pizza unlocked. Show this screen or mention it when you order.</div>
+    <div class="order-cta"><a class="oc-1" href="#" onclick="order();return false">Order now</a><a class="oc-2" href="#" onclick="reorder();return false">Reorder last</a></div>
+    <div class="scan">${qr()}<p><b>Scan at pickup or delivery</b>Every order earns a slice. Big orders ($50+) earn two.</p></div>
+    <p class="sec-t">Deals for you</p>${S.offers.slice(0,2).map((o,i)=>offer(o,i===0&&S.newOffer)).join('')}`;
+  }else if(S.tab==='menu'){
+    h+=head('Menu')+`<p class="hello">Dough made from scratch, locally baked bread, fresh produce daily.</p><span class="pill">Sample menu and prices</span>`;
+    for(const [c,items] of MENU){h+=`<p class="sec-t">${c}</p>`;items.forEach(([n,d,p])=>{const f=S.favs[n];h+=`<div class="menu-item"><div><b>${n}</b><span>${d?d+' · ':''}$${p.toFixed(2)}</span></div><button class="fav" onclick="fav('${n.replace(/'/g,"\\'")}')">${f?'♥ Saved':'♡ Save'}</button></div>`})}
+    h+=`<div class="order-cta"><a class="oc-1" href="#" onclick="order();return false">Order now</a></div>`;
+  }else if(S.tab==='offers'){
+    h+=head('Member deals')+`<p class="hello">Only in the app</p>${S.offers.map((o,i)=>offer(o,i===0&&S.newOffer)).join('')}
+    <p class="sec-t">Spend your slices</p>${REWARDS.map(([n,c])=>`<div class="reward"><div><b>${n}</b><br><span>${c} slices</span></div><button ${S.slices<c?'disabled':''} onclick="spend(${c},'${n}')">${S.slices<c?'Need '+(c-S.slices)+' more':'Use'}</button></div>`).join('')}`;
+  }else{
+    h+=head('Dana T.')+`<p class="hello">Member since September · usually orders Fridays</p>
+    <div class="offer"><div class="ic">🍕</div><div><b>Regular</b><span>Lifetime: 31 orders · 3 free pizzas</span></div></div>
+    <div class="offer"><div class="ic">🎂</div><div><b>Birthday</b><span>Add it for a free calzone on your day</span></div></div>
+    <div class="offer"><div class="ic">🔔</div><div><b>Deals on</b><span>Game-day and weeknight offers</span></div></div>
+    <p class="sec-t">Mookie’s House of Pizza</p>
+    <div class="info"><div>📍 Your address<span>Directions ›</span></div><div>📞 Your phone number<span>Call ›</span></div><div>🚗 Delivery, pickup or dine-in<span></span></div><div>🎉 Catering<span>Ask ›</span></div></div>`;
+  }
+  v.innerHTML=h;S.justAdded=-1;
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.tab));
+}
+function offer(o,isNew){return `<div class="offer ${isNew?'new':''}"><div class="ic">${o.i}</div><div><b>${o.t}</b><span>${o.d}</span></div></div>`}
+function toast(t){$('toastText').textContent=t;$('toast').classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>$('toast').classList.remove('show'),2800)}
+function now(){return new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}).toLowerCase()}
+function log(t){$('log').insertAdjacentHTML('afterbegin',`<div><b>${now()}</b> ${t}</div>`)}
+function custLine(){$('custLine').textContent=`${S.slices} of 8 slices${S.free?` · ${S.free} free pizza ready`:''} · usually orders Fridays`}
+function addSlices(n){let earned=false;
+  for(let k=0;k<n;k++){S.slices++;S.justAdded=S.slices-1;if(S.slices>=8){earned=true;S.slices=0;S.free++;S.freeEarned++;$('sFree').textContent=S.freeEarned}}
+  S.orders++;$('sOrders').textContent=S.orders;
+  if(earned){toast('The pie is full! Your next large pizza is free 🍕');log('Dana T. earned a <b>free large pizza</b>')}
+  else toast(`+${n} slice${n>1?'s':''}. ${8-S.slices} more to a free pie.`);
+  log(`Dana T. +${n} slice${n>1?'s':''} (${S.slices}/8)`);S.tab='home';custLine();render()}
+$('btnStamp').onclick=()=>addSlices(1);
+$('btnBig').onclick=()=>addSlices(2);
+$('btnRedeem').onclick=()=>{if(!S.free){toast(`${8-S.slices} more slices to a free pizza`);log('Nothing to redeem yet for Dana T.');return}S.free--;toast('Free large pizza applied. Enjoy! 🍕');log('Dana T. <b>redeemed</b> a free large pizza');custLine();S.tab='home';render()};
+$('btnOffer').onclick=()=>{const [t,i]=$('offerPick').value.split('|');S.offers.unshift({t,i,d:'Just now'});S.newOffer=true;toast(t);log(`Offer sent to <b>${$('offerWho').value}</b>: ${t}`);S.tab='offers';render()};
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;if(S.tab==='menu'||S.tab==='me')S.newOffer=false;render()});
+window.fav=n=>{S.favs[n]=!S.favs[n];render()};
+window.order=()=>{toast('In your app, this opens your online ordering.');log('Dana T. tapped Order now')};
+window.reorder=()=>{toast('Last order: large pepperoni + Italian sub. Opening ordering…');log('Dana T. tapped Reorder')};
+window.spend=(c,n)=>{if(S.slices<c)return;S.slices-=c;toast(`${n}: mention it when you order`);log(`Dana T. used ${c} slices: ${n}`);custLine();render()};
+render();
+</script>
+</body>
+</html>
