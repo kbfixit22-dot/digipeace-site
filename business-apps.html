@@ -37,6 +37,28 @@ footer.site a{color:#2F56A3}footer.site a:hover{color:#1F3E7A}
 .bars{width:100%;display:flex;flex-direction:column;gap:10px}
 .bars div{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#C9D3E8}
 .bars i{display:block;height:14px;border-radius:0 4px 4px 0;background:#3A4870}.bars i.a{background:#F5B83D}
+.cbtn{width:44px;height:44px;border-radius:50%;border:1.5px solid #3A4870;background:transparent;color:#FFFFFF;cursor:pointer;display:grid;place-items:center}
+.cbtn:hover{border-color:#F5B83D}
+.viewport{overflow:hidden;margin:0 -8px;padding:8px}
+.track{display:flex;gap:20px;transition:transform 600ms ease}
+.stats .sg{flex:0 0 270px;padding:20px;gap:10px}.stats .sg .viz{height:72px}.stats .sg .big{font-size:40px}.stats .sg p{font-size:14.5px}
+.slot{flex:0 0 290px;position:relative}
+.card{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 14px 18px;border-radius:24px;background:#18213B;border:2px solid #2A3760;color:#FFFFFF;cursor:pointer;font:inherit;text-align:left}
+.card:hover{border-color:#5A6A94}.card[aria-expanded="true"]{border-color:#F5B83D}
+.card img.ph{width:210px;height:430px;object-fit:contain;filter:drop-shadow(0 16px 26px rgba(0,0,0,.45))}
+.card .cap{align-self:stretch;display:flex;flex-direction:column;gap:6px;padding:0 4px}.card .cap b{font-size:17px}
+.callout{position:absolute;inset:0;z-index:2;display:none;flex-direction:column;gap:9px;padding:18px 16px 16px;border-radius:24px;background:rgba(11,16,31,.97);border:2px solid #F5B83D;overflow:auto;text-align:left}
+.slot.open .callout{display:flex}
+.callout h3{margin:0;padding-right:34px;font-family:'Space Grotesk',sans-serif;font-size:22px;line-height:1.15}
+.callout p{margin:0;font-size:14.5px;line-height:1.5;color:#C9D3E8}
+.callout ul{margin:0;padding-left:18px;font-size:14px;line-height:1.5;color:#C9D3E8}
+.callout .acts{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:6px}
+.callout .acts a,.callout .acts span{padding:11px 12px;border-radius:10px;font-weight:700;font-size:14.5px;text-decoration:none;text-align:center}
+.callout .go{background:#F5B83D;color:#131A2E}.callout .st{background:#FFFFFF;color:#131A2E}.callout .st:hover{background:#E6ECF8}
+.callout .soon{border:1.5px dashed #5A6A94;color:#C9D3E8;font-weight:600}
+.callout .x{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;border:1.5px solid #3A4870;background:transparent;color:#FFFFFF;font-size:18px;line-height:1;cursor:pointer}
+.callout .x:hover{border-color:#F5B83D}
+@media (prefers-reduced-motion: reduce){.track{transition:none}}
 .kick{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;letter-spacing:0.14em;text-transform:uppercase;color:#A9C2F0}
 .btn{display:inline-flex;align-items:center;padding:16px 26px;border-radius:6px;font-weight:600;font-size:17px;text-decoration:none}
 .btn.gold{background:#F5B83D;color:#131A2E;font-weight:700}.btn.gold:hover{background:#E8A923;color:#131A2E}
@@ -109,36 +131,17 @@ td{padding:14px;border-bottom:1px solid #243052;vertical-align:top}
 <img src="/assets/business-apps/phone-services.png" alt="A sample barbershop booking app home screen" width="381" height="781" style="width: 46%; max-width: 210px; height: auto; margin-top: 40px; filter: drop-shadow(0 20px 34px rgba(19,26,46,.25))">
 </div>
 </div>
-</section>
-
-<section class="wrap" aria-labelledby="whyApp" style="padding-top: 64px; padding-bottom: 8px; display: flex; flex-direction: column; gap: 24px">
-<div style="display: flex; flex-direction: column; gap: 10px; max-width: 760px">
-<div class="kick">Why an app works</div>
-<h2 class="h2" id="whyApp">Your customers already live in apps</h2>
-</div>
-<div class="stats">
-<div class="sg">
-<div class="viz"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="40" fill="none" stroke="#243052" stroke-width="12"/><circle cx="48" cy="48" r="40" fill="none" stroke="#F5B83D" stroke-width="12" stroke-linecap="round" stroke-dasharray="123.2 251.3" transform="rotate(-90 48 48)"/></svg></div>
-<div class="big">49%</div>
-<p>of U.S. shoppers will download a brand's app for loyalty and exclusive deals. <em>(EY)</em></p>
-</div>
-<div class="sg">
-<div class="viz"><div class="bars" aria-hidden="true"><div>Mobile website<i style="width: 25%"></i></div><div>App<i class="a" style="width: 100%"></i></div></div></div>
-<div class="big">4x</div>
-<p>more shoppers buy in retail apps than on mobile websites. <em>(Criteo)</em></p>
-</div>
-<div class="sg">
-<div class="viz"><div class="bars" aria-hidden="true"><div>No notifications<i style="width: 34.5%"></i></div><div>With notifications<i class="a" style="width: 100%"></i></div></div></div>
-<div class="big">190%</div>
-<p>higher 90-day retention for apps that send notifications. <em>(Airship)</em></p>
-</div>
-<div class="sg">
-<div class="viz"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true"><rect x="26" y="6" width="44" height="84" rx="9" fill="none" stroke="#3A4870" stroke-width="3"/><rect x="40" y="11" width="16" height="4" rx="2" fill="#3A4870"/><circle cx="48" cy="50" r="15" fill="none" stroke="#F5B83D" stroke-width="3.5"/><path d="M48 41v9l6 4" fill="none" stroke="#F5B83D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-<div class="big">4.2T<small>hours</small></div>
-<p>people spent in mobile apps in one year. <em>(Sensor Tower)</em></p>
+<div class="wrap" style="padding-top: 0; padding-bottom: 44px">
+<div style="border-top: 1px solid #243052; padding-top: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap"><div class="kick">Why an app works</div><div style="display: flex; gap: 8px">
+<button type="button" class="cbtn" data-c="stats" data-a="prev" aria-label="Previous stat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+<button type="button" class="cbtn" data-c="stats" data-a="play" aria-label="Pause"><svg class="icPause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="icPlay" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none"><path d="M7 5l12 7-12 7z"/></svg></button>
+<button type="button" class="cbtn" data-c="stats" data-a="next" aria-label="Next stat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+</div></div>
+<div class="viewport" role="region" aria-label="Why an app works"><div class="track stats" id="statsTrack"></div></div>
+<p style="margin: 0; font-size: 12.5px; line-height: 1.5; color: #A9B6D3">Sources: EY Future Consumer Index (2024); Criteo Global Commerce Review (2017 data); Airship app retention study (2021); Sensor Tower State of Mobile 2025.</p>
 </div>
 </div>
-<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #A9B6D3">Sources: EY Future Consumer Index (2024); Criteo Global Commerce Review (2017 data); Airship app retention study (2021); Sensor Tower State of Mobile 2025.</p>
 </section>
 
 <section class="wrap" style="padding-top: 72px; padding-bottom: 8px; display: flex; flex-direction: column; gap: 28px">
@@ -159,45 +162,12 @@ td{padding:14px;border-bottom:1px solid #243052;vertical-align:top}
 <h2 class="h2">Try it on your phone right now</h2>
 <p style="margin: 0; font-size: 18px; line-height: 1.55; color: #C9D3E8">No signup and no sales call. Each demo runs in your browser: your customer's app on one side, your manager app on the other. Send an offer and watch it land on the phone.</p>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 24px">
-<div class="demo">
-<img src="/assets/business-apps/phone-retail.png" alt="" width="376" height="780">
-<div class="t">
-<span class="pill">Retail shop · real app</span>
-<h3>Sankofa Shield</h3>
-<p>For businesses that sell products online, in a shop or at markets and shows.</p>
-<ul><li>Offers and codes just for app users</li><li>A daily discount spin, online or in person</li><li>Product votes from the app and your booth</li><li>One tap to your online store</li></ul>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<b style="font-size: 14px; color: #FFFFFF">Install the real app</b>
-<div role="group" aria-label="Install the Sankofa Shield app" style="display: flex; flex-wrap: wrap; gap: 8px">
-<a class="store" href="https://play.google.com/store/apps/details?id=com.digipeace.sankofashield" target="_blank" rel="noopener"><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M1 1.2 11.3 11 1 20.8a1.6 1.6 0 0 1-.5-1.2V2.4c0-.5.2-.9.5-1.2z" fill="#34A853"/><path d="M14.7 7.6 11.3 11 1 1.2c.4-.4 1-.4 1.6-.1z" fill="#4285F4"/><path d="M14.7 14.4 2.6 21c-.6.3-1.2.3-1.6-.1L11.3 11z" fill="#EA4335"/><path d="m14.7 7.6 3.6 2c1 .6 1 1.9 0 2.6l-3.6 2.2-3.4-3.4z" fill="#FBBC04"/></svg><span><small>GET IT ON</small>Google Play</span></a>
-<span class="store pending" title="Submitted to Apple on December 20, 2026"><svg width="18" height="22" viewBox="0 0 18 22" aria-hidden="true"><path d="M14.9 11.7c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9C4.4 5.9 2.7 7 1.8 8.6c-1.9 3.3-.5 8.2 1.4 10.8.9 1.3 2 2.8 3.4 2.7 1.4-.1 1.9-.9 3.5-.9s2.1.9 3.5.9c1.5 0 2.4-1.3 3.3-2.6 1-1.5 1.5-3 1.5-3.1-.1 0-2.5-1-2.5-4.7zM12.3 4c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.3-.6 3-1.5z" fill="currentColor"/></svg><span><small>COMING SOON</small>App Store (in review)</span></span>
-</div>
-</div>
-<a class="btn blue" href="/demo/" style="align-self: flex-start">Open the retail demo</a>
-</div>
-</div>
-<div class="demo">
-<img src="/assets/business-apps/phone-pizza.png" alt="" width="370" height="760">
-<div class="t">
-<span class="pill">Retail food shop · sample</span>
-<h3>Mookie’s House of Pizza</h3>
-<p>For pizza, sub and takeout shops that want more repeat customers.</p>
-<ul><li>Every order earns a slice; 8 slices get a free pizza</li><li>Send deals on slow nights and game days</li><li>Customers reorder their usual in one tap</li><li>Works with the online ordering you already have</li></ul>
-<a class="btn blue" href="/demo/pizza/" style="align-self: flex-start">Open the pizza shop demo</a>
-</div>
-</div>
-<div class="demo">
-<img src="/assets/business-apps/phone-services.png" alt="" width="381" height="781">
-<div class="t">
-<span class="pill">Service business · sample</span>
-<h3>Booking + rewards</h3>
-<p>For businesses that sell time: barbers, salons, cleaners, detailers and more.</p>
-<ul><li>Customers book a service and time in seconds</li><li>You confirm jobs from the manager app</li><li>Reward stamps bring them back</li><li>Offers fill your slow afternoons</li></ul>
-<a class="btn blue" href="/demo/services/" style="align-self: flex-start">Open the booking demo</a>
-</div>
-</div>
-</div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap"><b style="font-size: 16px; color: #DCE3F2">Tap a demo to see what it does</b><div style="display: flex; gap: 8px">
+<button type="button" class="cbtn" data-c="demos" data-a="prev" aria-label="Previous demo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+<button type="button" class="cbtn" data-c="demos" data-a="play" aria-label="Pause"><svg class="icPause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="icPlay" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none"><path d="M7 5l12 7-12 7z"/></svg></button>
+<button type="button" class="cbtn" data-c="demos" data-a="next" aria-label="Next demo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+</div></div>
+<div class="viewport" role="region" aria-label="Business app demos"><div class="track" id="demoTrack"></div></div>
 </section>
 
 <section class="wrap" style="padding-top: 56px; padding-bottom: 72px">
@@ -263,5 +233,66 @@ td{padding:14px;border-bottom:1px solid #243052;vertical-align:top}
 </footer>
 
 </div>
+<script>
+(function(){
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+function el(t,a,txt){var e=document.createElement(t);for(var k in a)e.setAttribute(k,a[k]);if(txt)e.textContent=txt;return e;}
+function carousel(key,track,items,build,ms){
+  var n=items.length,idx=0,paused=reduce.matches,hover=false;
+  items.concat(items).forEach(function(it,k){var node=build(it,k>=n);if(k>=n){node.setAttribute('aria-hidden','true');[].forEach.call(node.querySelectorAll('a,button'),function(e){e.setAttribute('tabindex','-1');});}track.appendChild(node);});
+  var view=track.parentNode,btn=function(a){return document.querySelector('.cbtn[data-c="'+key+'"][data-a="'+a+'"]');};
+  function step(){return track.children[0].getBoundingClientRect().width+20;}
+  function place(i){if(i)track.style.transition='none';track.style.transform='translateX('+(-idx*step())+'px)';if(i){void track.offsetWidth;track.style.transition='';}}
+  function go(d){closeAll(false);if(d<0&&idx===0){idx=n;place(true);}idx+=d;place(false);if(idx>=n)setTimeout(function(){idx-=n;place(true);},reduce.matches?0:650);}
+  function setPaused(p){paused=p;var b=btn('play');b.querySelector('.icPause').style.display=p?'none':'';b.querySelector('.icPlay').style.display=p?'':'none';b.setAttribute('aria-label',p?'Play':'Pause');}
+  btn('prev').addEventListener('click',function(){go(-1);});btn('next').addEventListener('click',function(){go(1);});btn('play').addEventListener('click',function(){setPaused(!paused);});
+  view.addEventListener('mouseenter',function(){hover=true;});view.addEventListener('mouseleave',function(){hover=false;});
+  view.addEventListener('focusin',function(){hover=true;});view.addEventListener('focusout',function(){hover=false;});
+  window.addEventListener('resize',function(){place(true);});
+  reduce.addEventListener('change',function(e){if(e.matches)setPaused(true);});
+  setPaused(paused);
+  setInterval(function(){if(!paused&&!hover&&!document.hidden)go(1);},ms);
+  return {pause:function(){setPaused(true);}};
+}
+// stats
+var STATS=[
+ {big:'49%',txt:"of U.S. shoppers will download a brand's app for loyalty and exclusive deals.",src:'EY',viz:'<svg width="72" height="72" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="40" fill="none" stroke="#243052" stroke-width="12"/><circle cx="48" cy="48" r="40" fill="none" stroke="#F5B83D" stroke-width="12" stroke-linecap="round" stroke-dasharray="123.2 251.3" transform="rotate(-90 48 48)"/></svg>'},
+ {big:'4x',txt:'more shoppers buy in retail apps than on mobile websites.',src:'Criteo',viz:'<div class="bars" aria-hidden="true"><div>Mobile website<i style="width: 25%"></i></div><div>App<i class="a" style="width: 100%"></i></div></div>'},
+ {big:'190%',txt:'higher 90-day retention for apps that send notifications.',src:'Airship',viz:'<div class="bars" aria-hidden="true"><div>No notifications<i style="width: 34.5%"></i></div><div>With notifications<i class="a" style="width: 100%"></i></div></div>'},
+ {big:'4.2T',unit:'hours',txt:'people spent in mobile apps in one year.',src:'Sensor Tower',viz:'<svg width="72" height="72" viewBox="0 0 96 96" aria-hidden="true"><rect x="26" y="6" width="44" height="84" rx="9" fill="none" stroke="#3A4870" stroke-width="3"/><rect x="40" y="11" width="16" height="4" rx="2" fill="#3A4870"/><circle cx="48" cy="50" r="15" fill="none" stroke="#F5B83D" stroke-width="3.5"/><path d="M48 41v9l6 4" fill="none" stroke="#F5B83D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
+];
+carousel('stats',document.getElementById('statsTrack'),STATS,function(a){
+  var c=el('div',{'class':'sg'});var v=el('div',{'class':'viz'});v.innerHTML=a.viz;c.appendChild(v);
+  var b=el('div',{'class':'big'},a.big);if(a.unit)b.appendChild(el('small',{},a.unit));c.appendChild(b);
+  var p=el('p',{},a.txt+' ');p.appendChild(el('em',{},'('+a.src+')'));c.appendChild(p);return c;},3200);
+// demos
+var DEMOS=[
+ {img:'/assets/business-apps/phone-retail.png',kind:'Retail shop · real app',name:'Sankofa Shield',desc:'For businesses that sell products online, in a shop or at markets and shows.',list:['Offers and codes just for app users','A daily discount spin, online or in person','Product votes from the app and your booth','One tap to your online store'],demo:'/demo/',demoTxt:'Open the retail demo',play:'https://play.google.com/store/apps/details?id=com.digipeace.sankofashield',soon:'App Store: in review'},
+ {img:'/assets/business-apps/phone-pizza.png',kind:'Retail food shop · sample',name:'Mookie\u2019s House of Pizza',desc:'For pizza, sub and takeout shops that want more repeat customers.',list:['Every order earns a slice; 8 slices get a free pizza','Send deals on slow nights and game days','Customers reorder their usual in one tap','Works with the online ordering you already have'],demo:'/demo/pizza/',demoTxt:'Open the pizza shop demo'},
+ {img:'/assets/business-apps/phone-services.png',kind:'Service business · sample',name:'Booking + rewards',desc:'For businesses that sell time: barbers, salons, cleaners, detailers and more.',list:['Customers book a service and time in seconds','You confirm jobs from the manager app','Reward stamps bring them back','Offers fill your slow afternoons'],demo:'/demo/services/',demoTxt:'Open the booking demo'}
+];
+var openSlot=null,demoC;
+function closeAll(refocus){if(!openSlot)return;var s=openSlot;openSlot=null;s.classList.remove('open');var c=s.querySelector('.card');c.setAttribute('aria-expanded','false');if(refocus)c.focus({preventScroll:true});}
+window.closeAll=closeAll;
+demoC=carousel('demos',document.getElementById('demoTrack'),DEMOS,function(a){
+  var slot=el('div',{'class':'slot'});
+  var b=el('button',{type:'button','class':'card','aria-label':a.name+': see what it does','aria-expanded':'false'});
+  b.appendChild(el('img',{src:a.img,alt:'','class':'ph'}));
+  var cap=el('span',{'class':'cap'});cap.appendChild(el('span',{'class':'pill'},a.kind));cap.appendChild(el('b',{},a.name));b.appendChild(cap);
+  var co=el('div',{'class':'callout',role:'group','aria-label':a.name});
+  var x=el('button',{type:'button','class':'x','aria-label':'Close'},'\u00d7');
+  co.appendChild(x);co.appendChild(el('span',{'class':'pill'},a.kind));co.appendChild(el('h3',{},a.name));co.appendChild(el('p',{},a.desc));
+  var ul=el('ul',{});a.list.forEach(function(t){ul.appendChild(el('li',{},t));});co.appendChild(ul);
+  var acts=el('div',{'class':'acts'});acts.appendChild(el('a',{href:a.demo,'class':'go'},a.demoTxt));
+  if(a.play)acts.appendChild(el('a',{href:a.play,'class':'st',target:'_blank',rel:'noopener'},'Install from Google Play'));
+  if(a.soon)acts.appendChild(el('span',{'class':'soon'},a.soon));
+  co.appendChild(acts);
+  b.addEventListener('click',function(e){if(openSlot===slot)return;closeAll(false);openSlot=slot;slot.classList.add('open');b.setAttribute('aria-expanded','true');demoC.pause();if(e.detail===0)acts.querySelector('a').focus({preventScroll:true});});
+  x.addEventListener('click',function(){closeAll(true);});
+  slot.appendChild(b);slot.appendChild(co);return slot;},3400);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll(true);});
+document.addEventListener('click',function(e){if(openSlot&&!openSlot.contains(e.target)&&!e.target.closest('.cbtn'))closeAll(false);});
+})();
+</script>
 </body>
 </html>
