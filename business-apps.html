@@ -14,84 +14,86 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F4F5F7}
-a{color:#2F56A3}a:hover{color:#1F3E7A}
+body{margin:0;background:#0E1426}
+*{box-sizing:border-box}
+a{color:#F5B83D}a:hover{color:#FFD27A}
+footer.site a{color:#2F56A3}footer.site a:hover{color:#1F3E7A}
+:focus-visible{outline:3px solid #F5B83D;outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
+.gs{font-family:'Space Grotesk',sans-serif}
+.nav a{padding:12px 14px;color:#DCE3F2;text-decoration:none;font-weight:500}.nav a:hover{color:#FFFFFF}
+.nav a[aria-current="page"]{color:#FFFFFF;box-shadow:inset 0 -3px 0 #F5B83D}
+
 *{box-sizing:border-box}
 :focus-visible{outline:3px solid #2F56A3;outline-offset:2px}
 .wrap{max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
 .h2{margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:36px;line-height:1.1;letter-spacing:-0.01em}
-.kick{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;letter-spacing:0.14em;text-transform:uppercase;color:#2F56A3}
+.kick{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;letter-spacing:0.14em;text-transform:uppercase;color:#A9C2F0}
 .btn{display:inline-flex;align-items:center;padding:16px 26px;border-radius:6px;font-weight:600;font-size:17px;text-decoration:none}
 .btn.gold{background:#F5B83D;color:#131A2E;font-weight:700}.btn.gold:hover{background:#E8A923;color:#131A2E}
-.btn.blue{background:#3862B3;color:#fff}.btn.blue:hover{background:#2F56A3;color:#fff}
-.btn.line{background:#fff;color:#2B2E35;border:1.5px solid #2B2E35}
-.demo{background:#fff;border:1px solid #DDE1E8;border-radius:18px;padding:28px;display:flex;gap:28px;align-items:center;flex:1 1 520px;min-width:0;flex-wrap:wrap}
+.btn.blue{background:#F5B83D;color:#131A2E}.btn.blue:hover{background:#F5B83D;color:#131A2E}
+.btn.line{background:#FFFFFF;color:#131A2E;border:1.5px solid #3A4870}
+.demo{background:#131A2E;border:1px solid #243052;border-radius:18px;padding:28px;display:flex;gap:28px;align-items:center;flex:1 1 520px;min-width:0;flex-wrap:wrap}
 .demo img{width:190px;height:auto;flex-shrink:0;filter:drop-shadow(0 18px 30px rgba(19,26,46,.22))}
 .demo .t{flex:1 1 220px;display:flex;flex-direction:column;gap:12px;min-width:0}
 .demo h3{margin:0;font-family:'Space Grotesk',sans-serif;font-size:26px;line-height:1.15}
-.demo p{margin:0;font-size:16px;line-height:1.5;color:#4A4F59}
-.demo ul{margin:0;padding-left:20px;font-size:15px;line-height:1.6;color:#4A4F59}
-.pill{align-self:flex-start;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:#EAF0FA;color:#2F56A3}
+.demo p{margin:0;font-size:16px;line-height:1.5;color:#C9D3E8}
+.demo ul{margin:0;padding-left:20px;font-size:15px;line-height:1.6;color:#C9D3E8}
+.pill{align-self:flex-start;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:#1E2A4A;color:#A9C2F0}
 .stat{display:flex;flex-direction:column;gap:6px}
-.stat b{font-family:'Space Grotesk',sans-serif;font-size:44px;line-height:1;color:#3862B3}
-.stat span{font-size:15px;line-height:1.45;color:#4A4F59}
-.feat{background:#fff;border:1px solid #DDE1E8;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.stat b{font-family:'Space Grotesk',sans-serif;font-size:44px;line-height:1;color:#A9C2F0}
+.stat span{font-size:15px;line-height:1.45;color:#C9D3E8}
+.feat{background:#131A2E;border:1px solid #243052;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px}
 .feat h3{margin:0;font-size:18px;font-weight:600}
-.feat p{margin:0;font-size:15px;line-height:1.5;color:#4A4F59}
-details{background:#fff;border:1px solid #DDE1E8;border-radius:12px;padding:16px 20px}
+.feat p{margin:0;font-size:15px;line-height:1.5;color:#C9D3E8}
+details{background:#131A2E;border:1px solid #243052;border-radius:12px;padding:16px 20px}
 summary{cursor:pointer;font-weight:600;font-size:17px}
-details p{margin:10px 0 0;font-size:15.5px;line-height:1.55;color:#4A4F59}
-.list{margin:0;padding-left:20px;font-size:16px;line-height:1.75;color:#4A4F59}
-table{width:100%;min-width:680px;border-collapse:collapse;font-size:16px;background:#fff}
+details p{margin:10px 0 0;font-size:15.5px;line-height:1.55;color:#C9D3E8}
+.list{margin:0;padding-left:20px;font-size:16px;line-height:1.75;color:#C9D3E8}
+table{width:100%;min-width:680px;border-collapse:collapse;font-size:16px;background:#131A2E}
 th{background:#131A2E;color:#fff;text-align:left;font-weight:600;padding:12px 14px}
-td{padding:14px;border-bottom:1px solid #DDE1E8;vertical-align:top}
+td{padding:14px;border-bottom:1px solid #243052;vertical-align:top}
 .num{text-align:right;white-space:nowrap}
-.was{color:#6B7280;text-decoration:line-through}
-.show{font-weight:700;color:#2F56A3}
+.was{color:#C9D3E8;text-decoration:line-through}
+.show{font-weight:700;color:#A9C2F0}
 .step{display:flex;gap:14px;align-items:flex-start}
-.step i{font-style:normal;width:34px;height:34px;border-radius:50%;background:#3862B3;color:#fff;font-weight:700;display:grid;place-items:center;flex-shrink:0}
+.step i{font-style:normal;width:34px;height:34px;border-radius:50%;background:#F5B83D;color:#131A2E;font-weight:700;display:grid;place-items:center;flex-shrink:0}
 .step b{display:block;font-size:17px}
-.step span{font-size:15px;color:#4A4F59;line-height:1.45}
+.step span{font-size:15px;color:#C9D3E8;line-height:1.45}
 .store{display:inline-flex;align-items:center;gap:10px;background:#131A2E;color:#fff;text-decoration:none;border-radius:10px;padding:9px 16px;font-weight:700;font-size:15px;line-height:1.15;min-height:48px}
 .store small{display:block;font-weight:500;font-size:11px;color:#C9D3E8;letter-spacing:.3px}
 .store:hover{background:#25304A;color:#fff}
-.store.pending{background:#fff;color:#2B2E35;border:1.5px dashed #B9C3D6;font-weight:600}
-.store.pending small{color:#5B6170}
+.store.pending{background:#FFFFFF;color:#131A2E;border:1.5px dashed #3A4870;font-weight:600}
+.store.pending small{color:#C9D3E8}
 @media (max-width:640px){.h2{font-size:30px}.demo{padding:20px}.demo img{width:150px;margin:0 auto}}
 </style>
 </head>
 <body>
-<div style="font-family: 'IBM Plex Sans', system-ui, sans-serif; color: #2B2E35; background: #F4F5F7; min-height: 100vh">
+<div style="font-family: 'IBM Plex Sans', system-ui, sans-serif; color: #FFFFFF; background: #0E1426; min-height: 100vh">
 
-<header style="background: #FFFFFF; border-bottom: 1px solid #DDE1E8">
-<div style="max-width: 1200px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
-<a href="/" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #2B2E35">
-<img src="/assets/digipeace-mark.png" alt="" style="width: 46px; height: 41px">
-<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px; letter-spacing: 0.1em">DIGIPEACE</span>
-</a>
-<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px">
-<a href="/apps.html" style="padding: 12px 14px; text-decoration: none; color: #2B2E35; font-weight: 500">Apps</a>
-<a href="/business-apps.html" aria-current="page" style="padding: 12px 14px; text-decoration: none; color: #2F56A3; font-weight: 600; box-shadow: inset 0 -3px 0 #3862B3">Business Apps</a>
-<a href="/services.html" style="padding: 12px 14px; text-decoration: none; color: #2B2E35; font-weight: 500">Services</a>
-<a href="/about.html" style="padding: 12px 14px; text-decoration: none; color: #2B2E35; font-weight: 500">About</a>
-<a href="/contact.html" style="padding: 12px 18px; margin-left: 8px; text-decoration: none; color: #FFFFFF; background: #3862B3; border-radius: 6px; font-weight: 600">Contact</a>
+<header style="border-bottom: 1px solid #243052">
+<div class="wrap" style="padding-top: 12px; padding-bottom: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<a href="/" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF"><img src="/assets/digipeace-mark.png" alt="" style="width: 46px; height: 41px"><span class="gs" style="font-weight: 600; font-size: 20px; letter-spacing: .1em">DIGIPEACE</span></a>
+<nav class="nav" aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px">
+<a href="/apps.html">Apps</a><a href="/business-apps.html" aria-current="page">Business Apps</a><a href="/services.html">Services</a><a href="/about.html">About</a>
+<a href="/contact.html" style="margin-left: 8px; padding: 12px 18px; background: #F5B83D; color: #131A2E; border-radius: 6px; font-weight: 700">Get a quote</a>
 </nav>
 </div>
 </header>
 
 <main>
-<section style="background: #FFFFFF; border-bottom: 1px solid #DDE1E8">
+<section style="background: #131A2E; border-bottom: 1px solid #243052">
 <div class="wrap" style="padding-top: 72px; padding-bottom: 64px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
 <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
 <div class="kick">Apps for small businesses</div>
-<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(44px, 7vw, 72px); line-height: 1; letter-spacing: -0.02em">Your business.<br><span style="color: #3862B3">On every customer's phone.</span></h1>
-<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #4A4F59; max-width: 600px">Your own app on iPhone and Android, with your name, your logo and your offers. Send a deal on a slow afternoon and it lands on your customers' phones in seconds. We build it, publish it in your name and keep it running, so you can keep running your business.</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #4A4F59; max-width: 600px">Sankofa Shield, a family-owned natural products brand, went first. Its app is live on Google Play now.</p>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(44px, 7vw, 72px); line-height: 1; letter-spacing: -0.02em">Your business.<br><span style="color: #A9C2F0">On every customer's phone.</span></h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #C9D3E8; max-width: 600px">Your own app on iPhone and Android, with your name, your logo and your offers. Send a deal on a slow afternoon and it lands on your customers' phones in seconds. We build it, publish it in your name and keep it running, so you can keep running your business.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #C9D3E8; max-width: 600px">Sankofa Shield, a family-owned natural products brand, went first. Its app is live on Google Play now.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
 <a class="btn gold" href="#demos">Try a live demo</a>
 <a class="btn line" href="#pricing">See the price</a>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 15px; color: #4A4F59"><span style="background: #F5B83D; color: #131A2E; font-weight: 700; font-size: 12.5px; letter-spacing: .08em; padding: 5px 10px; border-radius: 6px">NEW LOWER PRICE</span><span><s style="color: #6B7280">$1,500</s> <b style="color: #2B2E35">$624 setup</b> (store fees included) + <s style="color: #6B7280">$54</s> <b style="color: #2B2E35">$30 a month</b>.</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 15px; color: #C9D3E8"><span style="background: #F5B83D; color: #131A2E; font-weight: 700; font-size: 12.5px; letter-spacing: .08em; padding: 5px 10px; border-radius: 6px">NEW LOWER PRICE</span><span><s style="color: #C9D3E8">$1,500</s> <b style="color: #FFFFFF">$624 setup</b> (store fees included) + <s style="color: #C9D3E8">$54</s> <b style="color: #FFFFFF">$30 a month</b>.</span></div>
 </div>
 <div style="flex: 1 1 360px; display: flex; justify-content: center; gap: 18px">
 <img src="/assets/business-apps/phone-retail.png" alt="The Sankofa Shield app home screen" width="376" height="780" style="width: 46%; max-width: 210px; height: auto; filter: drop-shadow(0 20px 34px rgba(19,26,46,.25))">
@@ -116,7 +118,7 @@ td{padding:14px;border-bottom:1px solid #DDE1E8;vertical-align:top}
 <div style="display: flex; flex-direction: column; gap: 10px; max-width: 760px">
 <div class="kick">See it before you buy</div>
 <h2 class="h2">Try it on your phone right now</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #4A4F59">No signup and no sales call. Each demo runs in your browser: your customer's app on one side, your manager app on the other. Send an offer and watch it land on the phone.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #C9D3E8">No signup and no sales call. Each demo runs in your browser: your customer's app on one side, your manager app on the other. Send an offer and watch it land on the phone.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 24px">
 <div class="demo">
@@ -127,7 +129,7 @@ td{padding:14px;border-bottom:1px solid #DDE1E8;vertical-align:top}
 <p>For businesses that sell products online, in a shop or at markets and shows.</p>
 <ul><li>Offers and codes just for app users</li><li>A daily discount spin, online or in person</li><li>Product votes from the app and your booth</li><li>One tap to your online store</li></ul>
 <div style="display: flex; flex-direction: column; gap: 6px">
-<b style="font-size: 14px; color: #2B2E35">Install the real app</b>
+<b style="font-size: 14px; color: #FFFFFF">Install the real app</b>
 <div role="group" aria-label="Install the Sankofa Shield app" style="display: flex; flex-wrap: wrap; gap: 8px">
 <a class="store" href="https://play.google.com/store/apps/details?id=com.digipeace.sankofashield" target="_blank" rel="noopener"><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M1 1.2 11.3 11 1 20.8a1.6 1.6 0 0 1-.5-1.2V2.4c0-.5.2-.9.5-1.2z" fill="#34A853"/><path d="M14.7 7.6 11.3 11 1 1.2c.4-.4 1-.4 1.6-.1z" fill="#4285F4"/><path d="M14.7 14.4 2.6 21c-.6.3-1.2.3-1.6-.1L11.3 11z" fill="#EA4335"/><path d="m14.7 7.6 3.6 2c1 .6 1 1.9 0 2.6l-3.6 2.2-3.4-3.4z" fill="#FBBC04"/></svg><span><small>GET IT ON</small>Google Play</span></a>
 <span class="store pending" title="Submitted to Apple on December 20, 2026"><svg width="18" height="22" viewBox="0 0 18 22" aria-hidden="true"><path d="M14.9 11.7c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9C4.4 5.9 2.7 7 1.8 8.6c-1.9 3.3-.5 8.2 1.4 10.8.9 1.3 2 2.8 3.4 2.7 1.4-.1 1.9-.9 3.5-.9s2.1.9 3.5.9c1.5 0 2.4-1.3 3.3-2.6 1-1.5 1.5-3 1.5-3.1-.1 0-2.5-1-2.5-4.7zM12.3 4c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.3-.6 3-1.5z" fill="currentColor"/></svg><span><small>COMING SOON</small>App Store (in review)</span></span>
@@ -161,7 +163,7 @@ td{padding:14px;border-bottom:1px solid #DDE1E8;vertical-align:top}
 
 <section class="wrap" style="padding-top: 56px; padding-bottom: 24px; display: flex; flex-direction: column; gap: 28px">
 <div class="kick">Why an app pays off</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; background: #FFFFFF; border: 1px solid #DDE1E8; border-radius: 18px; padding: 32px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; background: #131A2E; border: 1px solid #243052; border-radius: 18px; padding: 32px">
 <div class="stat"><b>49%</b><span>of U.S. shoppers will download a brand's app for loyalty and exclusive deals (EY)</span></div>
 <div class="stat"><b>4x</b><span>more shoppers buy in retail apps than on mobile websites (Criteo)</span></div>
 <div class="stat"><b>190%</b><span>higher 90-day retention for apps that send notifications (Airship)</span></div>
@@ -201,14 +203,14 @@ td{padding:14px;border-bottom:1px solid #DDE1E8;vertical-align:top}
 
 <section id="pricing" class="wrap" style="padding-top: 56px; padding-bottom: 24px; display: flex; flex-direction: column; gap: 20px">
 <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center"><h2 class="h2">One price. No surprises.</h2><span style="background: #F5B83D; color: #131A2E; font-weight: 700; font-size: 13px; letter-spacing: .06em; padding: 6px 12px; border-radius: 6px">NEW LOWER PRICE</span></div>
-<div style="background: #FFFFFF; border: 1px solid #DDE1E8; border-radius: 18px; padding: 32px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
+<div style="background: #131A2E; border: 1px solid #243052; border-radius: 18px; padding: 32px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
 <div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 6px">
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px">
-<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 64px; line-height: 1; color: #3862B3">$624</span><span style="font-size: 20px; font-weight: 600">setup</span><s style="font-size: 22px; font-weight: 600; color: #6B7280">$1,500</s><span style="background: #E6F4EA; color: #14532D; font-weight: 700; font-size: 13px; padding: 4px 9px; border-radius: 99px">Save $876</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 64px; line-height: 1; color: #A9C2F0">$624</span><span style="font-size: 20px; font-weight: 600">setup</span><s style="font-size: 22px; font-weight: 600; color: #C9D3E8">$1,500</s><span style="background: #E6F4EA; color: #14532D; font-weight: 700; font-size: 13px; padding: 4px 9px; border-radius: 99px">Save $876</span>
 </div>
-<div style="font-size: 14.5px; line-height: 1.5; color: #4A4F59; background: #EAF0FA; border-radius: 10px; padding: 10px 12px; margin: 4px 0 6px">Includes the app store fees:<br>$500 build + $99 Apple App Store (first year) + $25 Google Play (one time)</div>
+<div style="font-size: 14.5px; line-height: 1.5; color: #C9D3E8; background: #1E2A4A; border-radius: 10px; padding: 10px 12px; margin: 4px 0 6px">Includes the app store fees:<br>$500 build + $99 Apple App Store (first year) + $25 Google Play (one time)</div>
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px">
-<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px; line-height: 1.1; color: #131A2E">+ $30</span><span style="font-size: 20px; font-weight: 600">a month</span><s style="font-size: 22px; font-weight: 600; color: #6B7280">$54</s><span style="background: #E6F4EA; color: #14532D; font-weight: 700; font-size: 13px; padding: 4px 9px; border-radius: 99px">Save $24 a month</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px; line-height: 1.1; color: #FFFFFF">+ $30</span><span style="font-size: 20px; font-weight: 600">a month</span><s style="font-size: 22px; font-weight: 600; color: #C9D3E8">$54</s><span style="background: #E6F4EA; color: #14532D; font-weight: 700; font-size: 13px; padding: 4px 9px; border-radius: 99px">Save $24 a month</span>
 </div>
 <a class="btn gold" href="tel:+16178558220" style="align-self: flex-start; margin-top: 14px">Call (617) 855-8220</a>
 </div>
@@ -226,7 +228,7 @@ td{padding:14px;border-bottom:1px solid #DDE1E8;vertical-align:top}
 </ul>
 </div>
 </div>
-<p style="margin: 0; font-size: 14.5px; color: #4A4F59; line-height: 1.5">Setup includes your first year of app store fees, paid to Apple and Google in your name. Apple renews at $99 a year after that; Google is a one-time fee. 12-month plan, then month to month. Need something built just for your business? Ask us for a quote.</p>
+<p style="margin: 0; font-size: 14.5px; color: #C9D3E8; line-height: 1.5">Setup includes your first year of app store fees, paid to Apple and Google in your name. Apple renews at $99 a year after that; Google is a one-time fee. 12-month plan, then month to month. Need something built just for your business? Ask us for a quote.</p>
 </section>
 
 <section class="wrap" style="padding-top: 56px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 24px">
@@ -262,20 +264,43 @@ td{padding:14px;border-bottom:1px solid #DDE1E8;vertical-align:top}
 </div>
 </section>
 
-<p class="wrap" style="margin: 0 auto; padding-top: 20px; padding-bottom: 28px; font-size: 13px; line-height: 1.5; color: #5B6170">Sources: EY Future Consumer Index (2024); Criteo Global Commerce Review (2017 data); Airship app retention study (2021); Sensor Tower State of Mobile 2025. The booking and pizza shop demos show sample businesses.</p>
+<p class="wrap" style="margin: 0 auto; padding-top: 20px; padding-bottom: 28px; font-size: 13px; line-height: 1.5; color: #C9D3E8">Sources: EY Future Consumer Index (2024); Criteo Global Commerce Review (2017 data); Airship app retention study (2021); Sensor Tower State of Mobile 2025. The booking and pizza shop demos show sample businesses.</p>
 </main>
 
-<footer style="background: #2B2E35; color: #D5D9E0">
-<div style="max-width: 1200px; margin: 0 auto; padding: 40px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
-<span style="font-size: 15px">© 2026 DigiPeace LLC · Randolph, MA</span>
-<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 20px">
-<a href="/" style="color: #FFFFFF; font-size: 15px">Home</a>
-<a href="/apps.html" style="color: #FFFFFF; font-size: 15px">Apps</a>
-<a href="/business-apps.html" style="color: #FFFFFF; font-size: 15px">Business Apps</a>
-<a href="/about.html" style="color: #FFFFFF; font-size: 15px">About</a>
-<a href="/contact.html" style="color: #FFFFFF; font-size: 15px">Contact</a>
+<footer class="site" style="background: #FFFFFF; border-top: 1px solid #DDE1E8">
+<div style="max-width: 1200px; margin: 0 auto; padding: 48px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 320px">
+<img src="/assets/digipeace-logo.png" alt="DigiPeace" style="width: 110px; height: 108px">
+<span style="font-size: 15px; line-height: 1.55; color: #5A606B">iPhone and Android apps for small businesses and everyday life, plus career readiness services.</span>
+</div>
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 15px">Apps</span>
+<a href="/apps.html#elfant" style="font-size: 15px">ElfAnt</a>
+<a href="/apps.html#gamenight" style="font-size: 15px">Game Night</a>
+<a href="/apps.html#jobreezy" style="font-size: 15px">Jo Breezy Space Escape</a>
+<a href="/apps.html#twofish" style="font-size: 15px">2Fish4Life</a>
+<a href="/apps.html#dogonsky" style="font-size: 15px">DogonSky</a>
+<a href="/jobs.html" style="font-size: 15px">DigiPeace Jobs</a>
+<a href="/business-apps.html" style="font-size: 15px">Apps for your business</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 15px">Services</span>
+<a href="/services.html#linkedin" style="font-size: 15px">LinkedIn AEO</a>
+<a href="/services.html#resume" style="font-size: 15px">Resume AEO</a>
+<a href="/services.html#interview" style="font-size: 15px">Interview Prep</a>
+<a href="/services.html#college" style="font-size: 15px">College &amp; Aid</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 15px">Company</span>
+<a href="/about.html" style="font-size: 15px">About</a>
+<a href="/contact.html" style="font-size: 15px">Contact &amp; support</a>
+<a href="https://apps.apple.com/us/developer/digipeace-llc/id1896782338" style="font-size: 15px">App Store developer page</a>
+<a href="https://play.google.com/store/apps/developer?id=DigiPeace" style="font-size: 15px">Google Play developer page</a>
+</div>
 </nav>
 </div>
+<div style="max-width: 1200px; margin: 0 auto; padding: 20px 24px 32px; border-top: 1px solid #E6E9EE; font-size: 14px; color: #5A606B">© 2026 DigiPeace LLC · Randolph, MA</div>
 </footer>
 
 </div>
