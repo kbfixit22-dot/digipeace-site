@@ -14,6 +14,34 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
 <style>
+@media (max-width:700px){
+footer.site>div:first-child{padding:22px 16px 14px!important;gap:14px!important}
+footer.site>div:first-child>div:first-child{gap:6px!important;max-width:none!important}
+footer.site>div:first-child>div:first-child img{width:30px!important;height:27px!important}
+footer.site>div:first-child>div:first-child>span{font-size:12px!important;line-height:1.45!important}
+footer.site nav{display:grid!important;grid-template-columns:1.3fr 1fr 1.1fr;gap:10px!important;width:100%}
+footer.site nav>div{gap:5px!important;min-width:0}
+footer.site nav a{font-size:11.5px!important;line-height:1.3}
+footer.site nav span{font-size:10px!important}
+footer.site>div:last-child{padding:10px 16px 16px!important;font-size:11.5px!important}
+[style*="padding: 96px 24px"],[style*="padding: 88px 24px"],[style*="padding: 80px 24px"],[style*="padding: 72px 24px"],[style*="padding: 64px 24px"]{padding:30px 18px!important}
+[style*="padding-top: 56px"],[style*="padding-top: 64px"],[style*="padding-top: 72px"]{padding-top:28px!important}
+[style*="padding-bottom: 56px"],[style*="padding-bottom: 72px"],[style*="padding-bottom: 80px"],[style*="padding-bottom: 96px"]{padding-bottom:28px!important}
+[style*="gap: 56px"],[style*="gap: 48px"],[style*="gap: 44px"],[style*="gap: 40px"]{gap:18px!important}
+[style*="gap: 32px"],[style*="gap: 28px"]{gap:14px!important}
+h1[style*="font-size: 52px"],h1[style*="font-size: 56px"],h1[style*="font-size: 48px"]{font-size:34px!important}
+h2[style*="font-size: 52px"]{font-size:30px!important}
+h2[style*="font-size: 40px"],h2[style*="font-size: 36px"],h2[style*="font-size: 34px"],h2[style*="font-size: 32px"],.h2{font-size:25px!important}
+p[style*="font-size: 16px"],p[style*="font-size: 17px"],p[style*="font-size: 18px"],p[style*="font-size: 19px"]{font-size:14.5px!important;line-height:1.5!important}
+li[style*="font-size: 16px"],.list{font-size:14px!important;line-height:1.55!important}
+.btn{padding:11px 15px;font-size:14.5px}
+section a[style*="padding: 14px 22px"],section a[style*="padding: 13px 20px"],section a[style*="padding: 16px 26px"],section a[style*="padding: 17px 28px"],section a[style*="padding: 14px 24px"],main a[style*="padding: 17px 28px"],main a[style*="padding: 14px 22px"]{padding:10px 14px!important;font-size:14px!important}
+section a[style*="padding: 12px 18px"]{padding:8px 12px!important;font-size:13.5px!important}
+summary{font-size:15px!important}details[style*="padding: 18px 0"]{padding:8px 0!important}details{padding:11px 14px}details p{font-size:13.5px!important;line-height:1.5!important}
+img[src="/assets/digipeace-logo.png"]{width:110px!important;height:108px!important}
+img[src*="kevin-brown-headshot"]{flex:none!important;width:150px!important;height:188px!important}
+}
+
 body{margin:0;background:#0E1426}
 *{box-sizing:border-box}
 a{color:#F5B83D}a:hover{color:#FFD27A}
@@ -115,6 +143,7 @@ h1{font-size:clamp(32px,9.6vw,40px)!important;line-height:1.08!important}
 .ni{width:40px;height:40px;border-radius:12px;background:rgba(245,184,61,.12);color:#F5B83D;display:grid;place-items:center;flex-shrink:0}.ni svg{width:20px;height:20px}
 @media (prefers-reduced-motion:reduce){.ncard,.ncard:hover{transition:none;transform:none}}
 @media (max-width:700px){.pcard{padding:16px!important;gap:16px!important}.pcard span[style*="font-size: 64px"]{font-size:42px!important}.pcard span[style*="font-size: 40px"]{font-size:28px!important}.pcard span[style*="font-size: 20px"]{font-size:15px!important}.pcard s{font-size:15px!important}.pcard div[style*="background: #1E2A4A"]{font-size:12.5px!important;padding:8px 10px!important}.pcard .btn{padding:10px 14px;font-size:14px;margin-top:8px!important}.pcard b{font-size:15px!important}.pcard .list{columns:2!important;column-gap:14px!important;font-size:12.5px!important;line-height:1.45!important;padding-left:16px!important}.pcard .list li{break-inside:avoid;margin-bottom:4px}.dbtns{gap:8px!important}.dbtns .btn{padding:10px 12px;font-size:13.5px;flex:1 1 auto;justify-content:center}}
+@media (max-width:700px){.gets{grid-template-columns:1fr 1fr!important;gap:12px!important}.gets h3{font-size:14.5px!important}.gets .list{font-size:12.5px!important;line-height:1.4!important;padding-left:15px!important}.gets .list li{margin-bottom:5px}}
 </style>
 </head>
 <body>
@@ -161,7 +190,7 @@ h1{font-size:clamp(32px,9.6vw,40px)!important;line-height:1.08!important}
 <div class="feat"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15l2 2 4-4"/></svg></span><h3>Bookings or product votes</h3><p>Take appointments, or learn what customers want, in the app and at your booth.</p></div>
 <div class="feat"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M10 20v-5h4v5"/></svg></span><h3>Your story and your store</h3><p>Links straight to your online shop and socials, with no app-store fees on your sales.</p></div>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px">
+<div class="gets" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px">
 <div><h3 style="margin: 0 0 8px; font-size: 19px">Your customers get</h3><ul class="list"><li>Offers and codes just for app users</li><li>A daily spin or rewards for coming back</li><li>Your story, products, services and events</li><li>One tap to book, shop or follow you</li></ul></div>
 <div><h3 style="margin: 0 0 8px; font-size: 19px">You and your staff get</h3><ul class="list"><li>A manager app to send and end offers</li><li>Bookings or product votes in one place</li><li>The app in your own name on both stores</li><li>Updates and support every month</li></ul></div>
 </div>

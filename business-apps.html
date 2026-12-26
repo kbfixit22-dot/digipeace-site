@@ -14,6 +14,34 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
 <style>
+@media (max-width:700px){
+footer.site>div:first-child{padding:22px 16px 14px!important;gap:14px!important}
+footer.site>div:first-child>div:first-child{gap:6px!important;max-width:none!important}
+footer.site>div:first-child>div:first-child img{width:30px!important;height:27px!important}
+footer.site>div:first-child>div:first-child>span{font-size:12px!important;line-height:1.45!important}
+footer.site nav{display:grid!important;grid-template-columns:1.3fr 1fr 1.1fr;gap:10px!important;width:100%}
+footer.site nav>div{gap:5px!important;min-width:0}
+footer.site nav a{font-size:11.5px!important;line-height:1.3}
+footer.site nav span{font-size:10px!important}
+footer.site>div:last-child{padding:10px 16px 16px!important;font-size:11.5px!important}
+[style*="padding: 96px 24px"],[style*="padding: 88px 24px"],[style*="padding: 80px 24px"],[style*="padding: 72px 24px"],[style*="padding: 64px 24px"]{padding:30px 18px!important}
+[style*="padding-top: 56px"],[style*="padding-top: 64px"],[style*="padding-top: 72px"]{padding-top:28px!important}
+[style*="padding-bottom: 56px"],[style*="padding-bottom: 72px"],[style*="padding-bottom: 80px"],[style*="padding-bottom: 96px"]{padding-bottom:28px!important}
+[style*="gap: 56px"],[style*="gap: 48px"],[style*="gap: 44px"],[style*="gap: 40px"]{gap:18px!important}
+[style*="gap: 32px"],[style*="gap: 28px"]{gap:14px!important}
+h1[style*="font-size: 52px"],h1[style*="font-size: 56px"],h1[style*="font-size: 48px"]{font-size:34px!important}
+h2[style*="font-size: 52px"]{font-size:30px!important}
+h2[style*="font-size: 40px"],h2[style*="font-size: 36px"],h2[style*="font-size: 34px"],h2[style*="font-size: 32px"],.h2{font-size:25px!important}
+p[style*="font-size: 16px"],p[style*="font-size: 17px"],p[style*="font-size: 18px"],p[style*="font-size: 19px"]{font-size:14.5px!important;line-height:1.5!important}
+li[style*="font-size: 16px"],.list{font-size:14px!important;line-height:1.55!important}
+.btn{padding:11px 15px;font-size:14.5px}
+section a[style*="padding: 14px 22px"],section a[style*="padding: 13px 20px"],section a[style*="padding: 16px 26px"],section a[style*="padding: 17px 28px"],section a[style*="padding: 14px 24px"],main a[style*="padding: 17px 28px"],main a[style*="padding: 14px 22px"]{padding:10px 14px!important;font-size:14px!important}
+section a[style*="padding: 12px 18px"]{padding:8px 12px!important;font-size:13.5px!important}
+summary{font-size:15px!important}details[style*="padding: 18px 0"]{padding:8px 0!important}details{padding:11px 14px}details p{font-size:13.5px!important;line-height:1.5!important}
+img[src="/assets/digipeace-logo.png"]{width:110px!important;height:108px!important}
+img[src*="kevin-brown-headshot"]{flex:none!important;width:150px!important;height:188px!important}
+}
+
 body{margin:0;background:#0E1426}
 *{box-sizing:border-box}
 a{color:#F5B83D}a:hover{color:#FFD27A}
@@ -126,6 +154,7 @@ h1{font-size:clamp(32px,9.6vw,40px)!important;line-height:1.08!important}
 }
 @media (max-width:700px){.herowrap{flex-direction:column;align-items:stretch!important;gap:14px!important;padding-top:28px!important}.herotext{display:contents!important}.herotext>*{order:3}.herotext>.kick{order:1}.herotext>h1{order:1}.herocar{order:2;flex:none!important}}
 @media (max-width:700px){.pains{grid-template-columns:1fr!important;gap:8px!important}.pains .feat{padding:12px 14px!important;gap:3px!important}.pains .feat h3{font-size:15px!important}.pains .feat p{font-size:13px!important;line-height:1.4!important}.pteaser{padding:16px!important;gap:12px!important}.pteaser span[style*="font-size: 48px"]{font-size:34px!important}.pteaser p{font-size:13.5px!important}.pteaser .btn{padding:10px 14px;font-size:14px}.dbtns{gap:8px!important}.dbtns .btn{padding:10px 12px;font-size:13.5px;flex:1 1 auto;justify-content:center}}
+@media (max-width:700px){.herotext>h1{font-size:31px!important}.herotext>p{font-size:13.5px!important;line-height:1.5!important}.herotext>div:has(>.btn){flex-wrap:nowrap!important;gap:8px!important}.herotext .btn{flex:1 1 0;justify-content:center;padding:10px 12px;font-size:14px}.herotext>div:last-child{font-size:13px!important}}
 </style>
 </head>
 <body>
