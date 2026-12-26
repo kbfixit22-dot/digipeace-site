@@ -38,20 +38,29 @@ footer a{color:#2F56A3}footer a:hover{color:#1F3E7A}
 .cbtn:hover{border-color:#F5B83D}
 .viewport{overflow:hidden;margin:0 -8px;padding:8px}
 .track{display:flex;gap:24px;transition:transform 600ms ease}
-.card{flex:0 0 236px;display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px 14px 18px;border-radius:26px;background:#18213B;border:2px solid #2A3760;color:#FFFFFF;cursor:pointer;font:inherit}
-.card:hover{border-color:#5A6A94}.card[aria-pressed="true"]{background:#1E2A4A;border-color:#F5B83D}
+.slot{flex:0 0 236px;position:relative}
+.card{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px 14px 18px;border-radius:26px;background:#18213B;border:2px solid #2A3760;color:#FFFFFF;cursor:pointer;font:inherit}
+.card:hover{border-color:#5A6A94}.card[aria-expanded="true"]{background:#1E2A4A;border-color:#F5B83D}
 .phone{display:block;width:196px;height:415px;padding:7px;background:#05070D;border:1px solid #3A4870;border-radius:34px;box-shadow:0 16px 26px rgba(0,0,0,.45)}
 .phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:27px}
 .framed{width:200px;height:415px;object-fit:contain;filter:drop-shadow(0 16px 26px rgba(0,0,0,.45))}
 .cap{display:flex;align-items:center;gap:10px;align-self:stretch;padding:0 4px;text-align:left}
 .cap img{width:36px;height:36px;border-radius:9px;object-fit:cover;object-position:top}
 .cap b{display:block;font-size:15.5px;line-height:1.2}.cap span{display:block;font-size:12.5px;color:#A9B6D3}
-.panel{background:#0E1426;border:1px solid #2A3760;border-radius:22px;padding:32px;display:flex;flex-wrap:wrap;gap:28px;align-items:center}
-.panel img{width:120px;height:120px;border-radius:26px;object-fit:cover;object-position:top}
-.pact{flex:0 1 300px;display:flex;flex-direction:column;gap:10px;min-width:240px}
-.pact a,.pact span{padding:14px 22px;border-radius:10px;font-weight:700;text-decoration:none;text-align:center}
-.pact .demo{background:#F5B83D;color:#131A2E}.pact .store{background:#FFFFFF;color:#131A2E}.pact .store:hover{background:#E6ECF8}
-.pact .soon{border:1.5px dashed #5A6A94;color:#C9D3E8;font-weight:600}
+.callout{position:absolute;inset:0;z-index:2;display:none;flex-direction:column;gap:9px;padding:18px 16px 16px;border-radius:26px;background:rgba(11,16,31,.96);border:2px solid #F5B83D;overflow:auto;text-align:left}
+.slot.open .callout{display:flex}
+.callout .top{display:flex;align-items:center;gap:10px;padding-right:30px}
+.callout .top img{width:44px;height:44px;border-radius:11px;object-fit:cover;object-position:top}
+.callout .kind{font-size:11px;font-weight:700;letter-spacing:.1em;color:#F5B83D}
+.callout h3{margin:0;font-family:'Space Grotesk',sans-serif;font-size:21px;line-height:1.15}
+.callout p{margin:0;font-size:14px;line-height:1.5;color:#C9D3E8}
+.callout .acts{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:6px}
+.callout .acts a,.callout .acts span{padding:11px 12px;border-radius:10px;font-weight:700;font-size:14.5px;text-decoration:none;text-align:center}
+.callout .demo{background:#F5B83D;color:#131A2E}.callout .store{background:#FFFFFF;color:#131A2E}.callout .store:hover{background:#E6ECF8}
+.callout .lab{font-size:12px;font-weight:700;letter-spacing:.08em;color:#A9C2F0;text-align:center}
+.callout .soon{border:1.5px dashed #5A6A94;color:#C9D3E8;font-weight:600}
+.callout .x{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;border:1.5px solid #3A4870;background:transparent;color:#FFFFFF;font-size:18px;line-height:1;cursor:pointer}
+.callout .x:hover{border-color:#F5B83D}
 @media (prefers-reduced-motion: reduce){.track{transition:none}}
 @media (max-width:700px){.hero h1{font-size:54px!important}.h2{font-size:34px}}
 </style>
@@ -87,15 +96,6 @@ footer a{color:#2F56A3}footer a:hover{color:#1F3E7A}
 </div>
 </div>
 <div class="viewport" id="cView" role="region" aria-label="DigiPeace apps"><div class="track" id="cTrack"></div></div>
-<div class="panel" id="cPanel" aria-live="polite">
-<img id="pIcon" src="/assets/2fish4life-icon.jpg" alt="">
-<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
-<span id="pKind" style="font-size: 13px; font-weight: 700; letter-spacing: .1em; color: #F5B83D"></span>
-<h3 id="pName" class="gs" style="margin: 0; font-size: 32px"></h3>
-<p id="pDesc" style="margin: 0; font-size: 16.5px; line-height: 1.55; color: #C9D3E8"></p>
-</div>
-<div class="pact" id="pAct"></div>
-</div>
 </div>
 </section>
 
@@ -185,35 +185,51 @@ var APPS=[
 {id:'dogonsky',shot:'/assets/screens/dogonsky.jpg',framed:false,name:'DogonSky',tag:'Astronomy',kind:'OUR APP · FREE',icon:'/assets/dogonsky-icon.jpg',desc:'Point your phone at the sky to see what\u2019s up there, then hear the stories people have told about it, including sky stories from across Africa.',play:'https://play.google.com/store/apps/details?id=com.digipeace.starlit',soon:'App Store: coming soon'}
 ];
 var n=APPS.length,track=document.getElementById('cTrack'),view=document.getElementById('cView');
-var idx=0,paused=false,hover=false,sel='twofish';
+var idx=0,paused=false,hover=false,openSlot=null;
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
 function el(t,a,txt){var e=document.createElement(t);for(var k in a)e.setAttribute(k,a[k]);if(txt)e.textContent=txt;return e;}
 APPS.concat(APPS).forEach(function(a,k){
-var b=el('button',{type:'button','class':'card','data-id':a.id,'aria-label':a.name+': try or install','aria-pressed':'false'});
-if(k>=n){b.setAttribute('tabindex','-1');b.setAttribute('aria-hidden','true');}
+var slot=el('div',{'class':'slot','data-id':a.id});
+var b=el('button',{type:'button','class':'card','aria-label':a.name+': try or install','aria-expanded':'false'});
+var hidden=k>=n;if(hidden){slot.setAttribute('aria-hidden','true');b.setAttribute('tabindex','-1');}
 if(a.framed){b.appendChild(el('img',{src:a.shot,alt:'','class':'framed',loading:k<4?'eager':'lazy'}));}else{var ph=el('span',{'class':'phone'});ph.appendChild(el('img',{src:a.shot,alt:'',loading:k<4?'eager':'lazy'}));b.appendChild(ph);}
 var cap=el('span',{'class':'cap'});cap.appendChild(el('img',{src:a.icon,alt:''}));var tx=el('span',{});tx.appendChild(el('b',{},a.name));tx.appendChild(el('span',{},a.tag));cap.appendChild(tx);b.appendChild(cap);
-b.addEventListener('click',function(){select(a.id);setPaused(true);});
-track.appendChild(b);
+var co=el('div',{'class':'callout',role:'group','aria-label':a.name});
+var x=el('button',{type:'button','class':'x','aria-label':'Close'},'\u00d7');
+var top=el('div',{'class':'top'});top.appendChild(el('img',{src:a.icon,alt:''}));var tt=el('div',{});tt.appendChild(el('div',{'class':'kind'},a.kind));tt.appendChild(el('h3',{},a.name));top.appendChild(tt);
+co.appendChild(x);co.appendChild(top);co.appendChild(el('p',{},a.desc));
+var acts=el('div',{'class':'acts'});
+if(a.demo)acts.appendChild(el('a',{href:a.demo,'class':'demo'},'Try the live demo'));
+if(a.ios||a.play)acts.appendChild(el('div',{'class':'lab'},'INSTALL FREE'));
+if(a.ios)acts.appendChild(el('a',{href:a.ios,'class':'store',target:'_blank',rel:'noopener'},'App Store'));
+if(a.play)acts.appendChild(el('a',{href:a.play,'class':'store',target:'_blank',rel:'noopener'},'Google Play'));
+if(a.soon)acts.appendChild(el('span',{'class':'soon'},a.soon));
+co.appendChild(acts);
+if(hidden)[].forEach.call(co.querySelectorAll('a,button'),function(e){e.setAttribute('tabindex','-1');});
+b.addEventListener('click',function(e){open(slot,e.detail===0);setPaused(true);});
+x.addEventListener('click',function(){close(true);});
+slot.appendChild(b);slot.appendChild(co);
+track.appendChild(slot);
 });
 function step(){var c=track.children[0];return c.getBoundingClientRect().width+24;}
 function place(instant){if(instant)track.style.transition='none';track.style.transform='translateX('+(-idx*step())+'px)';if(instant){void track.offsetWidth;track.style.transition='';}}
 function go(d){
+close(false);
 if(d<0&&idx===0){idx=n;place(true);}
 idx+=d;place(false);
 if(idx>=n){setTimeout(function(){idx-=n;place(true);},reduce.matches?0:650);}
 }
-function select(id){
-sel=id;var a=APPS.filter(function(x){return x.id===id;})[0];
-[].forEach.call(track.children,function(c){c.setAttribute('aria-pressed',c.getAttribute('data-id')===id?'true':'false');});
-var ic=document.getElementById('pIcon');ic.src=a.icon;ic.alt=a.name+' icon';
-document.getElementById('pKind').textContent=a.kind;document.getElementById('pName').textContent=a.name;document.getElementById('pDesc').textContent=a.desc;
-var act=document.getElementById('pAct');act.textContent='';
-if(a.demo)act.appendChild(el('a',{href:a.demo,'class':'demo'},'Try the live demo'));
-if(a.ios)act.appendChild(el('a',{href:a.ios,'class':'store',target:'_blank',rel:'noopener'},'Download on the App Store'));
-if(a.play)act.appendChild(el('a',{href:a.play,'class':'store',target:'_blank',rel:'noopener'},'Get it on Google Play'));
-if(a.soon)act.appendChild(el('span',{'class':'soon'},a.soon));
+function open(slot,kb){
+if(openSlot===slot)return;close(false);openSlot=slot;slot.classList.add('open');
+slot.querySelector('.card').setAttribute('aria-expanded','true');
+if(kb){var f=slot.querySelector('.callout .acts a')||slot.querySelector('.callout .x');f.focus({preventScroll:true});}
 }
+function close(refocus){
+if(!openSlot)return;var s=openSlot;openSlot=null;s.classList.remove('open');
+var c=s.querySelector('.card');c.setAttribute('aria-expanded','false');if(refocus)c.focus({preventScroll:true});
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close(true);});
+document.addEventListener('click',function(e){if(openSlot&&!openSlot.contains(e.target)&&!e.target.closest('.cbtn'))close(false);});
 function setPaused(p){paused=p;document.getElementById('icPause').style.display=p?'none':'';document.getElementById('icPlay').style.display=p?'':'none';document.getElementById('cPlay').setAttribute('aria-label',p?'Play the carousel':'Pause the carousel');}
 document.getElementById('cPrev').addEventListener('click',function(){go(-1);});
 document.getElementById('cNext').addEventListener('click',function(){go(1);});
@@ -224,7 +240,6 @@ window.addEventListener('resize',function(){place(true);});
 if(reduce.matches)setPaused(true);
 reduce.addEventListener('change',function(e){if(e.matches)setPaused(true);});
 setInterval(function(){if(!paused&&!hover&&!document.hidden)go(1);},2800);
-select(sel);
 })();
 </script>
 </div>
