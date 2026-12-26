@@ -27,6 +27,33 @@ footer a{color:#2F56A3}footer a:hover{color:#1F3E7A}
 .btn.gold{background:#F5B83D;color:#131A2E}.btn.gold:hover{background:#FFC857;color:#131A2E}
 .btn.line{border:1.5px solid #FFFFFF;color:#FFFFFF;font-weight:600}.btn.line:hover{background:#FFFFFF;color:#131A2E}
 .nav a{padding:12px 14px;color:#DCE3F2;text-decoration:none;font-weight:500}.nav a:hover{color:#FFFFFF}
+.hub{display:grid;grid-template-columns:1fr 210px 1fr;gap:40px;max-width:1000px;margin:0 auto;width:100%;align-items:center;position:relative}
+.hside{display:flex;flex-direction:column;gap:14px}
+.hc{position:relative;display:flex;gap:14px;align-items:center;min-height:96px;box-sizing:border-box;background:linear-gradient(160deg,#18213B,#0E1426);border:1px solid #243052;border-radius:14px;padding:14px 16px;transition:border-color 200ms,transform 200ms}
+.hc:hover{border-color:#F5B83D;transform:translateY(-2px)}
+.hc b{display:block;font-size:16px;margin-bottom:2px}.hc span:not(.hic){font-size:13px;line-height:1.5;color:#C9D3E8}
+.hl .hc{flex-direction:row-reverse;text-align:right}
+.hic{flex:0 0 36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#F5B83D;background:rgba(245,184,61,.1);border:1.5px solid rgba(245,184,61,.5)}
+.wire{position:absolute;top:50%;width:41px;height:2px;background:linear-gradient(90deg,#3A4870,#F5B83D);overflow:hidden}
+.hl .wire{right:-42px}.hr .wire{left:-42px;transform:scaleX(-1)}
+.wire::after{content:"";position:absolute;top:-2px;left:-8px;width:6px;height:6px;border-radius:50%;background:#F5B83D;box-shadow:0 0 8px #F5B83D;animation:flow 2.4s linear infinite}
+.hc:nth-child(2) .wire::after{animation-delay:.8s}.hc:nth-child(3) .wire::after{animation-delay:1.6s}
+@keyframes flow{to{left:44px}}
+.hmid{display:flex;flex-direction:column;align-items:center;gap:12px;position:relative}
+.hmid::before{content:"";position:absolute;top:8%;left:50%;width:280px;height:280px;margin-left:-140px;border-radius:50%;background:radial-gradient(circle,rgba(245,184,61,.22),rgba(245,184,61,0) 68%);z-index:0}
+.hphone{zoom:.76;position:relative;z-index:1;width:250px;height:520px;border-radius:44px;background:#05070D;border:2px solid #3A4870;padding:11px;box-shadow:0 30px 60px rgba(0,0,0,.55)}
+.hscr{height:100%;border-radius:34px;background:#F6F3EC;color:#131A2E;overflow:hidden;display:flex;flex-direction:column;gap:12px;padding:12px 14px}
+.hs-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:600}.hs-isl{width:70px;height:20px;border-radius:12px;background:#05070D}
+.hs-head{display:flex;gap:10px;align-items:center}.hs-logo{width:40px;height:40px;border-radius:12px;background:#131A2E;color:#F5B83D;display:grid;place-items:center}
+.hs-head b{display:block;font-family:'Space Grotesk',sans-serif;font-size:16px}.hs-head small{font-size:11px;color:#5A6478}
+.hs-offer{background:#131A2E;color:#fff;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:2px}
+.hs-offer small{font-size:10px;letter-spacing:.12em;color:#F5B83D;font-weight:700}.hs-offer b{font-family:'Space Grotesk',sans-serif;font-size:30px;line-height:1.1}.hs-offer span{font-size:11.5px;color:#C9D3E8}
+.hs-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.hs-tiles span{background:#F5B83D;border-radius:12px;padding:12px 0;text-align:center;font-size:11.5px;font-weight:700}
+.hs-row{display:flex;gap:10px;align-items:center;background:#fff;border-radius:12px;padding:10px}.hs-row i{width:34px;height:34px;border-radius:9px;background:#E4E0D6}.hs-row div{flex:1;display:flex;flex-direction:column;gap:6px}.hs-row b{height:8px;width:70%;border-radius:4px;background:#C9C4B8}.hs-row em{height:6px;width:45%;border-radius:3px;background:#E0DBD0}
+.hs-nav{margin-top:auto;display:flex;justify-content:space-around;padding:8px 0 2px;border-top:1px solid #E4E0D6}.hs-nav i{width:20px;height:20px;border-radius:6px;background:#D8D3C7}.hs-nav i.on{background:#F5B83D}
+.hlabel{position:relative;z-index:1;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#F5B83D}
+@media (max-width:1000px){.hub{grid-template-columns:1fr;gap:28px}.hmid{order:-1}.hphone{zoom:.68}.hl .hc{flex-direction:row;text-align:left}.wire{display:none}}
+@media (prefers-reduced-motion: reduce){.wire::after{animation:none;display:none}}
 .grid6{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1px;background:#243052;border:1px solid #243052;border-radius:16px;overflow:hidden}
 .grid6>div{background:#131A2E;padding:30px;display:flex;flex-direction:column;gap:8px}
 .grid6 b{font-size:20px}.grid6 span{font-size:15.5px;line-height:1.55;color:#C9D3E8}
@@ -111,15 +138,20 @@ footer a{color:#2F56A3}footer a:hover{color:#1F3E7A}
 
 
 <section style="background: #131A2E; border-top: 1px solid #243052; border-bottom: 1px solid #243052">
-<div class="wrap" style="padding-top: 88px; padding-bottom: 88px; display: flex; flex-direction: column; gap: 40px">
+<div class="wrap" style="padding-top: 64px; padding-bottom: 64px; display: flex; flex-direction: column; gap: 32px">
 <h2 class="h2" style="max-width: 760px">Everything it takes to launch, under one roof</h2>
-<div class="grid6">
-<div><b>Design</b><span>Tap-through mockups before a line of code.</span></div>
-<div><b>iPhone and Android</b><span>One build for both stores, tested on real phones.</span></div>
-<div><b>Store publishing</b><span>Listings, screenshots, privacy forms and review.</span></div>
-<div><b>Ads and subscriptions</b><span>Set up so your app can earn from day one.</span></div>
-<div><b>Live data</b><span>Maps, weather, tides, bookings and offers.</span></div>
-<div><b>Monthly care</b><span>Updates for new phones and new store rules.</span></div>
+<div class="hub">
+<div class="hside hl"><div class="hc"><span class="hic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg></span><div><b>Design</b><span>Tap-through mockups before a line of code.</span></div><i class="wire" aria-hidden="true"></i></div><div class="hc"><span class="hic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="2"/><rect x="13" y="2" width="8" height="16" rx="2"/></svg></span><div><b>iPhone and Android</b><span>One build for both stores, tested on real phones.</span></div><i class="wire" aria-hidden="true"></i></div><div class="hc"><span class="hic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><div><b>Store publishing</b><span>Listings, screenshots, privacy forms and review.</span></div><i class="wire" aria-hidden="true"></i></div></div>
+<div class="hmid"><div class="hphone" aria-hidden="true"><div class="hscr">
+<div class="hs-top"><span>9:41</span><span class="hs-isl"></span><span>●●●</span></div>
+<div class="hs-head"><span class="hs-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l8-6 8 6v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M9 20v-6h6v6"/></svg></span><div><b>Your business</b><small>Your app, your name</small></div></div>
+<div class="hs-offer"><small>TODAY ONLY</small><b>20% off</b><span>Tap to use your offer</span></div>
+<div class="hs-tiles"><span>Book</span><span>Rewards</span><span>Order</span></div>
+<div class="hs-row"><i></i><div><b></b><em></em></div></div>
+<div class="hs-row"><i></i><div><b></b><em></em></div></div>
+<div class="hs-nav"><i class="on"></i><i></i><i></i><i></i></div>
+</div></div><div class="hlabel">Your app</div></div>
+<div class="hside hr"><div class="hc"><span class="hic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.2c-.6-.8-1.7-1.2-3-1.2-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.3 0-2.4-.4-3-1.2M12 6.5V8M12 16v1.5"/></svg></span><div><b>Ads and subscriptions</b><span>Set up so your app can earn from day one.</span></div><i class="wire" aria-hidden="true"></i></div><div class="hc"><span class="hic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 4 8-8"/><path d="M15 8h5v5"/></svg></span><div><b>Live data</b><span>Maps, weather, tides, bookings and offers.</span></div><i class="wire" aria-hidden="true"></i></div><div class="hc"><span class="hic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg></span><div><b>Monthly care</b><span>Updates for new phones and new store rules.</span></div><i class="wire" aria-hidden="true"></i></div></div>
 </div>
 </div>
 </section>
