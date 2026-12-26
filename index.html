@@ -3,233 +3,142 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DigiPeace — Home</title>
-<meta name="description" content="DigiPeace LLC builds free, family-friendly apps (ElfAnt, Game Night, Jo Breezy Space Escape, 2Fish4Life) and offers LinkedIn, resume, interview and college readiness reviews.">
+<title>DigiPeace — iPhone and Android app development</title>
+<meta name="description" content="DigiPeace is an app development studio in Randolph, MA. We design, build and publish iPhone and Android apps for small businesses, and make our own free apps: 2Fish4Life, DogonSky, ElfAnt, Game Night and Jo Breezy Space Escape.">
 <link rel="canonical" href="https://www.digipeace.com/">
-<meta property="og:title" content="DigiPeace — Home">
-<meta property="og:description" content="DigiPeace LLC builds free, family-friendly apps (ElfAnt, Game Night, Jo Breezy Space Escape, 2Fish4Life) and offers LinkedIn, resume, interview and college readiness reviews.">
+<meta property="og:title" content="DigiPeace — From idea to App Store">
+<meta property="og:description" content="iPhone and Android app development in Randolph, MA: design, build, store publishing and the updates after launch.">
 <meta property="og:url" content="https://www.digipeace.com/">
 <meta property="og:image" content="https://www.digipeace.com/assets/digipeace-logo.png">
 <link rel="icon" type="image/png" href="/assets/digipeace-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F4F5F7}
-a{color:#2F56A3}a:hover{color:#1F3E7A}
+body{margin:0;background:#0E1426}
+*{box-sizing:border-box}
+a{color:#F5B83D}a:hover{color:#FFD27A}
+footer a{color:#2F56A3}footer a:hover{color:#1F3E7A}
+:focus-visible{outline:3px solid #F5B83D;outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
+.gs{font-family:'Space Grotesk',sans-serif}
+.kick{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#A9C2F0}
+.h2{margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:44px;line-height:1.1}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:17px 28px;border-radius:6px;font-weight:700;font-size:17px;text-decoration:none}
+.btn.gold{background:#F5B83D;color:#131A2E}.btn.gold:hover{background:#FFC857;color:#131A2E}
+.btn.line{border:1.5px solid #FFFFFF;color:#FFFFFF;font-weight:600}.btn.line:hover{background:#FFFFFF;color:#131A2E}
+.nav a{padding:12px 14px;color:#DCE3F2;text-decoration:none;font-weight:500}.nav a:hover{color:#FFFFFF}
+.grid6{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1px;background:#243052;border:1px solid #243052;border-radius:16px;overflow:hidden}
+.grid6>div{background:#131A2E;padding:30px;display:flex;flex-direction:column;gap:8px}
+.grid6 b{font-size:20px}.grid6 span{font-size:15.5px;line-height:1.55;color:#C9D3E8}
+.path{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;border-top:3px solid #3862B3}
+.path>div{padding-top:24px;display:flex;flex-direction:column;gap:8px}
+.path em{font-style:normal;font-family:'Space Grotesk',sans-serif;font-weight:700;color:#F5B83D}
+.path b{font-size:20px}.path span{font-size:15px;line-height:1.5;color:#C9D3E8}
+.cbtn{width:52px;height:52px;border-radius:50%;border:1.5px solid #3A4870;background:transparent;color:#FFFFFF;cursor:pointer;display:grid;place-items:center}
+.cbtn:hover{border-color:#F5B83D}
+.viewport{overflow:hidden;margin:0 -8px;padding:8px}
+.track{display:flex;gap:24px;transition:transform 600ms ease}
+.card{flex:0 0 200px;display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:20px;background:#18213B;border:2px solid #2A3760;color:#FFFFFF;text-align:left;cursor:pointer;font:inherit}
+.card:hover{border-color:#5A6A94}.card[aria-pressed="true"]{background:#1E2A4A;border-color:#F5B83D}
+.card img{width:100%;aspect-ratio:1;border-radius:22%;object-fit:cover;object-position:top}
+.card b{font-size:17px;line-height:1.25}.card span{font-size:13.5px;color:#A9B6D3}
+.panel{background:#0E1426;border:1px solid #2A3760;border-radius:22px;padding:32px;display:flex;flex-wrap:wrap;gap:28px;align-items:center}
+.panel img{width:120px;height:120px;border-radius:26px;object-fit:cover;object-position:top}
+.pact{flex:0 1 300px;display:flex;flex-direction:column;gap:10px;min-width:240px}
+.pact a,.pact span{padding:14px 22px;border-radius:10px;font-weight:700;text-decoration:none;text-align:center}
+.pact .demo{background:#F5B83D;color:#131A2E}.pact .store{background:#FFFFFF;color:#131A2E}.pact .store:hover{background:#E6ECF8}
+.pact .soon{border:1.5px dashed #5A6A94;color:#C9D3E8;font-weight:600}
+@media (prefers-reduced-motion: reduce){.track{transition:none}}
+@media (max-width:700px){.hero h1{font-size:54px!important}.h2{font-size:34px}.phones img:first-child,.phones img:last-child{display:none}.phones img{width:70%!important}}
 </style>
 </head>
 <body>
-<div style="font-family: 'IBM Plex Sans', system-ui, sans-serif; color: #2B2E35; background: #F4F5F7; min-height: 100vh">
+<div style="font-family: 'IBM Plex Sans', system-ui, sans-serif; color: #FFFFFF; background: #0E1426">
 
-<header style="background: #FFFFFF; border-bottom: 1px solid #DDE1E8">
-<div style="max-width: 1200px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
-<a href="/" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #2B2E35">
-<img src="/assets/digipeace-mark.png" alt="" style="width: 46px; height: 41px">
-<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px; letter-spacing: 0.1em">DIGIPEACE</span>
-</a>
-<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px">
-<a href="/apps.html" style="padding: 12px 14px; text-decoration: none; color: #2B2E35; font-weight: 500">Apps</a>
-<a href="/business-apps.html" style="padding: 12px 14px; text-decoration: none; color: #2B2E35; font-weight: 500">Business Apps</a>
-<a href="/services.html" style="padding: 12px 14px; text-decoration: none; color: #2B2E35; font-weight: 500">Services</a>
-<a href="/about.html" style="padding: 12px 14px; text-decoration: none; color: #2B2E35; font-weight: 500">About</a>
-<a href="/contact.html" style="padding: 12px 18px; margin-left: 8px; text-decoration: none; color: #FFFFFF; background: #3862B3; border-radius: 6px; font-weight: 600">Contact</a>
+<header style="border-bottom: 1px solid #243052">
+<div class="wrap" style="padding-top: 12px; padding-bottom: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<a href="/" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF"><img src="/assets/digipeace-mark.png" alt="" style="width: 46px; height: 41px"><span class="gs" style="font-weight: 600; font-size: 20px; letter-spacing: .1em">DIGIPEACE</span></a>
+<nav class="nav" aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px">
+<a href="/apps.html">Apps</a><a href="/business-apps.html">Business Apps</a><a href="/services.html">Services</a><a href="/about.html">About</a>
+<a href="/contact.html" style="margin-left: 8px; padding: 12px 18px; background: #F5B83D; color: #131A2E; border-radius: 6px; font-weight: 700">Get a quote</a>
 </nav>
 </div>
 </header>
 
-<section style="background: #FFFFFF">
-<div style="max-width: 1200px; margin: 0 auto; padding: 88px 24px 96px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
-<div style="flex: 1 1 500px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
-<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: #2F56A3">DigiPeace LLC · Apps &amp; services</div>
-<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 60px; line-height: 1.04; letter-spacing: -0.02em">Technology that brings a little peace to everyday life.</h1>
-<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #4A4F59; max-width: 580px">We make free, family-friendly apps for staying on top of your day, keeping score at game night and solving puzzles together. We also help job seekers and students get found.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px">
-<a href="/apps.html" style="padding: 16px 26px; background: #3862B3; color: #FFFFFF; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 17px">Explore our apps</a>
-<a href="/services.html" style="padding: 16px 26px; background: #FFFFFF; color: #2B2E35; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 17px; border: 1.5px solid #2B2E35">Services</a>
-<a href="/demo/" style="padding: 16px 26px; background: #F5B83D; color: #131A2E; text-decoration: none; border-radius: 6px; font-weight: 700; font-size: 17px">Try a live app demo</a>
-</div>
+<main>
+<section class="wrap hero" style="padding-top: 100px; padding-bottom: 40px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px">
+<div class="kick">iPhone and Android app development · Randolph, MA</div>
+<h1 class="gs" style="margin: 0; font-weight: 700; font-size: 88px; line-height: .98; letter-spacing: -0.03em; max-width: 960px">From idea to <span style="color: #F5B83D">App Store.</span></h1>
+<p style="margin: 0; font-size: 21px; line-height: 1.55; color: #C9D3E8; max-width: 700px">We take your app all the way: design, build, store listings, ads or subscriptions, and the updates after launch. You get one team and one phone number.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding-top: 8px"><a class="btn gold" href="/contact.html">Get a quote</a><a class="btn line" href="#apps">Try our apps and demos</a></div>
+</section>
+<div class="wrap phones" style="max-width: 1100px; padding-top: 32px; padding-bottom: 96px; display: flex; justify-content: center; align-items: flex-end; gap: 32px">
+<img src="/assets/business-apps/phone-services.png" alt="A sample barbershop booking app" width="381" height="781" style="width: 24%; max-width: 230px; height: auto; margin-bottom: 40px; filter: drop-shadow(0 24px 40px rgba(0,0,0,.5))">
+<img src="/assets/business-apps/phone-retail.png" alt="The Sankofa Shield app home screen" width="376" height="780" style="width: 28%; max-width: 270px; height: auto; filter: drop-shadow(0 24px 40px rgba(0,0,0,.5))">
+<img src="/assets/business-apps/phone-pizza.png" alt="A sample pizza shop rewards app" width="370" height="760" style="width: 24%; max-width: 230px; height: auto; margin-bottom: 40px; filter: drop-shadow(0 24px 40px rgba(0,0,0,.5))">
 </div>
 
-<div style="flex: 1 1 400px; min-width: 0; position: relative; padding: 28px">
-<div aria-hidden="true" style="position: absolute; top: 0; left: 8px; width: 22px; height: 22px; background: #3862B3"></div>
-<div aria-hidden="true" style="position: absolute; top: 36px; left: -12px; width: 12px; height: 12px; background: #7FA3E3"></div>
-<div aria-hidden="true" style="position: absolute; bottom: 4px; right: 18px; width: 16px; height: 16px; background: #3862B3"></div>
-<div aria-hidden="true" style="position: absolute; bottom: 34px; right: -4px; width: 10px; height: 10px; background: #7FA3E3"></div>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; max-width: 420px; margin: 0 auto">
-<a href="/apps.html#elfant" style="display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: #2B2E35">
-<img src="/assets/elfant-icon.jpg" alt="ElfAnt app icon" style="width: 100%; aspect-ratio: 1; border-radius: 22%; box-shadow: 0 14px 30px rgba(30, 40, 60, 0.16)">
-<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16px">ElfAnt</span>
-</a>
-<a href="/apps.html#gamenight" style="display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: #2B2E35; margin-top: 36px">
-<img src="/assets/game-night-icon.jpg" alt="Game Night app icon" style="width: 100%; aspect-ratio: 1; border-radius: 22%; box-shadow: 0 14px 30px rgba(30, 40, 60, 0.16)">
-<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16px">Game Night</span>
-</a>
-<a href="/apps.html#jobreezy" style="display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: #2B2E35">
-<img src="/assets/jo-breezy-icon.jpg" alt="Jo Breezy Space Escape app icon" style="width: 100%; aspect-ratio: 1; border-radius: 22%; box-shadow: 0 14px 30px rgba(30, 40, 60, 0.16)">
-<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16px">Jo Breezy Space Escape</span>
-</a>
-<a href="/jobs.html" style="display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: #2B2E35; margin-top: 36px">
-<span style="width: 100%; aspect-ratio: 1; border-radius: 22%; background: #FFFFFF; border: 1.5px dashed #9AA3B2; display: flex; align-items: center; justify-content: center; box-sizing: border-box">
-<img src="/assets/digipeace-mark.png" alt="" style="width: 56%; height: auto">
-</span>
-<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16px">DigiPeace Jobs · coming soon</span>
-</a>
-</div>
+<section style="background: #131A2E; border-top: 1px solid #243052; border-bottom: 1px solid #243052">
+<div class="wrap" style="padding-top: 88px; padding-bottom: 88px; display: flex; flex-direction: column; gap: 40px">
+<h2 class="h2" style="max-width: 760px">Everything it takes to launch, under one roof</h2>
+<div class="grid6">
+<div><b>Design</b><span>Tap-through mockups before a line of code.</span></div>
+<div><b>iPhone and Android</b><span>One build for both stores, tested on real phones.</span></div>
+<div><b>Store publishing</b><span>Listings, screenshots, privacy forms and review.</span></div>
+<div><b>Ads and subscriptions</b><span>Set up so your app can earn from day one.</span></div>
+<div><b>Live data</b><span>Maps, weather, tides, bookings and offers.</span></div>
+<div><b>Monthly care</b><span>Updates for new phones and new store rules.</span></div>
 </div>
 </div>
 </section>
 
-<section style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px">
-<div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
-<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: #2F56A3">Our apps</div>
-<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px; line-height: 1.1">Free on the App Store and Google Play.</h2>
+<section class="wrap" style="padding-top: 88px; padding-bottom: 88px; display: flex; flex-direction: column; gap: 40px">
+<h2 class="h2">The path to launch</h2>
+<div class="path">
+<div><em>Week 0</em><b>Idea call</b><span>What it does, who it's for, what it costs.</span></div>
+<div><em>Week 1</em><b>Mockups</b><span>Pick the look you like and tap through it.</span></div>
+<div><em>Weeks 2–3</em><b>Build and test</b><span>Test builds land on your phone as we go.</span></div>
+<div><em>Launch</em><b>In the stores</b><span>Published in your name. We keep it running.</span></div>
 </div>
-<a href="/apps.html" style="padding: 12px 0; font-weight: 600; font-size: 17px">See all apps →</a>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px">
-
-<article style="background: #FFFFFF; border: 1px solid #DDE1E8; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
-<div style="display: flex; align-items: center; gap: 16px">
-<img src="/assets/elfant-icon.jpg" alt="" style="width: 72px; height: 72px; border-radius: 16px">
-<div style="display: flex; flex-direction: column; gap: 4px">
-<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">ElfAnt</h3>
-<span style="font-size: 14px; color: #5A606B">Productivity · Never Forget</span>
-</div>
-</div>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4A4F59">Tasks, habits, goals and a Pomodoro timer in one app, with reminders before things are due and XP and streaks to keep you going.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto">
-<a href="https://apps.apple.com/us/app/digipeace-elfant/id6774312823" style="padding: 11px 16px; background: #2B2E35; color: #FFFFFF; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 14px">App Store</a>
-<a href="https://play.google.com/store/apps/details?id=com.digipeace.never_forget" style="padding: 11px 16px; background: #2B2E35; color: #FFFFFF; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 14px">Google Play</a>
-</div>
-</article>
-
-<article style="background: #FFFFFF; border: 1px solid #DDE1E8; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
-<div style="display: flex; align-items: center; gap: 16px">
-<img src="/assets/game-night-icon.jpg" alt="" style="width: 72px; height: 72px; border-radius: 16px">
-<div style="display: flex; flex-direction: column; gap: 4px">
-<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Game Night</h3>
-<span style="font-size: 14px; color: #5A606B">Family · Scorekeeper</span>
-</div>
-</div>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4A4F59">Keeps score for Spades, Hearts, Euchre, Cribbage, Yahtzee and more, can count your cards with the camera, and tracks head-to-head records.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto">
-<a href="https://apps.apple.com/us/app/game-night-digipeace/id6800828452" style="padding: 11px 16px; background: #2B2E35; color: #FFFFFF; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 14px">App Store</a>
-<a href="https://play.google.com/store/apps/details?id=com.mindless.gamenight" style="padding: 11px 16px; background: #2B2E35; color: #FFFFFF; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 14px">Google Play</a>
-</div>
-</article>
-
-<article style="background: #FFFFFF; border: 1px solid #DDE1E8; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
-<div style="display: flex; align-items: center; gap: 16px">
-<img src="/assets/jo-breezy-icon.jpg" alt="" style="width: 72px; height: 72px; border-radius: 16px">
-<div style="display: flex; flex-direction: column; gap: 4px">
-<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Jo Breezy Space Escape</h3>
-<span style="font-size: 14px; color: #5A606B">Puzzle · All ages</span>
-</div>
-</div>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4A4F59">Build spaceships piece by piece across a campaign, Space Wars missions and a daily challenge — or race a friend in multiplayer.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto">
-<a href="https://apps.apple.com/us/app/jo-breezy-space-escape/id6771481563" style="padding: 11px 16px; background: #2B2E35; color: #FFFFFF; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 14px">App Store</a>
-</div>
-</article>
-
-<article style="background: #FFFFFF; border: 1px solid #DDE1E8; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
-<div style="display: flex; align-items: center; gap: 16px">
-<img src="/assets/2fish4life-icon.jpg" alt="" style="width: 72px; height: 72px; border-radius: 16px">
-<div style="display: flex; flex-direction: column; gap: 4px">
-<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">2Fish4Life</h3>
-<span style="font-size: 14px; color: #5A606B">Fishing · Tides &amp; Bite Times · New</span>
-</div>
-</div>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4A4F59">Bite times, NOAA tides, the 10-day marine forecast, live buoys, depth charts and fish in season, with every day marked Go, Think twice or Stay in.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto">
-<a href="https://apps.apple.com/us/app/2fish4life-tides-bite-times/id6843332490" style="padding: 11px 16px; background: #2B2E35; color: #FFFFFF; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 14px">App Store</a>
-<a href="https://play.google.com/store/apps/details?id=com.digipeace.twofishforlife" style="padding: 11px 16px; background: #2B2E35; color: #FFFFFF; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 14px">Google Play</a>
-</div>
-</article>
-
-</div>
+<p style="margin: 0; font-size: 14px; color: #8E9AB8">Timeline shown is for a business app; custom apps are quoted.</p>
 </section>
 
-<section style="background: #2B2E35; color: #FFFFFF">
-<div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px">
-<div style="display: flex; flex-direction: column; gap: 10px">
-<span aria-hidden="true" style="width: 14px; height: 14px; background: #7FA3E3"></span>
-<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px">Free to download</span>
-<span style="font-size: 16px; line-height: 1.55; color: #D5D9E0">Every DigiPeace app is free, supported by ads.</span>
+<section id="apps" style="background: #131A2E; border-top: 1px solid #243052">
+<div class="wrap" style="padding-top: 80px; padding-bottom: 80px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 10px"><div class="kick">Our apps and demos</div><h2 class="h2" style="font-size: 40px">Tap an app to try it or install it</h2></div>
+<div style="display: flex; gap: 10px">
+<button type="button" class="cbtn" id="cPrev" aria-label="Previous app"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+<button type="button" class="cbtn" id="cPlay" aria-label="Pause the carousel"><svg id="icPause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg id="icPlay" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none"><path d="M7 5l12 7-12 7z"/></svg></button>
+<button type="button" class="cbtn" id="cNext" aria-label="Next app"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
 </div>
-<div style="display: flex; flex-direction: column; gap: 10px">
-<span aria-hidden="true" style="width: 14px; height: 14px; background: #7FA3E3"></span>
-<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px">Rated 4+</span>
-<span style="font-size: 16px; line-height: 1.55; color: #D5D9E0">Made for the whole family, from kids to grandparents.</span>
 </div>
-<div style="display: flex; flex-direction: column; gap: 10px">
-<span aria-hidden="true" style="width: 14px; height: 14px; background: #7FA3E3"></span>
-<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px">No account needed</span>
-<span style="font-size: 16px; line-height: 1.55; color: #D5D9E0">Your tasks, scores and progress stay on your device.</span>
+<div class="viewport" id="cView" role="region" aria-label="DigiPeace apps"><div class="track" id="cTrack"></div></div>
+<div class="panel" id="cPanel" aria-live="polite">
+<img id="pIcon" src="/assets/2fish4life-icon.jpg" alt="">
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<span id="pKind" style="font-size: 13px; font-weight: 700; letter-spacing: .1em; color: #F5B83D"></span>
+<h3 id="pName" class="gs" style="margin: 0; font-size: 32px"></h3>
+<p id="pDesc" style="margin: 0; font-size: 16.5px; line-height: 1.55; color: #C9D3E8"></p>
 </div>
-<div style="display: flex; flex-direction: column; gap: 10px">
-<span aria-hidden="true" style="width: 14px; height: 14px; background: #7FA3E3"></span>
-<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px">Privacy first</span>
-<span style="font-size: 16px; line-height: 1.55; color: #D5D9E0">ElfAnt and Jo Breezy collect no data, per their App Store privacy labels.</span>
+<div class="pact" id="pAct"></div>
 </div>
 </div>
 </section>
 
-<section style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
-<blockquote style="flex: 1 1 460px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 18px">
-<div aria-hidden="true" style="display: flex; gap: 4px"><span style="width: 14px; height: 14px; background: #3862B3"></span><span style="width: 14px; height: 14px; background: #3862B3"></span><span style="width: 14px; height: 14px; background: #3862B3"></span><span style="width: 14px; height: 14px; background: #3862B3"></span><span style="width: 14px; height: 14px; background: #3862B3"></span></div>
-<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 34px; line-height: 1.2">“We won&#39;t do family or friend game nights without this.”</p>
-<footer style="font-size: 16px; color: #5A606B">App Store review · Game Night</footer>
-</blockquote>
+<section class="wrap" style="padding-top: 88px; padding-bottom: 88px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px">
+<h2 class="h2" style="font-size: 52px; line-height: 1.05">Your app could be next.</h2>
+<p style="margin: 0; font-size: 19px; color: #C9D3E8"><a href="tel:+16178558220" style="color: #FFFFFF; text-decoration: none">(617) 855-8220</a> · <a href="mailto:info@digipeace.com">info@digipeace.com</a> · Randolph, MA</p>
+<a class="btn gold" href="/contact.html">Get a quote</a>
+<p style="margin: 12px 0 0; font-size: 15px; color: #8E9AB8">Looking for career help? See our <a href="/services.html">LinkedIn, resume and interview services</a>.</p>
 </section>
-
-<section style="background: #FFFFFF; border-top: 1px solid #DDE1E8; border-bottom: 1px solid #DDE1E8">
-<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px">
-<div style="display: flex; flex-direction: column; gap: 14px; max-width: 720px">
-<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: #2F56A3">Services</div>
-<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px; line-height: 1.1">Get found by recruiters — and by the AI they ask.</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A4F59">Our AEO (Answer Engine Optimization) reviews read your LinkedIn, resume and plans the way search tools do, then rank exactly what to change.</p>
-</div>
-<a href="/services.html" style="padding: 12px 0; font-weight: 600; font-size: 17px">Compare services →</a>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px">
-<a href="/services.html#linkedin" style="text-decoration: none; color: #2B2E35; background: #F4F5F7; border-radius: 10px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
-<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700">LinkedIn AEO Analysis</span>
-<span style="font-size: 15px; line-height: 1.55; color: #4A4F59">8-page report on your live profile, plus an Open Roles one-pager.</span>
-</a>
-<a href="/services.html#resume" style="text-decoration: none; color: #2B2E35; background: #F4F5F7; border-radius: 10px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
-<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700">Resume AEO Analysis</span>
-<span style="font-size: 15px; line-height: 1.55; color: #4A4F59">Scored 7-page review, including resume ↔ LinkedIn alignment.</span>
-</a>
-<a href="/services.html#interview" style="text-decoration: none; color: #2B2E35; background: #F4F5F7; border-radius: 10px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
-<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700">Interview Prep Sheet</span>
-<span style="font-size: 15px; line-height: 1.55; color: #4A4F59">6 pages of pillars, answer frames and a STAR story worksheet.</span>
-</a>
-<a href="/services.html#college" style="text-decoration: none; color: #2B2E35; background: #F4F5F7; border-radius: 10px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
-<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700">College &amp; Aid Plan</span>
-<span style="font-size: 15px; line-height: 1.55; color: #4A4F59">Admissions and aid review with next steps for every school.</span>
-</a>
-</div>
-</div>
-</section>
-
-<section style="max-width: 1200px; margin: 0 auto; padding: 96px 24px">
-<div style="background: #3862B3; color: #FFFFFF; border-radius: 14px; padding: 56px 48px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px">
-<div style="display: flex; flex-direction: column; gap: 10px; max-width: 640px">
-<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 36px; line-height: 1.15">Questions, feedback or a review to book?</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #E6ECF8">App support and career services all start in the same place.</p>
-</div>
-<a href="/contact.html" style="padding: 16px 28px; background: #FFFFFF; color: #2B2E35; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 17px">Get in touch</a>
-</div>
-</section>
+</main>
 
 <footer style="background: #FFFFFF; border-top: 1px solid #DDE1E8">
 <div style="max-width: 1200px; margin: 0 auto; padding: 48px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px">
 <div style="display: flex; flex-direction: column; gap: 12px; max-width: 320px">
 <img src="/assets/digipeace-logo.png" alt="DigiPeace" style="width: 110px; height: 108px">
-<span style="font-size: 15px; line-height: 1.55; color: #5A606B">Free, family-friendly apps and career readiness services.</span>
+<span style="font-size: 15px; line-height: 1.55; color: #5A606B">iPhone and Android apps for small businesses and everyday life, plus career readiness services.</span>
 </div>
 <nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 48px">
 <div style="display: flex; flex-direction: column; gap: 10px">
@@ -238,6 +147,7 @@ a{color:#2F56A3}a:hover{color:#1F3E7A}
 <a href="/apps.html#gamenight" style="font-size: 15px">Game Night</a>
 <a href="/apps.html#jobreezy" style="font-size: 15px">Jo Breezy Space Escape</a>
 <a href="/apps.html#twofish" style="font-size: 15px">2Fish4Life</a>
+<a href="/apps.html#dogonsky" style="font-size: 15px">DogonSky</a>
 <a href="/jobs.html" style="font-size: 15px">DigiPeace Jobs</a>
 <a href="/business-apps.html" style="font-size: 15px">Apps for your business</a>
 </div>
@@ -260,6 +170,61 @@ a{color:#2F56A3}a:hover{color:#1F3E7A}
 <div style="max-width: 1200px; margin: 0 auto; padding: 20px 24px 32px; border-top: 1px solid #E6E9EE; font-size: 14px; color: #5A606B">© 2026 DigiPeace LLC · Randolph, MA</div>
 </footer>
 
+
+<script>
+(function(){
+var APPS=[
+{id:'twofish',name:'2Fish4Life',tag:'Fishing · Tides',kind:'OUR APP · FREE',icon:'/assets/2fish4life-icon.jpg',desc:'Bite times, NOAA tides, the 10-day marine forecast, live buoys and fish in season, with every day marked Go, Think twice or Stay in.',ios:'https://apps.apple.com/us/app/2fish4life-tides-bite-times/id6843332490',play:'https://play.google.com/store/apps/details?id=com.digipeace.twofishforlife'},
+{id:'sankofa',name:'Sankofa Shield',tag:'Client app · Retail',kind:'BUSINESS APP · REAL CLIENT',icon:'/assets/business-apps/phone-retail.png',desc:'A branded app for a family-owned natural products brand: offers for app users, a daily discount spin, product votes and one tap to their store.',demo:'/demo/',play:'https://play.google.com/store/apps/details?id=com.digipeace.sankofashield',soon:'App Store: in review'},
+{id:'elfant',name:'ElfAnt',tag:'Productivity',kind:'OUR APP · FREE',icon:'/assets/elfant-icon.jpg',desc:'Tasks, habits, goals and a Pomodoro timer in one app, with reminders before things are due and XP and streaks to keep you going.',ios:'https://apps.apple.com/us/app/digipeace-elfant/id6774312823',play:'https://play.google.com/store/apps/details?id=com.digipeace.never_forget'},
+{id:'pizza',name:'Pizza shop rewards',tag:'Sample · Food',kind:'BUSINESS APP · SAMPLE',icon:'/assets/business-apps/phone-pizza.png',desc:'A sample rewards app for pizza, sub and takeout shops: every order earns a slice, deals for slow nights and one-tap reorder.',demo:'/demo/pizza/'},
+{id:'gamenight',name:'Game Night',tag:'Family · Scorekeeper',kind:'OUR APP · FREE',icon:'/assets/game-night-icon.jpg',desc:'Keeps score for Spades, Hearts, Euchre, Cribbage, Yahtzee and more, can count your cards with the camera, and tracks head-to-head records.',ios:'https://apps.apple.com/us/app/game-night-digipeace/id6800828452',play:'https://play.google.com/store/apps/details?id=com.mindless.gamenight'},
+{id:'booking',name:'Booking + rewards',tag:'Sample · Services',kind:'BUSINESS APP · SAMPLE',icon:'/assets/business-apps/phone-services.png',desc:'A sample app for barbers, salons, cleaners and detailers: customers book in seconds, earn reward stamps and get offers for quiet afternoons.',demo:'/demo/services/'},
+{id:'jobreezy',name:'Jo Breezy Space Escape',tag:'Puzzle · All ages',kind:'OUR APP · FREE',icon:'/assets/jo-breezy-icon.jpg',desc:'Build spaceships piece by piece across a campaign, Space Wars missions and a daily challenge, or race a friend in multiplayer.',ios:'https://apps.apple.com/us/app/jo-breezy-space-escape/id6771481563'},
+{id:'dogonsky',name:'DogonSky',tag:'Astronomy',kind:'OUR APP · FREE',icon:'/assets/dogonsky-icon.jpg',desc:'Point your phone at the sky to see what\u2019s up there, then hear the stories people have told about it, including sky stories from across Africa.',play:'https://play.google.com/store/apps/details?id=com.digipeace.starlit',soon:'App Store: coming soon'}
+];
+var n=APPS.length,track=document.getElementById('cTrack'),view=document.getElementById('cView');
+var idx=0,paused=false,hover=false,sel='twofish';
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+function el(t,a,txt){var e=document.createElement(t);for(var k in a)e.setAttribute(k,a[k]);if(txt)e.textContent=txt;return e;}
+APPS.concat(APPS).forEach(function(a,k){
+var b=el('button',{type:'button','class':'card','data-id':a.id,'aria-label':a.name+': try or install','aria-pressed':'false'});
+if(k>=n){b.setAttribute('tabindex','-1');b.setAttribute('aria-hidden','true');}
+b.appendChild(el('img',{src:a.icon,alt:'',loading:'lazy'}));b.appendChild(el('b',{},a.name));b.appendChild(el('span',{},a.tag));
+b.addEventListener('click',function(){select(a.id);setPaused(true);});
+track.appendChild(b);
+});
+function step(){var c=track.children[0];return c.getBoundingClientRect().width+24;}
+function place(instant){if(instant)track.style.transition='none';track.style.transform='translateX('+(-idx*step())+'px)';if(instant){void track.offsetWidth;track.style.transition='';}}
+function go(d){
+if(d<0&&idx===0){idx=n;place(true);}
+idx+=d;place(false);
+if(idx>=n){setTimeout(function(){idx-=n;place(true);},reduce.matches?0:650);}
+}
+function select(id){
+sel=id;var a=APPS.filter(function(x){return x.id===id;})[0];
+[].forEach.call(track.children,function(c){c.setAttribute('aria-pressed',c.getAttribute('data-id')===id?'true':'false');});
+var ic=document.getElementById('pIcon');ic.src=a.icon;ic.alt=a.name+' icon';
+document.getElementById('pKind').textContent=a.kind;document.getElementById('pName').textContent=a.name;document.getElementById('pDesc').textContent=a.desc;
+var act=document.getElementById('pAct');act.textContent='';
+if(a.demo)act.appendChild(el('a',{href:a.demo,'class':'demo'},'Try the live demo'));
+if(a.ios)act.appendChild(el('a',{href:a.ios,'class':'store',target:'_blank',rel:'noopener'},'Download on the App Store'));
+if(a.play)act.appendChild(el('a',{href:a.play,'class':'store',target:'_blank',rel:'noopener'},'Get it on Google Play'));
+if(a.soon)act.appendChild(el('span',{'class':'soon'},a.soon));
+}
+function setPaused(p){paused=p;document.getElementById('icPause').style.display=p?'none':'';document.getElementById('icPlay').style.display=p?'':'none';document.getElementById('cPlay').setAttribute('aria-label',p?'Play the carousel':'Pause the carousel');}
+document.getElementById('cPrev').addEventListener('click',function(){go(-1);});
+document.getElementById('cNext').addEventListener('click',function(){go(1);});
+document.getElementById('cPlay').addEventListener('click',function(){setPaused(!paused);});
+view.addEventListener('mouseenter',function(){hover=true;});view.addEventListener('mouseleave',function(){hover=false;});
+view.addEventListener('focusin',function(){hover=true;});view.addEventListener('focusout',function(){hover=false;});
+window.addEventListener('resize',function(){place(true);});
+if(reduce.matches)setPaused(true);
+reduce.addEventListener('change',function(e){if(e.matches)setPaused(true);});
+setInterval(function(){if(!paused&&!hover&&!document.hidden)go(1);},2800);
+select(sel);
+})();
+</script>
 </div>
 </body>
 </html>
