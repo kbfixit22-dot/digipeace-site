@@ -27,11 +27,8 @@ footer a{color:#2F56A3}footer a:hover{color:#1F3E7A}
 .btn.gold{background:#F5B83D;color:#131A2E}.btn.gold:hover{background:#FFC857;color:#131A2E}
 .btn.line{border:1.5px solid #FFFFFF;color:#FFFFFF;font-weight:600}.btn.line:hover{background:#FFFFFF;color:#131A2E}
 .nav a{padding:12px 14px;color:#DCE3F2;text-decoration:none;font-weight:500}.nav a:hover{color:#FFFFFF}
-.grid6{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
-.grid6>div{position:relative;background:linear-gradient(160deg,#18213B 0%,#131A2E 70%);border:1px solid #243052;border-radius:18px;padding:26px 26px 28px;display:flex;flex-direction:column;gap:8px;overflow:hidden;transition:transform 200ms ease,border-color 200ms ease}
-.grid6>div:hover{transform:translateY(-3px);border-color:#3A4870}
-.grid6 .ic{width:56px;height:56px;border-radius:16px;background:#1E2A4A;border:1px solid #2E3B63;display:grid;place-items:center;margin-bottom:10px;color:#F5B83D}
-.grid6 .no{position:absolute;top:18px;right:22px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:44px;line-height:1;color:#1E2A4A}
+.grid6{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1px;background:#243052;border:1px solid #243052;border-radius:16px;overflow:hidden}
+.grid6>div{background:#131A2E;padding:30px;display:flex;flex-direction:column;gap:8px}
 .grid6 b{font-size:20px}.grid6 span{font-size:15.5px;line-height:1.55;color:#C9D3E8}
 .path{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .path::before{content:"";position:absolute;left:36px;right:calc(25% - 24px + 36px);top:36px;height:4px;border-radius:2px;background:linear-gradient(90deg,#3A4870,#F5B83D)}
@@ -117,12 +114,12 @@ footer a{color:#2F56A3}footer a:hover{color:#1F3E7A}
 <div class="wrap" style="padding-top: 88px; padding-bottom: 88px; display: flex; flex-direction: column; gap: 40px">
 <h2 class="h2" style="max-width: 760px">Everything it takes to launch, under one roof</h2>
 <div class="grid6">
-<div><span class="no" aria-hidden="true">01</span><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg></div><b>Design</b><span>Tap-through mockups before a line of code.</span></div>
-<div><span class="no" aria-hidden="true">02</span><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="2"/><rect x="13" y="2" width="8" height="16" rx="2"/><path d="M6.5 17h1M16.5 15h1"/></svg></div><b>iPhone and Android</b><span>One build for both stores, tested on real phones.</span></div>
-<div><span class="no" aria-hidden="true">03</span><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M12 17v-5M9.8 14.2 12 12l2.2 2.2"/></svg></div><b>Store publishing</b><span>Listings, screenshots, privacy forms and review.</span></div>
-<div><span class="no" aria-hidden="true">04</span><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.2c-.6-.8-1.7-1.2-3-1.2-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.3 0-2.4-.4-3-1.2M12 6.5V8M12 16v1.5"/></svg></div><b>Ads and subscriptions</b><span>Set up so your app can earn from day one.</span></div>
-<div><span class="no" aria-hidden="true">05</span><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 4 8-8"/><path d="M15 8h5v5"/></svg></div><b>Live data</b><span>Maps, weather, tides, bookings and offers.</span></div>
-<div><span class="no" aria-hidden="true">06</span><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/><path d="M12 8v4l2.5 1.5"/></svg></div><b>Monthly care</b><span>Updates for new phones and new store rules.</span></div>
+<div><b>Design</b><span>Tap-through mockups before a line of code.</span></div>
+<div><b>iPhone and Android</b><span>One build for both stores, tested on real phones.</span></div>
+<div><b>Store publishing</b><span>Listings, screenshots, privacy forms and review.</span></div>
+<div><b>Ads and subscriptions</b><span>Set up so your app can earn from day one.</span></div>
+<div><b>Live data</b><span>Maps, weather, tides, bookings and offers.</span></div>
+<div><b>Monthly care</b><span>Updates for new phones and new store rules.</span></div>
 </div>
 </div>
 </section>
