@@ -45,6 +45,7 @@ h1{font-size:clamp(32px,9.6vw,40px)!important;line-height:1.08!important}
 .ncard:hover{border-color:#F5B83D!important;transform:translateY(-2px)}
 .ni{width:40px;height:40px;border-radius:12px;background:rgba(245,184,61,.12);color:#F5B83D;display:grid;place-items:center;flex-shrink:0}.ni svg{width:20px;height:20px}
 @media (prefers-reduced-motion:reduce){.ncard,.ncard:hover{transition:none;transform:none}}
+@media (max-width:700px){.ccard{padding:18px!important}.ccard>div{gap:14px!important}.ccard h2{font-size:22px!important}.ccard p{font-size:14px!important}.topics{gap:7px!important}.topics a{padding:8px 12px!important;font-size:13.5px!important}}
 </style>
 </head>
 <body>
@@ -78,11 +79,11 @@ h1{font-size:clamp(32px,9.6vw,40px)!important;line-height:1.08!important}
 </div>
 </div>
 
-<div style="flex: 999 1 560px; min-width: 0; background: #131A2E; border: 1px solid #243052; border-radius: 14px; padding: 40px; box-sizing: border-box">
+<div class="ccard" style="flex: 999 1 560px; min-width: 0; background: #131A2E; border: 1px solid #243052; border-radius: 14px; padding: 40px; box-sizing: border-box">
 <div style="display: flex; flex-direction: column; gap: 22px">
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 24px">What&#39;s this about?</h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C9D3E8">Choose a topic to open an email to us with the subject filled in.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<div class="topics" style="display: flex; flex-wrap: wrap; gap: 10px">
 <a href="mailto:info@digipeace.com?subject=App%20support%20or%20feedback&amp;body=Which%20app%20%28ElfAnt%2C%20Game%20Night%20or%20Jo%20Breezy%29%20and%20what%20happened%3A" style="padding: 14px 20px; border-radius: 999px; font-size: 16px; font-weight: 500; text-decoration: none; background: #FFFFFF; color: #131A2E; border: 1.5px solid #B9C0CC">App support or feedback</a>
 <a href="mailto:info@digipeace.com?subject=LinkedIn%20AEO%20Analysis%20request&amp;body=My%20LinkedIn%20URL%3A%0ARoles%20I%20am%20targeting%3A" style="padding: 14px 20px; border-radius: 999px; font-size: 16px; font-weight: 500; text-decoration: none; background: #FFFFFF; color: #131A2E; border: 1.5px solid #B9C0CC">LinkedIn AEO Analysis</a>
 <a href="mailto:info@digipeace.com?subject=Resume%20AEO%20Analysis%20request&amp;body=Roles%20I%20am%20targeting%3A%0A%28Please%20attach%20your%20resume%20as%20a%20.docx%29" style="padding: 14px 20px; border-radius: 999px; font-size: 16px; font-weight: 500; text-decoration: none; background: #FFFFFF; color: #131A2E; border: 1.5px solid #B9C0CC">Resume AEO Analysis</a>
