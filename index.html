@@ -187,6 +187,12 @@ var APPS=[
 var n=APPS.length,track=document.getElementById('cTrack'),view=document.getElementById('cView');
 var idx=0,paused=false,hover=false,openSlot=null;
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+function swipe(elm,onNext,onPrev){var x0=null,y0=0,moved=false;elm.style.touchAction='pan-y';
+elm.addEventListener('dragstart',function(e){e.preventDefault();});
+elm.addEventListener('pointerdown',function(e){if(e.target.closest('.callout'))return;x0=e.clientX;y0=e.clientY;moved=false;});
+elm.addEventListener('pointerup',function(e){if(x0===null)return;var dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){moved=true;(dx<0?onNext:onPrev)();}});
+elm.addEventListener('pointercancel',function(){x0=null;});
+elm.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);}
 function el(t,a,txt){var e=document.createElement(t);for(var k in a)e.setAttribute(k,a[k]);if(txt)e.textContent=txt;return e;}
 APPS.concat(APPS).forEach(function(a,k){
 var slot=el('div',{'class':'slot','data-id':a.id});
@@ -237,6 +243,7 @@ document.getElementById('cPlay').addEventListener('click',function(){setPaused(!
 view.addEventListener('mouseenter',function(){hover=true;});view.addEventListener('mouseleave',function(){hover=false;});
 view.addEventListener('focusin',function(){hover=true;});view.addEventListener('focusout',function(){hover=false;});
 window.addEventListener('resize',function(){place(true);});
+swipe(view,function(){setPaused(true);go(1);},function(){setPaused(true);go(-1);});
 if(reduce.matches)setPaused(true);
 reduce.addEventListener('change',function(e){if(e.matches)setPaused(true);});
 setInterval(function(){if(!paused&&!hover&&!document.hidden)go(1);},2800);
