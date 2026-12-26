@@ -44,6 +44,23 @@ h1{font-size:clamp(32px,9.6vw,40px)!important;line-height:1.08!important}
 .ncard:hover{border-color:#F5B83D!important;transform:translateY(-2px)}
 .ni{width:40px;height:40px;border-radius:12px;background:rgba(245,184,61,.12);color:#F5B83D;display:grid;place-items:center;flex-shrink:0}.ni svg{width:20px;height:20px}
 @media (prefers-reduced-motion:reduce){.ncard,.ncard:hover{transition:none;transform:none}}
+@media (max-width:700px){
+main article,article[id]{padding:16px!important;gap:12px!important;border-radius:14px!important}
+article[id]>div:first-child{flex:1 1 100%!important;flex-direction:row!important;align-items:center;gap:12px!important}
+article[id]>div:first-child>img{width:64px!important;height:64px!important;border-radius:15px!important;flex:none}
+article[id]>div:first-child span{font-size:11px!important;padding:3px 7px!important}
+article[id]>div:first-child>div{gap:5px!important}
+article[id]>div:nth-child(2){flex:1 1 100%!important;gap:10px!important}
+article[id] h2{font-size:22px!important}
+article[id] h2+span{font-size:14px!important}
+article[id] p{font-size:14px!important;line-height:1.5!important}
+article[id] ul{grid-template-columns:1fr 1fr!important;gap:6px 12px!important}
+article[id] li{font-size:12.5px!important;line-height:1.35!important;gap:7px!important}
+article[id] li>span{width:7px!important;height:7px!important;margin-top:5px!important}
+article[id] a{padding:9px 13px!important;font-size:13px}
+article[id] div>span:not([aria-hidden]){font-size:12px!important}
+article[id] blockquote,article[id] figure{padding:12px!important;font-size:13px!important}
+}
 </style>
 </head>
 <body>
