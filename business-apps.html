@@ -245,6 +245,12 @@ td{padding:14px;border-bottom:1px solid #243052;vertical-align:top}
 <script>
 (function(){
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+function swipe(elm,onNext,onPrev){var x0=null,y0=0,moved=false;elm.style.touchAction='pan-y';
+elm.addEventListener('dragstart',function(e){e.preventDefault();});
+elm.addEventListener('pointerdown',function(e){if(e.target.closest('.callout'))return;x0=e.clientX;y0=e.clientY;moved=false;});
+elm.addEventListener('pointerup',function(e){if(x0===null)return;var dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){moved=true;(dx<0?onNext:onPrev)();}});
+elm.addEventListener('pointercancel',function(){x0=null;});
+elm.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);}
 function el(t,a,txt){var e=document.createElement(t);for(var k in a)e.setAttribute(k,a[k]);if(txt)e.textContent=txt;return e;}
 function carousel(key,track,items,build,ms){
   var n=items.length,idx=0,paused=reduce.matches,hover=false;
@@ -258,6 +264,7 @@ function carousel(key,track,items,build,ms){
   view.addEventListener('mouseenter',function(){hover=true;});view.addEventListener('mouseleave',function(){hover=false;});
   view.addEventListener('focusin',function(){hover=true;});view.addEventListener('focusout',function(){hover=false;});
   window.addEventListener('resize',function(){place(true);});
+  swipe(view,function(){setPaused(true);go(1);},function(){setPaused(true);go(-1);});
   reduce.addEventListener('change',function(e){if(e.matches)setPaused(true);});
   setPaused(paused);
   setInterval(function(){if(!paused&&!hover&&!document.hidden)go(1);},ms);
@@ -313,7 +320,7 @@ DEMOS.forEach(function(a,i){
 fbtn('prev').addEventListener('click',function(){fgo(-1);});fbtn('next').addEventListener('click',function(){fgo(1);});fbtn('play').addEventListener('click',function(){fpause(!fpaused);});
 fan.addEventListener('mouseenter',function(){fhover=true;});fan.addEventListener('mouseleave',function(){fhover=false;});
 fan.addEventListener('focusin',function(){fhover=true;});fan.addEventListener('focusout',function(){fhover=false;});
-window.addEventListener('resize',layout);reduce.addEventListener('change',function(e){if(e.matches)fpause(true);});
+window.addEventListener('resize',layout);swipe(fan,function(){fpause(true);fgo(1);},function(){fpause(true);fgo(-1);});reduce.addEventListener('change',function(e){if(e.matches)fpause(true);});
 fpause(fpaused);layout();
 setInterval(function(){if(!fpaused&&!fhover&&!openSlot&&!document.hidden)fgo(1);},3400);
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll(true);});
