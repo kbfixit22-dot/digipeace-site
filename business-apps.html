@@ -125,6 +125,7 @@ header.open .menubtn{border-color:#F5B83D}
 h1{font-size:clamp(32px,9.6vw,40px)!important;line-height:1.08!important}
 }
 @media (max-width:700px){.herowrap{flex-direction:column;align-items:stretch!important;gap:14px!important;padding-top:28px!important}.herotext{display:contents!important}.herotext>*{order:3}.herotext>.kick{order:1}.herotext>h1{order:1}.herocar{order:2;flex:none!important}}
+@media (max-width:700px){.pains{grid-template-columns:1fr!important;gap:8px!important}.pains .feat{padding:12px 14px!important;gap:3px!important}.pains .feat h3{font-size:15px!important}.pains .feat p{font-size:13px!important;line-height:1.4!important}.pteaser{padding:16px!important;gap:12px!important}.pteaser span[style*="font-size: 48px"]{font-size:34px!important}.pteaser p{font-size:13.5px!important}.pteaser .btn{padding:10px 14px;font-size:14px}.dbtns{gap:8px!important}.dbtns .btn{padding:10px 12px;font-size:13.5px;flex:1 1 auto;justify-content:center}}
 </style>
 </head>
 <body>
@@ -181,7 +182,7 @@ h1{font-size:clamp(32px,9.6vw,40px)!important;line-height:1.08!important}
 <div class="kick">Sound familiar?</div>
 <h2 class="h2">Your customers love you. Then they forget you.</h2>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px">
+<div class="pains" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px">
 <div class="feat"><h3>Posts get buried</h3><p>Social posts scroll away and emails go unread. An app icon sits on their home screen every day.</p></div>
 <div class="feat"><h3>Slow days cost you</h3><p>When Tuesday is quiet, send an offer from your phone and fill the chairs, tables or carts.</p></div>
 <div class="feat"><h3>The big chains have apps</h3><p>They use apps to win repeat business. Now you can too, without a big-chain budget.</p></div>
@@ -194,11 +195,11 @@ h1{font-size:clamp(32px,9.6vw,40px)!important;line-height:1.08!important}
 <h2 class="h2">Try it on your phone right now</h2>
 <p style="margin: 0; font-size: 18px; line-height: 1.55; color: #C9D3E8">No signup and no sales call. Each demo runs in your browser: your customer's app on one side, your manager app on the other. Send an offer and watch it land on the phone.</p>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px"><a class="btn gold" href="/demo/">Retail demo</a><a class="btn gold" href="/demo/pizza/">Pizza shop demo</a><a class="btn gold" href="/demo/services/">Booking demo</a></div>
+<div class="dbtns" style="display: flex; flex-wrap: wrap; gap: 12px"><a class="btn gold" href="/demo/">Retail demo</a><a class="btn gold" href="/demo/pizza/">Pizza shop demo</a><a class="btn gold" href="/demo/services/">Booking demo</a></div>
 </section>
 
 <section class="wrap" style="padding-top: 56px; padding-bottom: 72px">
-<div style="background: #131A2E; border: 1px solid #243052; border-radius: 18px; padding: 32px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+<div class="pteaser" style="background: #131A2E; border: 1px solid #243052; border-radius: 18px; padding: 32px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 640px">
 <div class="kick">One price. No surprises.</div>
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 48px; line-height: 1; color: #A9C2F0">$624</span><span style="font-size: 18px; font-weight: 600">setup</span><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 32px; color: #FFFFFF">+ $30</span><span style="font-size: 18px; font-weight: 600">a month</span></div>
@@ -212,7 +213,7 @@ h1{font-size:clamp(32px,9.6vw,40px)!important;line-height:1.08!important}
 <div style="flex: 999 1 460px; display: flex; flex-direction: column; gap: 12px">
 <h2 class="h2" style="color: #FFFFFF">Let's put your business on your customers' phones</h2>
 <p style="margin: 0; font-size: 18px; line-height: 1.55; color: #DCE3F2">Call, text or email for a 15-minute demo on your own phone. We'll show you how it would work for your business. Or try a live demo right now.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px"><a class="btn gold" href="/demo/">Retail demo</a><a class="btn gold" href="/demo/pizza/">Pizza shop demo</a><a class="btn gold" href="/demo/services/">Booking demo</a></div>
+<div class="dbtns" style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px"><a class="btn gold" href="/demo/">Retail demo</a><a class="btn gold" href="/demo/pizza/">Pizza shop demo</a><a class="btn gold" href="/demo/services/">Booking demo</a></div>
 </div>
 <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px; font-size: 22px; font-weight: 600">
 <a href="tel:+16178558220" style="color: #FFFFFF; text-decoration: none">(617) 855-8220</a>
