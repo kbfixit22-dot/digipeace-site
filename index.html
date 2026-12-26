@@ -106,6 +106,21 @@ footer a{color:#2F56A3}footer a:hover{color:#1F3E7A}
 .fan .card{padding:10px 9px 12px;gap:9px;border-radius:20px}.fan .phone{width:150px;height:318px;padding:5px;border-radius:26px}.fan .phone img{border-radius:21px}.fan .framed{width:154px;height:318px}
 .fan .cap{gap:7px}.fan .cap img{width:28px;height:28px;border-radius:7px}.fan .cap b{font-size:13px}.fan .cap span{font-size:11px}
 .fan .callout{padding:12px 11px 11px;gap:6px;border-radius:20px}.fan .callout .top img{width:32px;height:32px}.fan .callout .kind{font-size:9.5px}.fan .callout h3{font-size:16px}.fan .callout p{font-size:12px;line-height:1.4}.fan .callout .acts{gap:6px}.fan .callout .acts a,.fan .callout .acts span{padding:8px 8px;font-size:12.5px}.fan .callout .lab{font-size:10px}.fan .callout .x{width:28px;height:28px;top:8px;right:8px}}
+.menubtn{display:none}.links{display:contents}
+@media (max-width:700px){
+header{position:relative}
+header .wrap{flex-wrap:nowrap!important}
+header .wrap>a:first-child span{font-size:17px!important}header .wrap>a:first-child img{width:38px!important;height:34px!important}
+.nav{flex-wrap:nowrap!important}
+.links{display:none;position:absolute;left:0;right:0;top:100%;z-index:50;flex-direction:column;background:#0E1426;border-bottom:1px solid #243052;padding:4px 24px 12px;box-shadow:0 16px 30px rgba(0,0,0,.4)}
+header.open .links{display:flex}
+.links a{display:block;padding:14px 4px!important;border-top:1px solid #243052;font-size:17px}.links a:first-child{border-top:0}
+.links a[aria-current="page"]{box-shadow:inset 3px 0 0 #F5B83D!important;padding-left:12px!important}
+.nav>a.cta{margin-left:0!important;padding:9px 12px!important;font-size:14.5px;white-space:nowrap}
+.menubtn{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;margin-left:8px;border-radius:8px;border:1.5px solid #3A4870;background:transparent;color:#FFFFFF;cursor:pointer}
+header.open .menubtn{border-color:#F5B83D}
+h1{font-size:clamp(32px,9.6vw,40px)!important;line-height:1.08!important}
+}
 </style>
 </head>
 <body>
@@ -114,9 +129,9 @@ footer a{color:#2F56A3}footer a:hover{color:#1F3E7A}
 <header style="border-bottom: 1px solid #243052">
 <div class="wrap" style="padding-top: 12px; padding-bottom: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
 <a href="/" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF"><img src="/assets/digipeace-mark.png" alt="" style="width: 46px; height: 41px"><span class="gs" style="font-weight: 600; font-size: 20px; letter-spacing: .1em">DIGIPEACE</span></a>
-<nav class="nav" aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px">
-<a href="/apps.html">Apps</a><a href="/business-apps.html">Business Apps</a><a href="/services.html">Services</a><a href="/about.html">About</a>
-<a href="/contact.html" style="margin-left: 8px; padding: 12px 18px; background: #F5B83D; color: #131A2E; border-radius: 6px; font-weight: 700">Get a quote</a>
+<nav class="nav" id="mainnav" aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px">
+<span class="links"><a href="/apps.html">Apps</a><a href="/business-apps.html">Business Apps</a><a href="/services.html">Services</a><a href="/about.html">About</a></span>
+<a class="cta" href="/contact.html" style="margin-left: 8px; padding: 12px 18px; background: #F5B83D; color: #131A2E; border-radius: 6px; font-weight: 700">Get a quote</a><button type="button" class="menubtn" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="m1" d="M4 7h16"/><path class="m2" d="M4 12h16"/><path class="m3" d="M4 17h16"/></svg></button>
 </nav>
 </div>
 </header>
@@ -297,5 +312,6 @@ setInterval(function(){if(!paused&&!hover&&!document.hidden)go(1);},2800);
 })();
 </script>
 </div>
+<script>(function(){var b=document.querySelector(".menubtn"),h=b&&b.closest("header");if(!b)return;b.addEventListener("click",function(){var o=h.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false");b.setAttribute("aria-label",o?"Close menu":"Menu");});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&h.classList.contains("open")){h.classList.remove("open");b.setAttribute("aria-expanded","false");b.focus();}});})();</script>
 </body>
 </html>
