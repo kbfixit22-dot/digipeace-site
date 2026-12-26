@@ -43,6 +43,9 @@ footer.site a{color:#2F56A3}footer.site a:hover{color:#1F3E7A}
 .track{display:flex;gap:20px;transition:transform 600ms ease}
 .cbtn[data-c="stats"]{width:28px;height:28px;border-width:1px}.cbtn[data-c="stats"] svg{width:12px;height:12px}.stats{gap:12px}.stats .sg{flex:0 0 160px;padding:12px;gap:6px;border-radius:12px}.stats .sg .viz{height:40px}.stats .sg .viz svg{width:40px;height:40px}.stats .sg .big{font-size:24px}.stats .sg .big small{font-size:12px;margin-left:4px}.stats .sg p{font-size:11px;line-height:1.4}.stats .bars{gap:4px}.stats .bars div{font-size:9.5px;gap:2px}.stats .bars i{height:7px}
 .slot{flex:0 0 250px;position:relative}
+.stagger{align-items:flex-start;padding-bottom:44px}.stagger .slot:nth-child(even){margin-top:44px}
+.herocar .card{background:transparent;border-color:transparent}.herocar .card:hover{border-color:#2A3760}.herocar .card[aria-expanded="true"]{border-color:#F5B83D}
+.herocar .card img.ph{filter:drop-shadow(0 20px 34px rgba(0,0,0,.5))}
 .card{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 14px 18px;border-radius:24px;background:#18213B;border:2px solid #2A3760;color:#FFFFFF;cursor:pointer;font:inherit;text-align:left}
 .card:hover{border-color:#5A6A94}.card[aria-expanded="true"]{border-color:#F5B83D}
 .card img.ph{width:190px;height:390px;object-fit:contain;filter:drop-shadow(0 16px 26px rgba(0,0,0,.45))}
@@ -132,7 +135,7 @@ td{padding:14px;border-bottom:1px solid #243052;vertical-align:top}
 <button type="button" class="cbtn" data-c="demos" data-a="play" aria-label="Pause"><svg class="icPause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="icPlay" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none"><path d="M7 5l12 7-12 7z"/></svg></button>
 <button type="button" class="cbtn" data-c="demos" data-a="next" aria-label="Next demo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
 </div></div>
-<div class="viewport" role="region" aria-label="Business app demos"><div class="track" id="demoTrack"></div></div>
+<div class="viewport" role="region" aria-label="Business app demos"><div class="track stagger" id="demoTrack"></div></div>
 </div>
 </div>
 <div class="wrap" style="padding-top: 0; padding-bottom: 44px">
@@ -237,6 +240,7 @@ td{padding:14px;border-bottom:1px solid #243052;vertical-align:top}
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
 function el(t,a,txt){var e=document.createElement(t);for(var k in a)e.setAttribute(k,a[k]);if(txt)e.textContent=txt;return e;}
 function carousel(key,track,items,build,ms){
+  if(track.classList.contains('stagger')&&items.length%2)items=items.concat(items);
   var n=items.length,idx=0,paused=reduce.matches,hover=false;
   items.concat(items).forEach(function(it,k){var node=build(it,k>=n);if(k>=n){node.setAttribute('aria-hidden','true');[].forEach.call(node.querySelectorAll('a,button'),function(e){e.setAttribute('tabindex','-1');});}track.appendChild(node);});
   var view=track.parentNode,btn=function(a){return document.querySelector('.cbtn[data-c="'+key+'"][data-a="'+a+'"]');};
