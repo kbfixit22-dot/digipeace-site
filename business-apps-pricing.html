@@ -43,6 +43,33 @@ footer.site a{color:#C9D3E8;text-decoration:none}footer.site a:hover{color:#F5B8
 .stat{display:flex;flex-direction:column;gap:6px}
 .stat b{font-family:'Space Grotesk',sans-serif;font-size:44px;line-height:1;color:#A9C2F0}
 .stat span{font-size:15px;line-height:1.45;color:#C9D3E8}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.sg{text-align:left;background:#131A2E;border:1px solid #243052;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.sg .big{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:48px;line-height:1;color:#F5B83D}
+.sg .big small{font-size:20px;color:#FFFFFF;margin-left:6px}
+.sg p{margin:0;font-size:15.5px;line-height:1.5;color:#DCE3F2}.sg p em{font-style:normal;color:#A9B6D3}
+.sg .viz{height:96px;display:flex;align-items:center}
+.bars{width:100%;display:flex;flex-direction:column;gap:10px}
+.bars div{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#C9D3E8}
+.bars i{display:block;height:14px;border-radius:0 4px 4px 0;background:#3A4870}.bars i.a{background:#F5B83D}
+.cbtn{width:44px;height:44px;border-radius:50%;border:1.5px solid #3A4870;background:transparent;color:#FFFFFF;cursor:pointer;display:grid;place-items:center}
+.cbtn:hover{border-color:#F5B83D}
+.viewport{overflow:hidden;margin:0 -8px;padding:8px}
+.track{display:flex;gap:20px;transition:transform 600ms ease}
+.cbtn[data-c="stats"]{width:28px;height:28px;border-width:1px}.cbtn[data-c="stats"] svg{width:12px;height:12px}.stats{gap:12px}.stats .sg{flex:0 0 160px;padding:12px;gap:6px;border-radius:12px}.stats .sg .viz{height:40px}.stats .sg .viz svg{width:40px;height:40px}.stats .sg .big{font-size:24px}.stats .sg .big small{font-size:12px;margin-left:4px}.stats .sg p{font-size:11px;line-height:1.4}.stats .bars{gap:4px}.stats .bars div{font-size:9.5px;gap:2px}.stats .bars i{height:7px}
+.path{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.path::before{content:"";position:absolute;left:22px;right:calc(25% - 24px + 22px);top:22px;height:3px;height:4px;border-radius:2px;background:linear-gradient(90deg,#3A4870,#F5B83D)}
+.path>div{position:relative;display:flex;flex-direction:column;gap:4px}
+.path .node{width:44px;height:44px;border-radius:50%;background:#131A2E;border:2.5px solid #3A4870;display:grid;place-items:center;color:#F5B83D;margin-bottom:4px;position:relative;z-index:1}
+.path>div:last-child .node{background:#F5B83D;border-color:#F5B83D;color:#131A2E;box-shadow:0 0 0 6px rgba(245,184,61,.15)}
+.path em{align-self:flex-start;font-style:normal;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#131A2E;background:#F5B83D;padding:4px 10px;border-radius:99px}
+.path b{font-size:16px}.path span{font-size:13.5px;line-height:1.4;color:#C9D3E8}.path .node svg{width:19px;height:19px}
+@media (max-width:820px){.path{grid-template-columns:repeat(4,1fr);gap:8px}.path::before{left:18px;right:calc(25% - 8px + 18px);top:18px;height:2px}.path .node{width:36px;height:36px;border-width:2px}.path .node svg{width:16px;height:16px}.path>div:last-child .node{box-shadow:0 0 0 4px rgba(245,184,61,.15)}.path em{font-size:9.5px;padding:3px 6px;letter-spacing:.04em}.path b{font-size:13px;line-height:1.2}.path span{font-size:11.5px;line-height:1.35}}
+.feat{background:linear-gradient(160deg,#18213B,#0E1426);transition:border-color 200ms,transform 200ms}
+.feat:hover{border-color:#F5B83D;transform:translateY(-2px)}
+.feat .fi{width:40px;height:40px;border-radius:12px;background:rgba(245,184,61,.12);color:#F5B83D;display:grid;place-items:center;margin-bottom:4px}
+.feat .fi svg{width:20px;height:20px}
+@media (max-width:700px){.phero .wrap{padding-top:30px!important;padding-bottom:26px!important}}
 .feat{background:#131A2E;border:1px solid #243052;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px}
 .feat h3{margin:0;font-size:18px;font-weight:600}
 .feat p{margin:0;font-size:15px;line-height:1.5;color:#C9D3E8}
@@ -81,6 +108,7 @@ header.open .links{display:flex}
 header.open .menubtn{border-color:#F5B83D}
 h1{font-size:clamp(32px,9.6vw,40px)!important;line-height:1.08!important}
 }
+@media (max-width:700px){.feat{padding:12px;gap:4px}.fgrid{grid-template-columns:1fr 1fr!important;gap:10px!important}.feat h3{font-size:14.5px}.feat p{font-size:12.5px;line-height:1.4}.feat .fi{width:30px;height:30px;border-radius:9px;margin-bottom:2px}.feat .fi svg{width:16px;height:16px}}
 </style>
 </head>
 <body>
@@ -97,20 +125,22 @@ h1{font-size:clamp(32px,9.6vw,40px)!important;line-height:1.08!important}
 </header>
 
 <main>
-<section style="background: #131A2E; border-bottom: 1px solid #243052">
-<div class="wrap" style="padding-top: 64px; padding-bottom: 56px; display: flex; flex-direction: column; gap: 16px">
+<section class="phero" style="background: radial-gradient(900px 400px at 85% 0%, rgba(245,184,61,.10), transparent 60%), #131A2E; border-bottom: 1px solid #243052">
+<div class="wrap" style="padding-top: 44px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 14px">
 <a href="/business-apps.html" style="font-size: 15px; font-weight: 600; text-decoration: none">← Business Apps and live demos</a>
-<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(40px, 6vw, 60px); line-height: 1.05; letter-spacing: -0.02em">Pricing and<br><span style="color: #A9C2F0">how it works.</span></h1>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(34px, 5vw, 52px); line-height: 1.05; letter-spacing: -0.02em">Pricing and<br><span style="color: #A9C2F0">how it works.</span></h1>
 <p style="margin: 0; font-size: 19px; line-height: 1.55; color: #C9D3E8; max-width: 640px">What you get, what it costs, and how we take your business from hello to launch in about 3 weeks.</p>
 </div>
 </section>
-<section class="wrap" style="padding-top: 56px; padding-bottom: 24px; display: flex; flex-direction: column; gap: 28px">
-<div class="kick">Why an app pays off</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; background: #131A2E; border: 1px solid #243052; border-radius: 18px; padding: 32px">
-<div class="stat"><b>49%</b><span>of U.S. shoppers will download a brand's app for loyalty and exclusive deals (EY)</span></div>
-<div class="stat"><b>4x</b><span>more shoppers buy in retail apps than on mobile websites (Criteo)</span></div>
-<div class="stat"><b>190%</b><span>higher 90-day retention for app users who get notifications (Airship)</span></div>
-<div class="stat"><b>4.2T</b><span>hours people spent in mobile apps in one year (Sensor Tower)</span></div>
+<section class="wrap" style="padding-top: 40px; padding-bottom: 8px">
+<div style=" display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap"><div class="kick">Why an app pays off</div><div style="display: flex; gap: 8px">
+<button type="button" class="cbtn" data-c="stats" data-a="prev" aria-label="Previous stat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+<button type="button" class="cbtn" data-c="stats" data-a="play" aria-label="Pause"><svg class="icPause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="icPlay" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none"><path d="M7 5l12 7-12 7z"/></svg></button>
+<button type="button" class="cbtn" data-c="stats" data-a="next" aria-label="Next stat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+</div></div>
+<div class="viewport" role="region" aria-label="Why an app works"><div class="track stats" id="statsTrack"></div></div>
+<p style="margin: 0; font-size: 10.5px; line-height: 1.5; color: #A9B6D3">Sources: EY Future Consumer Index (2024); Criteo Global Commerce Review (2017 data); Airship app retention study (2017); Sensor Tower State of Mobile 2025; eMarketer (2020); EY Loyalty Market Study (2024); Bain &amp; Company; Pew Research Center (2024); Reviews.org (2025 data); National Restaurant Association (2024).</p>
 </div>
 </section>
 
@@ -119,11 +149,11 @@ h1{font-size:clamp(32px,9.6vw,40px)!important;line-height:1.08!important}
 <div class="kick">What you get</div>
 <h2 class="h2">Everything you need to bring customers back</h2>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px">
-<div class="feat"><h3>Offers on their phone</h3><p>Send a deal from the manager app. It shows up in seconds, with no app update.</p></div>
-<div class="feat"><h3>A reason to open it daily</h3><p>A daily discount spin or reward stamps. Prizes work online or in person.</p></div>
-<div class="feat"><h3>Bookings or product votes</h3><p>Take appointments, or learn what customers want, in the app and at your booth.</p></div>
-<div class="feat"><h3>Your story and your store</h3><p>Links straight to your online shop and socials, with no app-store fees on your sales.</p></div>
+<div class="fgrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px">
+<div class="feat"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v8H4v-8"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg></span><h3>Offers on their phone</h3><p>Send a deal from the manager app. It shows up in seconds, with no app update.</p></div>
+<div class="feat"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/></svg></span><h3>A reason to open it daily</h3><p>A daily discount spin or reward stamps. Prizes work online or in person.</p></div>
+<div class="feat"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15l2 2 4-4"/></svg></span><h3>Bookings or product votes</h3><p>Take appointments, or learn what customers want, in the app and at your booth.</p></div>
+<div class="feat"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M10 20v-5h4v5"/></svg></span><h3>Your story and your store</h3><p>Links straight to your online shop and socials, with no app-store fees on your sales.</p></div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px">
 <div><h3 style="margin: 0 0 8px; font-size: 19px">Your customers get</h3><ul class="list"><li>Offers and codes just for app users</li><li>A daily spin or rewards for coming back</li><li>Your story, products, services and events</li><li>One tap to book, shop or follow you</li></ul></div>
@@ -136,11 +166,11 @@ h1{font-size:clamp(32px,9.6vw,40px)!important;line-height:1.08!important}
 <div class="kick">Why DigiPeace</div>
 <h2 class="h2">Built for owners, not tech teams</h2>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px">
-<div class="feat"><h3>A local studio</h3><p>We're based in Randolph, MA. You talk to the people who build your app.</p></div>
-<div class="feat"><h3>In your name, not ours</h3><p>Your app is listed under your business on the App Store and Google Play.</p></div>
-<div class="feat"><h3>No tech skills needed</h3><p>Send your logo, photos and story. We do the rest and train your staff at launch.</p></div>
-<div class="feat"><h3>Live in about 3 weeks</h3><p>From demo to published app in about three weeks, with updates and support every month after.</p></div>
+<div class="fgrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px">
+<div class="feat"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><h3>A local studio</h3><p>We're based in Randolph, MA. You talk to the people who build your app.</p></div>
+<div class="feat"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><h3>In your name, not ours</h3><p>Your app is listed under your business on the App Store and Google Play.</p></div>
+<div class="feat"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><h3>No tech skills needed</h3><p>Send your logo, photos and story. We do the rest and train your staff at launch.</p></div>
+<div class="feat"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15c-2-2-3-5-3-8 0-2 1.5-4 3-5 1.5 1 3 3 3 5 0 3-1 6-3 8z"/><path d="M9 12l-3 2v4l3-2M15 12l3 2v4l-3-2M12 15v5"/></svg></span><h3>Live in about 3 weeks</h3><p>From demo to published app in about three weeks, with updates and support every month after.</p></div>
 </div>
 </section>
 
@@ -176,11 +206,11 @@ h1{font-size:clamp(32px,9.6vw,40px)!important;line-height:1.08!important}
 
 <section class="wrap" style="padding-top: 56px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 24px">
 <h2 class="h2">From hello to launch in 4 steps</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px">
-<div class="step"><i>1</i><div><b>Demo</b><span>15 minutes on your own phone</span></div></div>
-<div class="step"><i>2</i><div><b>Brand kit</b><span>Your logo, photos, products or services, and story</span></div></div>
-<div class="step"><i>3</i><div><b>We build</b><span>Published in about 3 weeks</span></div></div>
-<div class="step"><i>4</i><div><b>Launch</b><span>QR poster, staff training and monthly care</span></div></div>
+<div class="path">
+<div><span class="node"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><em>Step 1</em><b>Demo</b><span>15 minutes on your own phone</span></div>
+<div><span class="node"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 8"/></svg></span><em>Step 2</em><b>Brand kit</b><span>Your logo, photos, products or services, and story</span></div>
+<div><span class="node"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.7 6.3 3 3M4 20l4.5-1 9.8-9.8a2.1 2.1 0 0 0-3-3L5.5 16 4 20z"/></svg></span><em>Step 3</em><b>We build</b><span>Published in about 3 weeks</span></div>
+<div><span class="node"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15c-2-2-3-5-3-8 0-2 1.5-4 3-5 1.5 1 3 3 3 5 0 3-1 6-3 8z"/><path d="M9 12l-3 2v4l3-2M15 12l3 2v4l-3-2M12 15v5"/></svg></span><em>Launch</em><b>Launch</b><span>QR poster, staff training and monthly care</span></div>
 </div>
 </section>
 
@@ -207,7 +237,7 @@ h1{font-size:clamp(32px,9.6vw,40px)!important;line-height:1.08!important}
 </div>
 </section>
 
-<p class="wrap" style="margin: 0 auto; padding-top: 20px; padding-bottom: 28px; font-size: 13px; line-height: 1.5; color: #C9D3E8">Sources: EY Future Consumer Index (2024); Criteo Global Commerce Review (2017 data); Airship app retention study (2017); Sensor Tower State of Mobile 2025. The booking and pizza shop demos show sample businesses.</p>
+<p class="wrap" style="margin: 0 auto; padding-top: 20px; padding-bottom: 28px; font-size: 13px; line-height: 1.5; color: #C9D3E8">The booking and pizza shop demos show sample businesses.</p>
 </main>
 
 <footer class="site" style="background: #0B101F; border-top: 1px solid #243052; color: #FFFFFF">
@@ -248,5 +278,53 @@ h1{font-size:clamp(32px,9.6vw,40px)!important;line-height:1.08!important}
 
 </div>
 <script>(function(){var b=document.querySelector(".menubtn"),h=b&&b.closest("header");if(!b)return;b.addEventListener("click",function(){var o=h.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false");b.setAttribute("aria-label",o?"Close menu":"Menu");});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&h.classList.contains("open")){h.classList.remove("open");b.setAttribute("aria-expanded","false");b.focus();}});})();</script>
+<script>
+(function(){
+function closeAll(){}
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+function swipe(elm,onNext,onPrev){var x0=null,y0=0,moved=false;elm.style.touchAction='pan-y';
+elm.addEventListener('dragstart',function(e){e.preventDefault();});
+elm.addEventListener('pointerdown',function(e){if(e.target.closest('.callout'))return;x0=e.clientX;y0=e.clientY;moved=false;});
+elm.addEventListener('pointerup',function(e){if(x0===null)return;var dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){moved=true;(dx<0?onNext:onPrev)();}});
+elm.addEventListener('pointercancel',function(){x0=null;});
+elm.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);}
+function el(t,a,txt){var e=document.createElement(t);for(var k in a)e.setAttribute(k,a[k]);if(txt)e.textContent=txt;return e;}
+function carousel(key,track,items,build,ms){
+  var n=items.length,idx=0,paused=reduce.matches,hover=false;
+  items.concat(items).forEach(function(it,k){var node=build(it,k>=n);if(k>=n){node.setAttribute('aria-hidden','true');[].forEach.call(node.querySelectorAll('a,button'),function(e){e.setAttribute('tabindex','-1');});}track.appendChild(node);});
+  var view=track.parentNode,btn=function(a){return document.querySelector('.cbtn[data-c="'+key+'"][data-a="'+a+'"]');};
+  function step(){return track.children[0].getBoundingClientRect().width+parseFloat(getComputedStyle(track).columnGap||20);}
+  function place(i){if(i)track.style.transition='none';track.style.transform='translateX('+(-idx*step())+'px)';if(i){void track.offsetWidth;track.style.transition='';}}
+  function go(d){closeAll(false);if(d<0&&idx===0){idx=n;place(true);}idx+=d;place(false);if(idx>=n)setTimeout(function(){idx-=n;place(true);},reduce.matches?0:650);}
+  function setPaused(p){paused=p;var b=btn('play');b.querySelector('.icPause').style.display=p?'none':'';b.querySelector('.icPlay').style.display=p?'':'none';b.setAttribute('aria-label',p?'Play':'Pause');}
+  btn('prev').addEventListener('click',function(){go(-1);});btn('next').addEventListener('click',function(){go(1);});btn('play').addEventListener('click',function(){setPaused(!paused);});
+  view.addEventListener('mouseenter',function(){hover=true;});view.addEventListener('mouseleave',function(){hover=false;});
+  view.addEventListener('focusin',function(){hover=true;});view.addEventListener('focusout',function(){hover=false;});
+  window.addEventListener('resize',function(){place(true);});
+  swipe(view,function(){setPaused(true);go(1);},function(){setPaused(true);go(-1);});
+  reduce.addEventListener('change',function(e){if(e.matches)setPaused(true);});
+  setPaused(paused);
+  setInterval(function(){if(!paused&&!hover&&!document.hidden)go(1);},ms);
+  return {pause:function(){setPaused(true);}};
+}
+// stats
+var STATS=[
+ {big:'49%',txt:"of U.S. shoppers will download a brand's app for loyalty and exclusive deals.",src:'EY',viz:'<svg width="72" height="72" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="40" fill="none" stroke="#243052" stroke-width="12"/><circle cx="48" cy="48" r="40" fill="none" stroke="#F5B83D" stroke-width="12" stroke-linecap="round" stroke-dasharray="123.2 251.3" transform="rotate(-90 48 48)"/></svg>'},
+ {big:'4x',txt:'more shoppers buy in retail apps than on mobile websites.',src:'Criteo',viz:'<div class="bars" aria-hidden="true"><div>Mobile website<i style="width: 25%"></i></div><div>App<i class="a" style="width: 100%"></i></div></div>'},
+ {big:'190%',txt:'higher 90-day retention for app users who get notifications.',src:'Airship',viz:'<div class="bars" aria-hidden="true"><div>No notifications<i style="width: 34.5%"></i></div><div>With notifications<i class="a" style="width: 100%"></i></div></div>'},
+ {big:'4.2T',unit:'hours',txt:'people spent in mobile apps in one year.',src:'Sensor Tower',viz:'<svg width="72" height="72" viewBox="0 0 96 96" aria-hidden="true"><rect x="26" y="6" width="44" height="84" rx="9" fill="none" stroke="#3A4870" stroke-width="3"/><rect x="40" y="11" width="16" height="4" rx="2" fill="#3A4870"/><circle cx="48" cy="50" r="15" fill="none" stroke="#F5B83D" stroke-width="3.5"/><path d="M48 41v9l6 4" fill="none" stroke="#F5B83D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'},
+ {big:'90%',txt:'of smartphone time is spent in apps, not the mobile web.',src:'eMarketer',viz:'<svg width="72" height="72" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="40" fill="none" stroke="#243052" stroke-width="12"/><circle cx="48" cy="48" r="40" fill="none" stroke="#F5B83D" stroke-width="12" stroke-linecap="round" stroke-dasharray="226.2 251.3" transform="rotate(-90 48 48)"/></svg>'},
+ {big:'58%',txt:'of consumers spend more with brands that offer a loyalty program.',src:'EY',viz:'<svg width="72" height="72" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="40" fill="none" stroke="#243052" stroke-width="12"/><circle cx="48" cy="48" r="40" fill="none" stroke="#F5B83D" stroke-width="12" stroke-linecap="round" stroke-dasharray="145.8 251.3" transform="rotate(-90 48 48)"/></svg>'},
+ {big:'25%+',txt:'more profit from a 5% rise in customer retention, in Bain research.',src:'Bain & Company',viz:'<div class="bars" aria-hidden="true"><div>Retention +5%<i style="width: 20%"></i></div><div>Profit +25%<i class="a" style="width: 100%"></i></div></div>'},
+ {big:'91%',txt:'of U.S. adults own a smartphone.',src:'Pew Research Center',viz:'<svg width="72" height="72" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="40" fill="none" stroke="#243052" stroke-width="12"/><circle cx="48" cy="48" r="40" fill="none" stroke="#F5B83D" stroke-width="12" stroke-linecap="round" stroke-dasharray="228.7 251.3" transform="rotate(-90 48 48)"/></svg>'},
+ {big:'186',unit:'times a day',txt:'the average American checks their phone.',src:'Reviews.org',viz:'<svg width="72" height="72" viewBox="0 0 96 96" aria-hidden="true"><rect x="26" y="6" width="44" height="84" rx="9" fill="none" stroke="#3A4870" stroke-width="3"/><rect x="40" y="11" width="16" height="4" rx="2" fill="#3A4870"/><rect x="34" y="26" width="28" height="7" rx="3.5" fill="#F5B83D"/><rect x="34" y="38" width="28" height="7" rx="3.5" fill="#F5B83D" opacity=".7"/><rect x="34" y="50" width="28" height="7" rx="3.5" fill="#F5B83D" opacity=".45"/><circle cx="68" cy="10" r="8" fill="#F5B83D"/></svg>'},
+ {big:'60%',txt:'of restaurant loyalty members would rather use an app than a physical card.',src:'National Restaurant Association',viz:'<svg width="72" height="72" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="40" fill="none" stroke="#243052" stroke-width="12"/><circle cx="48" cy="48" r="40" fill="none" stroke="#F5B83D" stroke-width="12" stroke-linecap="round" stroke-dasharray="150.8 251.3" transform="rotate(-90 48 48)"/></svg>'}
+];
+carousel('stats',document.getElementById('statsTrack'),STATS,function(a){
+  var c=el('div',{'class':'sg'});var v=el('div',{'class':'viz'});v.innerHTML=a.viz;c.appendChild(v);
+  var b=el('div',{'class':'big'},a.big);if(a.unit)b.appendChild(el('small',{},a.unit));c.appendChild(b);
+  var p=el('p',{},a.txt+' ');p.appendChild(el('em',{},'('+a.src+')'));c.appendChild(p);return c;},3200);
+})();
+</script>
 </body>
 </html>
