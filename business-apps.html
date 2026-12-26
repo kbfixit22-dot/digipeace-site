@@ -28,6 +28,15 @@ footer.site a{color:#2F56A3}footer.site a:hover{color:#1F3E7A}
 :focus-visible{outline:3px solid #2F56A3;outline-offset:2px}
 .wrap{max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
 .h2{margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:36px;line-height:1.1;letter-spacing:-0.01em}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.sg{text-align:left;background:#131A2E;border:1px solid #243052;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.sg .big{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:48px;line-height:1;color:#F5B83D}
+.sg .big small{font-size:20px;color:#FFFFFF;margin-left:6px}
+.sg p{margin:0;font-size:15.5px;line-height:1.5;color:#DCE3F2}.sg p em{font-style:normal;color:#A9B6D3}
+.sg .viz{height:96px;display:flex;align-items:center}
+.bars{width:100%;display:flex;flex-direction:column;gap:10px}
+.bars div{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#C9D3E8}
+.bars i{display:block;height:14px;border-radius:0 4px 4px 0;background:#3A4870}.bars i.a{background:#F5B83D}
 .kick{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;letter-spacing:0.14em;text-transform:uppercase;color:#A9C2F0}
 .btn{display:inline-flex;align-items:center;padding:16px 26px;border-radius:6px;font-weight:600;font-size:17px;text-decoration:none}
 .btn.gold{background:#F5B83D;color:#131A2E;font-weight:700}.btn.gold:hover{background:#E8A923;color:#131A2E}
@@ -100,6 +109,36 @@ td{padding:14px;border-bottom:1px solid #243052;vertical-align:top}
 <img src="/assets/business-apps/phone-services.png" alt="A sample barbershop booking app home screen" width="381" height="781" style="width: 46%; max-width: 210px; height: auto; margin-top: 40px; filter: drop-shadow(0 20px 34px rgba(19,26,46,.25))">
 </div>
 </div>
+</section>
+
+<section class="wrap" aria-labelledby="whyApp" style="padding-top: 64px; padding-bottom: 8px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 760px">
+<div class="kick">Why an app works</div>
+<h2 class="h2" id="whyApp">Your customers already live in apps</h2>
+</div>
+<div class="stats">
+<div class="sg">
+<div class="viz"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="40" fill="none" stroke="#243052" stroke-width="12"/><circle cx="48" cy="48" r="40" fill="none" stroke="#F5B83D" stroke-width="12" stroke-linecap="round" stroke-dasharray="123.2 251.3" transform="rotate(-90 48 48)"/></svg></div>
+<div class="big">49%</div>
+<p>of U.S. shoppers will download a brand's app for loyalty and exclusive deals. <em>(EY)</em></p>
+</div>
+<div class="sg">
+<div class="viz"><div class="bars" aria-hidden="true"><div>Mobile website<i style="width: 25%"></i></div><div>App<i class="a" style="width: 100%"></i></div></div></div>
+<div class="big">4x</div>
+<p>more shoppers buy in retail apps than on mobile websites. <em>(Criteo)</em></p>
+</div>
+<div class="sg">
+<div class="viz"><div class="bars" aria-hidden="true"><div>No notifications<i style="width: 34.5%"></i></div><div>With notifications<i class="a" style="width: 100%"></i></div></div></div>
+<div class="big">190%</div>
+<p>higher 90-day retention for apps that send notifications. <em>(Airship)</em></p>
+</div>
+<div class="sg">
+<div class="viz"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true"><rect x="26" y="6" width="44" height="84" rx="9" fill="none" stroke="#3A4870" stroke-width="3"/><rect x="40" y="11" width="16" height="4" rx="2" fill="#3A4870"/><circle cx="48" cy="50" r="15" fill="none" stroke="#F5B83D" stroke-width="3.5"/><path d="M48 41v9l6 4" fill="none" stroke="#F5B83D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="big">4.2T<small>hours</small></div>
+<p>people spent in mobile apps in one year. <em>(Sensor Tower)</em></p>
+</div>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #A9B6D3">Sources: EY Future Consumer Index (2024); Criteo Global Commerce Review (2017 data); Airship app retention study (2021); Sensor Tower State of Mobile 2025.</p>
 </section>
 
 <section class="wrap" style="padding-top: 72px; padding-bottom: 8px; display: flex; flex-direction: column; gap: 28px">
